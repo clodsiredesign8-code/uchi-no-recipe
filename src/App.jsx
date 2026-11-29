@@ -1,8 +1,17 @@
 import './App.css'
+import { BrowserRouter, Routes, Route } from 'react-router';
+import { LoginPage } from './pages/LoginPage';
+import { RecipeListPage } from './pages/RecipeListPage';
+
 
 function App() {
   return (
-    <h1>うちのレシピ</h1>
+    <BrowserRouter>
+      <Routes>
+        <Route path='/' element={<LoginPage/>} />
+        <Route path='/recipes' element={<RecipeListPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
