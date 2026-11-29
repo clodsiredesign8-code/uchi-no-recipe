@@ -1,8 +1,11 @@
 import { useNavigate } from "react-router";
 
 export function LoginPage() {
-  const navigate = useNavigate(); 
-  
+  const navigate = useNavigate();
+
+  const email = import.meta.env.VITE_GUEST_EMAIL
+  const password = import.meta.env.VITE_GUEST_PASSWORD
+
   function Navigate() {
     navigate('/recipes');
   }
@@ -10,9 +13,6 @@ export function LoginPage() {
   return(
     <div>
       <h1>ログインページ</h1>
-      <form>
-
-      </form>
       <button onClick={Navigate}>ログイン</button>
     </div>
   );
