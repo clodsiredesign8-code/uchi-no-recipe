@@ -6,14 +6,14 @@ export function LoginPage() {
   const email = import.meta.env.VITE_GUEST_EMAIL
   const password = import.meta.env.VITE_GUEST_PASSWORD
 
-  function Navigate() {
+  function handleLogin() {
     navigate('/recipes');
   }
 
   return(
     <div>
       <h1>ログインページ</h1>
-      <button onClick={Navigate}>ログイン</button>
+      <button onClick={handleLogin}>ログイン</button>
     </div>
   );
 }
