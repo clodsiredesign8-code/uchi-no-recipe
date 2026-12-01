@@ -1,0 +1,14 @@
+/* ページ全体の初期設定 */
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: var(--font-family-base);
+}
+
+/* ボタン・入力欄のフォントを統一 */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
