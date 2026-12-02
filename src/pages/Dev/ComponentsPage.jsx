@@ -14,14 +14,17 @@ export function ComponentsPage() {
         <h2 className={`heading-2`}>Buttons</h2>
 
         <div className={styles.buttonList}>
-          <Button variant="primary">プライマリー</Button>
-          <Button variant="secondary">セカンダリー</Button>
-          <Button variant="danger">デンジャー</Button>
+          <div className={styles.buttonFullWidth}>
+            <Button variant="primary">プライマリー</Button>
+            <Button variant="secondary">セカンダリー</Button>
+            <Button variant="danger">デンジャー</Button>
+          </div>
           <Button variant="recipe">レシピ作成</Button>
           <Button variant="tertiary">ターシャリー</Button>
           <Button variant="text">テキストボタン</Button>
         </div>
       </section>
+      
 
       {/* 入力フォーム */}
       <section className={styles.section}>

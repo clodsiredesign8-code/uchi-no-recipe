@@ -31,6 +31,17 @@
 .buttonList {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  align-items: flex-start;
   gap: var(--spacing-md);
+}
+
+/* 要素いっぱいのボタン */
+.buttonFullWidth {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: var(--spacing-md);
+}
+.buttonFullWidth > button {
+  width: 100%;
 }

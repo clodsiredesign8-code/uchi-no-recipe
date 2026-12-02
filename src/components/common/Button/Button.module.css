@@ -44,7 +44,7 @@
 .secondary {
   background-color: var(--color-background-white);
   color: var(--color-action-primary);
-  border-color: var(--action-color-primary);
+  border-color: var(--color-action-primary);
 }
 
 /* デンジャーボタン */
@@ -73,7 +73,6 @@
   border-color: var(--color-action-tertiary);
   box-shadow: none;
 
-  width: fit-content;
   height: 40px;
 
   font-size: 12px;
