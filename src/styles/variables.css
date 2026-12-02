@@ -6,9 +6,24 @@
   font-style: normal;
 }
 
-/* -------------------- フォントの設定 -------------------- */
-/* フォントファミリー */
+/* -------------------- タイポグラフィーの要素の設定 -------------------- */
 :root {
+  /* フォントファミリー */
   --font-family-base: "Noto Sans JP", sans-serif;
   --font-family-accent: "Keifont", sans-serif;
+
+  /* フォントウェイト */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+
+  /* 文字間隔（今回は種類はない） */
+  --letter-spacing-base: 0;
+
+  /* 行間隔 */
+  --line-height-auto: normal;
+  --line-height-relaxed: 1.75;
 }
+
+
