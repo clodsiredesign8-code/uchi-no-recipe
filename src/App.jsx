@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
 import { LoginPage } from './pages/Login/LoginPage';
 import { RecipeListPage } from './pages/RecipeListPage';
+import { ComponentsPage } from './pages/Dev/ComponentsPage';
 
 
 function App() {
@@ -9,6 +10,7 @@ function App() {
       <Routes>
         <Route path='/' element={<LoginPage/>} />
         <Route path='/recipes' element={<RecipeListPage />} />
+        <Route path='/dev/components' element={<ComponentsPage />}/>
       </Routes>
     </BrowserRouter>
   );

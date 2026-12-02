@@ -1,0 +1,92 @@
+/* ============================== ボタンの共通スタイル ============================== */
+/* 基本のスタイル */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 48px;
+  padding: 0 16px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+
+  cursor: pointer;
+  box-shadow: 0 4px 4px 0 rgb( 86 37 4 / 25% );
+
+  /* ボタン押下時の動きを滑らかにする */
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+/* 押下時のスタイル （影のあるもののみ）*/
+.primary:active,
+.secondary:active,
+.danger:active,
+.recipe:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+
+/* ============================== 6種類のボタンスタイル ============================== */
+/* プライマリーボタン */
+.primary {
+  background-color: var(--color-action-primary);
+  color: var(--color-text-white);
+}
+
+/* セカンダリーボタン */
+.secondary {
+  background-color: var(--color-background-white);
+  color: var(--color-action-primary);
+  border-color: var(--color-action-primary);
+}
+
+/* デンジャーボタン */
+.danger {
+  background-color: var(--color-danger);
+  color: var(--color-text-white);
+}
+
+/* レシピ作成ボタン*/
+.recipe {
+  background-color: var(--color-main);
+  color: var(--color-text-primary);
+  border-radius: 48px;
+
+  height: auto;
+  padding: 20px 44px;
+
+
+  font-family: var(--font-family-accent);
+  font-size: 24px;
+  line-height: 1.1;
+  font-weight: normal;
+}
+
+/* ターシャリーボタン */
+.tertiary {
+  background-color: var(--color-background-white);
+  color: var(--color-action-tertiary);
+  border-color: var(--color-action-tertiary);
+  box-shadow: none;
+
+  height: 40px;
+
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
+}
+
+/* テキスト */
+.text {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  box-shadow: none;
+
+  font-weight: var(--font-weight-regular);
+}

@@ -18,6 +18,9 @@
   --font-weight-medium: 500;
   --font-weight-bold: 700;
   --font-weight-black: 900;
+
+  /* フォントサイズ */
+  --font-size-base: 16px;
 }
 
 /*  =====ガイドラインをクラス名で定義（font：太さ・文字サイズ・文字間隔・フォントファミリーの順で記述されてる） ========= */
@@ -45,28 +48,28 @@
 }
 
 .kei-1 {
-  font: var(--font-weight-regular) 28px / normal var(--font-family-accent);
+  font: normal 28px / normal var(--font-family-accent);
 }
 
 .kei-2 {
-  font: var(--font-weight-regular) 24px / normal var(--font-family-accent);
+  font: normal 24px / normal var(--font-family-accent);
 }
 
 .kei-3 {
-  font: var(--font-weight-regular) 20px / normal var(--font-family-accent);
+  font: normal 20px / normal var(--font-family-accent);
 }
 
 /* -------------------- 本文 -------------------- */
 .text {
-  font: var(--font-weight-regular) 16px / normal var(--font-family-base);
+  font: var(--font-weight-regular) var(--font-size-base) / normal var(--font-family-base);
 }
 
 .text-medium {
-  font: var(--font-weight-medium) 16px / normal var(--font-family-base);
+  font: var(--font-weight-medium) var(--font-size-base) / normal var(--font-family-base);
 }
 
 .text-relaxed {
-  font: var(--font-weight-medium) 16px / 28px var(--font-family-base);
+  font: var(--font-weight-medium) var(--font-size-base) / 28px var(--font-family-base);
 }
 
 /* -------------------- 補助テキスト -------------------- */
