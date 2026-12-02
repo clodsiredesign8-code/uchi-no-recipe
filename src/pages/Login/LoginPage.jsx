@@ -11,6 +11,9 @@ export function LoginPage() {
   function handleLogin() {
     navigate('/recipes');
   }
+  function handleComponents() {
+    navigate('/dev/components')
+  }
 
   return(
     <div>
@@ -18,6 +21,8 @@ export function LoginPage() {
       <h2 className={styles.heading}>ログインページ</h2>
       <Button variant="primary" onClick={handleLogin}>ログイン</Button>
       <Button variant="secondary">アカウント登録</Button>
+
+      <Button variant="text" onClick={handleComponents}>開発用コンポーネントページ</Button>
     </div>
   );
 }
