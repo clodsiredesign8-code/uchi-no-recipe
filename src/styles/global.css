@@ -7,6 +7,7 @@ body {
   min-height: 100vh;
   font-family: var(--font-family-base);
   font-size: var(--font-size-base);
+  overflow-wrap: break-word;
   line-height: 1.5;
   color: var(--color-text);
   background-color: var(--color-background);
