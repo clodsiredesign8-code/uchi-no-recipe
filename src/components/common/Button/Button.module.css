@@ -37,7 +37,6 @@
 .primary {
   background-color: var(--color-action-primary);
   color: var(--color-text-white);
-  border-color: transparent;
 }
 
 /* セカンダリーボタン */
@@ -50,19 +49,17 @@
 /* デンジャーボタン */
 .danger {
   background-color: var(--color-danger);
-  color: var(--color-action-primary);
-  border-color: var(--action-color-primary);
+  color: var(--color-text-white);
 }
 
 /* レシピ作成ボタン*/
 .recipe {
   background-color: var(--color-main);
   color: var(--color-text-primary);
-  border-color: transparent;
   border-radius: 48px;
 
   height: auto;
-  padding: 20px 40px;
+  padding: 20px 44px;
 
 
   font-family: var(--font-family-accent);
