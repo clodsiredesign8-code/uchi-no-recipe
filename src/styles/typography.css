@@ -1,5 +1,3 @@
-/* ============================== テキストスタイル ============================== */
-
 /* フォントの読み込み */
 @font-face {
   font-family: "Keifont";
@@ -22,10 +20,98 @@
   --font-weight-black: 900;
 }
 
-  /*  =====ガイドライン（font-種別：太さ・文字サイズ・文字間隔・フォントファミリーの順で記述されてる） ========= */
-  
-.title {
+/*  =====ガイドラインをクラス名で定義（font：太さ・文字サイズ・文字間隔・フォントファミリーの順で記述されてる） ========= */
+
+/* -------------------- 見出し（NotoSansJP） -------------------- */
+.heading-1 {
+  font: var(--font-weight-black) 36px / normal var(--font-family-base);
+}
+
+.heading-2 {
+  font: var(--font-weight-bold) 28px / normal var(--font-family-base);
+}
+
+.heading-3 {
+  font: var(--font-weight-bold) 24px / normal var(--font-family-base);
+}
+
+.heading-4 {
+  font: var(--font-weight-bold) 18px / normal var(--font-family-base);
+}
+
+/* -------------------- 見出し（けいふぉんと） -------------------- */
+.kei-1-large {
+  font: normal 36px / normal var(--font-family-accent);
+}
+
+.kei-1 {
+  font: var(--font-weight-regular) 36px / normal var(--font-family-accent);
+}
+
+.kei-2 {
+  font: var(--font-weight-regular) 28px / normal var(--font-family-accent);
+}
+
+.kei-3 {
+  font: var(--font-weight-regular) 24px / normal var(--font-family-accent);
+}
+
+/* -------------------- 本文 -------------------- */
+.text {
   font: var(--font-weight-regular) 16px / normal var(--font-family-base);
 }
 
+.text-medium {
+  font: var(--font-weight-medium) 16px / normal var(--font-family-base);
+}
 
+.text-relaxed {
+  font: var(--font-weight-medium) 16px / 28px var(--font-family-base);
+}
+
+/* -------------------- 補助テキスト -------------------- */
+.placeholder {
+  font: var(--font-weight-regular) 14px / normal var(--font-family-base);
+}
+
+.caption {
+  font: var(--font-weight-regular) 12px / normal var(--font-family-base);
+}
+
+/* ================================= レスポンシブデザイン ============================== */
+@media (max-width: 767px) {
+  /* -------------------- 見出し（NotoSansJP） -------------------- */
+  .heading-1 {
+    font-size: 28px;
+  }
+
+  .heading-2 {
+    font-size: 24px;
+  }
+
+  .heading-3 {
+    font-size: 20px;
+  }
+
+  .heading-4 {
+    font-size: 16px;
+  }
+
+  /* -------------------- 見出し：Keifont -------------------- */
+
+  .kei-1 {
+    font-size: 28px;
+  }
+
+  .kei-1-large {
+    font-size: 32px;
+  }
+
+  .kei-2 {
+    font-size: 24px;
+  }
+
+  .kei-3 {
+    font-size: 20px;
+  }
+}
