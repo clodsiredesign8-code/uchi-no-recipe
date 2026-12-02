@@ -3,16 +3,39 @@ import styles from "./ComponentsPage.module.css";
 
 export function ComponentsPage() {
   return(
-    <>
-      <section>
-        <h1 className={`heading-1`}>ボタン</h1>
-        <Button variant="primary">プライマリー</Button>
-        <Button variant="secondary">セカンダリー</Button>
-        <Button variant="danger">デンジャー</Button>
-        <Button variant="recipe">レシピ作成</Button>
-        <Button variant="tertiary">ターシャリー</Button>
-        <Button variant="text">テキストボタン</Button>
+    <main className={styles.container}>
+     <header className={styles.header}>
+        <h1 className="heading-1">Components</h1>
+        <p>UIコンポーネントの一覧・確認</p>
+      </header>
+
+      {/* ボタン */}
+      <section className={styles.section}>
+        <h2 className={`heading-2`}>Buttons</h2>
+
+        <div className={styles.buttonList}>
+          <Button variant="primary">プライマリー</Button>
+          <Button variant="secondary">セカンダリー</Button>
+          <Button variant="danger">デンジャー</Button>
+          <Button variant="recipe">レシピ作成</Button>
+          <Button variant="tertiary">ターシャリー</Button>
+          <Button variant="text">テキストボタン</Button>
+        </div>
       </section>
-    </>
+
+      {/* 入力フォーム */}
+      <section className={styles.section}>
+        <h2 className={`heading-2`}>Form</h2>
+
+        {/* 今後Inputなどを追加 */}
+      </section>
+
+      {/* タイポグラフィ */}
+      <section className={styles.section}>
+        <h2 className={`heading-2`}>Typography</h2>
+
+        {/* 今後見出しや本文を追加 */}
+      </section>
+    </main>
   );
 }
