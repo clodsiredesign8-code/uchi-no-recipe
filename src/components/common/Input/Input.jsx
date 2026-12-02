@@ -2,6 +2,7 @@ import styles from './Input.module.css';
 
 export function Input ({
   label,
+  labelSize = "default",
   type = "text",
   name,
   value,
@@ -15,7 +16,7 @@ export function Input ({
     <div className={styles.inputWrapper}>
       {label && (
         // ラベル
-        <label className={styles.label} htmlFor={name}>
+        <label className={`${styles.label} ${styles[`label--${labelSize}`]}`} htmlFor={name}>
           {label}
           {/* 必須チェック */}
           {required && <span className={styles.required}>必須</span>}

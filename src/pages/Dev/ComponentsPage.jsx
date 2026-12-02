@@ -37,7 +37,19 @@ export function ComponentsPage() {
             required="true"
             placeholder="氏名を入力してください"
           />
+
+          {/* 色々設定ありのテキストボックス */}
+          <Input
+            label="氏名"
+            labelSize="large"
+            name="name"
+            required="true"
+            placeholder="氏名を入力してください"
+            disabled="ture"
+            error="ここは入力できません"
+          />
         </div>
+        
       </section>
 
       {/* タイポグラフィ */}
