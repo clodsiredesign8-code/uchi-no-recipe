@@ -34,6 +34,7 @@ export function ComponentsPage() {
           <Input
             label="氏名"
             name="name"
+            required="true"
             placeholder="氏名を入力してください"
           />
         </div>
