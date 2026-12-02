@@ -55,7 +55,6 @@
 /* レシピ作成ボタン*/
 .recipe {
   background-color: var(--color-main);
-  color: var(--color-text-primary);
   border-radius: 48px;
 
   height: auto;
@@ -84,7 +83,6 @@
 /* テキスト */
 .text {
   background-color: transparent;
-  color: var(--color-text-primary);
   text-decoration: underline;
   box-shadow: none;
 

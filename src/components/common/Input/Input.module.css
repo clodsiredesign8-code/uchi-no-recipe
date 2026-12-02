@@ -1,0 +1,71 @@
+/* =============================Input共通スタイル ============================== */
+
+/* 全体 */
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: 100%;
+}
+
+/* ラベル */
+.label {
+  color: var(--color-text-base);
+}
+/* 標準ラベル */
+.label--default {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+}
+/* 大き目ラベル */
+.label--large {
+  font-size: 20px;
+  font-weight: var(--font-weight-bold);
+}
+
+/* 必須マーク */
+.required {
+  margin-left: var(--spacing-xs);
+  color: var(--color-action-tertiary);
+  font-size: var(--font-size-caption);
+}
+
+/* 入力欄 */
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+
+  border: 1px solid var(--color-text-base);
+  border-radius: 8px;
+
+  /* global.cssの値でいいけど、ブラウザによるかもだから一応明示的に記載 */
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  color: var(--color-text-base);
+
+  background-color: var(--color-background-white);
+}
+
+/* プレースホルダー */
+.input::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+/* フォーカス時 */
+.input:focus {
+  border-color: var(--color-text-base);
+}
+
+/* 記入不可時 */
+.input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* エラーメッセージ */
+.error {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-danger);
+}

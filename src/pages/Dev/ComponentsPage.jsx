@@ -1,4 +1,5 @@
 import { Button } from "../../components/common/Button";
+import { Input } from "../../components/common/Input/Input";
 import styles from "./ComponentsPage.module.css";
 
 export function ComponentsPage() {
@@ -29,8 +30,26 @@ export function ComponentsPage() {
       {/* 入力フォーム */}
       <section className={styles.section}>
         <h2 className={`heading-2`}>Form</h2>
+        <div className={styles.formList}>
+          <Input
+            label="氏名"
+            name="name"
+            required="true"
+            placeholder="氏名を入力してください"
+          />
 
-        {/* 今後Inputなどを追加 */}
+          {/* 色々設定ありのテキストボックス */}
+          <Input
+            label="氏名"
+            labelSize="large"
+            name="name"
+            required="true"
+            placeholder="氏名を入力してください"
+            disabled="ture"
+            error="ここは入力できません"
+          />
+        </div>
+        
       </section>
 
       {/* タイポグラフィ */}
