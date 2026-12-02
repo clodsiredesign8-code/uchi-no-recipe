@@ -21,6 +21,7 @@
 
   /* フォントサイズ */
   --font-size-base: 16px;
+  --font-size-caption: 12px;
 }
 
 /*  =====ガイドラインをクラス名で定義（font：太さ・文字サイズ・文字間隔・フォントファミリーの順で記述されてる） ========= */
@@ -78,7 +79,7 @@
 }
 
 .caption {
-  font: var(--font-weight-regular) 12px / normal var(--font-family-base);
+  font: var(--font-weight-regular) var(--font-size-caption) / normal var(--font-family-base);
 }
 
 /* =================================
