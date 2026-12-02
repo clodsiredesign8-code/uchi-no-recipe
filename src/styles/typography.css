@@ -1,0 +1,31 @@
+/* ============================== テキストスタイル ============================== */
+
+/* フォントの読み込み */
+@font-face {
+  font-family: "Keifont";
+  src: url(../assets/fonts/keifont.ttf) format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* -------------------- タイポグラフィーガイドライン -------------------- */
+:root {
+  /* --------------準備：共通で使うものを変数に代入 --------------- */
+  /* フォントファミリー */
+  --font-family-base: "Noto Sans JP", sans-serif;
+  --font-family-accent: "Keifont", sans-serif;
+
+  /* フォントウェイト */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+}
+
+  /*  =====ガイドライン（font-種別：太さ・文字サイズ・文字間隔・フォントファミリーの順で記述されてる） ========= */
+  
+.title {
+  font: var(--font-weight-regular) 16px / normal var(--font-family-base);
+}
+
+
