@@ -8,10 +8,10 @@ export function ComponentsPage() {
         <h1 className={`heading-1`}>ボタン</h1>
         <Button variant="primary">プライマリー</Button>
         <Button variant="secondary">セカンダリー</Button>
-        <Button variant="secondary">デンジャー</Button>
-        <Button variant="secondary">レシピ</Button>
-        <Button variant="secondary">ターシャリー</Button>
-        <Button variant="secondary">テキスト</Button>
+        <Button variant="danger">デンジャー</Button>
+        <Button variant="recipe">レシピ作成</Button>
+        <Button variant="tertiary">ターシャリー</Button>
+        <Button variant="text">テキストボタン</Button>
       </section>
     </>
   );
