@@ -1,15 +1,27 @@
+/* global.cssはサイト全体に適応する基本スタイルを定義する */
+
+/* -------------------- レイアウト関連 -------------------- */
 /* ページ全体の初期設定 */
 body {
   min-width: 320px;
   min-height: 100vh;
   font-family: var(--font-family-base);
+  font-size: 16px;
+  overflow-wrap: break-word;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
 }
 
-/* ブラウザ独自のフォントが適用されやすいボタン・入力欄のフォントを
-明示的に親要素のフォントを引き継ぐようにして統一 */
-button,
-input,
-textarea,
-select {
-  font: inherit;
+/* -------------------- 要素関連 -------------------- */
+/* 画像 */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ボタン */
+button {
+  cursor: pointer;
 }

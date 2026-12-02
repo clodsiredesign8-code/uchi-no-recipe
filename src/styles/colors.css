@@ -1,0 +1,24 @@
+/* colors.cssはアプリ全体で使用する色を定義する */
+
+:root {
+  /* -------------------- ブランドカラー -------------------- */
+  --color-main: #fab456;
+  --color-sub: #fcbe7f;
+
+  /* -------------------- アクションカラー -------------------- */
+  --color-action-primary: #562504;
+  --color-action-secondary: #b0661b;
+
+  /* -------------------- ベースカラー -------------------- */
+  --color-background: #fffaf6;
+  --color-background-secondary: #ffeedd;
+
+  /* -------------------- テキストカラー -------------------- */
+  --color-text-primary: #291202;
+  --color-text-white: #ffffff;
+  --color-text-placeholder: #908984;
+
+  /* -------------------- セマンティックカラー -------------------- */
+  --color-success: #e8f3d6;
+  --color-danger: #fcd1d1;
+}
