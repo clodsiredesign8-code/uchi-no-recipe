@@ -17,6 +17,7 @@ export function LoginPage() {
       <h1 className={`heading-1`}>うちのレシピ</h1>
       <h2 className={styles.heading}>ログインページ</h2>
       <Button variant="primary" onClick={handleLogin}>ログイン</Button>
+      <Button variant="secondary">アカウント登録</Button>
     </div>
   );
 }

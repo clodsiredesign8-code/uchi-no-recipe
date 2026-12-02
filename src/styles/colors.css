@@ -12,6 +12,7 @@
   /* -------------------- ベースカラー -------------------- */
   --color-background: #fffaf6;
   --color-background-secondary: #ffeedd;
+  --color-background-white: #ffffff;
 
   /* -------------------- テキストカラー -------------------- */
   --color-text-primary: #291202;
