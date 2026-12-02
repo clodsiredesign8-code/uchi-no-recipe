@@ -5,7 +5,8 @@ body {
   font-family: var(--font-family-base);
 }
 
-/* ボタン・入力欄のフォントを統一 */
+/* ブラウザ独自のフォントが適用されやすいボタン・入力欄のフォントを
+明示的に親要素のフォントを引き継ぐようにして統一 */
 button,
 input,
 textarea,
