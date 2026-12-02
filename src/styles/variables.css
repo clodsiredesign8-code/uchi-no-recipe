@@ -1,0 +1,8 @@
+/* -------------------- フォントの読み込みと設定 -------------------- */
+@font-face {
+  font-family: "Keifont";
+  src: url(../assets/fonts/keifont.ttf) format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
