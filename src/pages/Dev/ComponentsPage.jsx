@@ -19,12 +19,12 @@ export function ComponentsPage() {
             <Button variant="secondary">セカンダリー</Button>
             <Button variant="danger">デンジャー</Button>
           </div>
-          <Button variant="recipe">レシピ作成</Button>
+          <Button variant="recipe">レシピ<br />作成</Button>
           <Button variant="tertiary">ターシャリー</Button>
           <Button variant="text">テキストボタン</Button>
         </div>
       </section>
-      
+
 
       {/* 入力フォーム */}
       <section className={styles.section}>

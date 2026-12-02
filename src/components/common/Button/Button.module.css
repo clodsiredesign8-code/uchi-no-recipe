@@ -59,10 +59,15 @@
   background-color: var(--color-main);
   color: var(--color-text-primary);
   border-color: transparent;
-  border-radius: 40px;
+  border-radius: 48px;
+
+  height: auto;
+  padding: 20px 40px;
+
 
   font-family: var(--font-family-accent);
   font-size: 24px;
+  line-height: 1.1;
   font-weight: normal;
 }
 
