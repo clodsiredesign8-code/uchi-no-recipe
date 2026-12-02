@@ -1,4 +1,4 @@
-/* -------------------- フォントの読み込みと設定 -------------------- */
+/* -------------------- フォントの読み込み -------------------- */
 @font-face {
   font-family: "Keifont";
   src: url(../assets/fonts/keifont.ttf) format("truetype");
@@ -6,3 +6,9 @@
   font-style: normal;
 }
 
+/* -------------------- フォントの設定 -------------------- */
+/* フォントファミリー */
+:root {
+  --font-family-base: "Noto Sans JP", sans-serif;
+  --font-family-accent: "Keifont", sans-serif;
+}
