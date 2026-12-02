@@ -1,0 +1,15 @@
+/* ページ全体の初期設定 */
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: var(--font-family-base);
+}
+
+/* ブラウザ独自のフォントが適用されやすいボタン・入力欄のフォントを
+明示的に親要素のフォントを引き継ぐようにして統一 */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
