@@ -18,7 +18,7 @@ export function AppLayout({
 
       {/* コンテンツ部分 */}
       <main className={styles.main}>
-        <div className="container">
+        <div className={styles.container}>
           { children }
         </div>
       </main>
