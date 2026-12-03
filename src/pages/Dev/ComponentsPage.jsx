@@ -26,7 +26,6 @@ export function ComponentsPage() {
         </div>
       </section>
 
-
       {/* 入力フォーム */}
       <section className={styles.section}>
         <h2 className={`heading-2`}>Form</h2>
@@ -38,7 +37,7 @@ export function ComponentsPage() {
             placeholder="氏名を入力してください"
           />
 
-          {/* 色々設定ありのテキストボックス */}
+          {/* 複数設定ありのテキストボックス */}
           <Input
             label="氏名"
             labelSize="large"

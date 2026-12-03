@@ -1,6 +1,9 @@
 import { useNavigate } from "react-router";
+
 import { Button } from "../../components/common/Button";
+import { Input } from "../../components/common/Input/Input";
 import { AppLayout } from "../../components/layout/AppLayout/AppLayout";
+
 import styles from "./LoginPage.module.css"; 
 
 export function LoginPage() {
@@ -18,11 +21,41 @@ export function LoginPage() {
 
   return(
     <AppLayout isLoggedIn={false}>
-      <div>
-        <h1 className={`heading-1`}>うちのレシピ</h1>
-        <h2 className={styles.heading}>ログインページ</h2>
-        <Button variant="primary" onClick={handleLogin}>ログイン</Button>
-        <Button variant="secondary">アカウント登録</Button>
+      <div className={styles.loginPage}>
+
+        {/* ページタイトル */}
+        <h1 className={styles.pageTitle}>
+          うちのレシピ
+        </h1>
+
+        {/* ログインフォーム */}
+        <section className={styles.loginSection}>
+          {/* メールアドレス */}
+          <Input
+            label="メールアドレス"
+            labelSize="large"
+            name="name"
+            placeholder="メールアドレスを入力"
+          />
+          {/* パスワード */}
+          <Input
+            label="パスワード"
+            labelSize="large"
+            type="password"
+            name="password"
+            placeholder="パスワードを入力"
+
+          />
+          {/* ログインボタン */}
+          <Button variant="primary" onClick={handleLogin}>ログイン</Button>
+          {/* PW忘れ */}
+          <Button variant="text">パスワードをお忘れの方はこちら</Button>
+        </section>
+
+        <section className={styles.registrationSection}>
+          <h2>初めてご利用の方</h2>
+          <Button variant="secondary">アカウント登録</Button>
+        </section>
 
         <Button variant="text" onClick={handleComponents}>開発用コンポーネントページ</Button>
       </div>
