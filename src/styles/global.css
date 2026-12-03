@@ -13,6 +13,23 @@ body {
   background-color: var(--color-background);
 }
 
+/* ==============================
+   コンテンツ領域
+   ============================== */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: 32px;
+  }
+}
+
 /* -------------------- 要素関連 -------------------- */
 /* 画像 */
 img {
