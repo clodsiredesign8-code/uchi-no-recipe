@@ -44,7 +44,6 @@ export function LoginPage() {
             type="password"
             name="password"
             placeholder="パスワードを入力"
-
           />
           {/* ログインボタン */}
           <Button variant="primary" onClick={handleLogin}>ログイン</Button>
