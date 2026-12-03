@@ -1,4 +1,6 @@
 import { Header } from '../Header/Header';
+import { Footer } from '../Footer/Footer';
+
 import styles from './AppLayout.module.css';
 
 export function AppLayout({ 
@@ -22,9 +24,7 @@ export function AppLayout({
       </main>
 
       {/* フッター */}
-      <footer>
-
-      </footer>
+      <Footer />
     </div>
   );
 }
