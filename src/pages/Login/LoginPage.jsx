@@ -24,7 +24,7 @@ export function LoginPage() {
       <div className={styles.loginPage}>
 
         {/* ページタイトル */}
-        <h1 className={styles.pageTitle}>
+        <h1 className={`kei-1`}>
           うちのレシピ
         </h1>
 
