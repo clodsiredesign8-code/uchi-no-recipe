@@ -1,6 +1,6 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="401" height="130" viewBox="0 0 401 130" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="header-background" filter="url(#filter0_d_0_54)">
-<path d="M4 0H397V120L200.5 94.4882L4 120V0Z" fill="#FAB456"/>
+<path d="M0 0H401V120L200.5 94.4882L0 120V0Z" fill="#FAB456"/>
 </g>
 <defs>
 <filter id="filter0_d_0_54" x="0" y="0" width="401" height="130" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
