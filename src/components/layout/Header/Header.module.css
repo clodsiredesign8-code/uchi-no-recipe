@@ -12,8 +12,8 @@
   left: -4px;
   display: block;
   max-width: none;
-  width: calc(100% + 8px);
-  height: auto;
+  width: calc(100% + 16px);
+  height: 130px;
   z-index: 0;
 }
 
@@ -73,4 +73,40 @@
   color: var(--color-text-base);
 
   cursor: pointer;
+}
+
+/* ============================== PC版 ============================== */
+@media (min-width: 768px) {
+
+  /* ヘッダー */
+  .header {
+    height: auto;
+  }
+
+  .background {
+    left: -4px;
+    max-width: none;
+    width: calc(100% + 8px);
+  }
+
+  /* ロゴ */
+  .logoLink {
+    top: 32px;
+    left: 40px;
+    width: 112px;
+  }
+
+  /* 猫 */
+  .cat {
+    position: absolute;
+    right: 120px;
+    width: 48px;
+  }
+
+  /* ハンバーガーメニュー */
+  .menuButton {
+    top: 40px;
+    right: 32px;
+  }
+
 }
