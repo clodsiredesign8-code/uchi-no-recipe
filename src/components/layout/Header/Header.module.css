@@ -9,17 +9,22 @@
 .background {
   position: absolute;
   top: 0;
-  left: -4px;
+  left: 0;
+
   display: block;
-  max-width: none;
-  width: calc(100% + 16px);
+  width: 100%;
   height: 130px;
+
+  object-fit: fill;
   z-index: 0;
 }
 
 /* -------------------- コンテンツ -------------------- */
 /* コンテンツ領域 */
 .contents {
+  position: relative;
+  z-index: 1;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -77,17 +82,6 @@
 
 /* ============================== PC版 ============================== */
 @media (min-width: 768px) {
-
-  /* ヘッダー */
-  .header {
-    height: auto;
-  }
-
-  .background {
-    left: -4px;
-    max-width: none;
-    width: calc(100% + 8px);
-  }
 
   /* ロゴ */
   .logoLink {
