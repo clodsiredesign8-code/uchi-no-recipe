@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
 import { LoginPage } from './pages/Login/LoginPage';
-import { RecipeListPage } from './pages/RecipeListPage';
+import { RecipeListPage } from './pages/RecipeList/RecipeListPage';
 import { ComponentsPage } from './pages/Dev/ComponentsPage';
 
 

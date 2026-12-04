@@ -24,7 +24,7 @@ export function Header({
         />
       </picture>
 
-      <div className={`container ${styles.contents}`}>
+      <div className={ styles.contents}>
         {/* TOPへ戻るロゴ */}
         <Link to="/" className={styles.logoLink}>
           <img 
