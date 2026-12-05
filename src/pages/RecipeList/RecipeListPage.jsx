@@ -1,15 +1,20 @@
-import { useNavigate } from "react-router";
+import { useContext } from "react";
+
+import { AuthContext } from "../../contexts/AuthContext";
 
 import { AppLayout } from "../../components/layout/AppLayout/AppLayout";
 import { Button } from "../../components/common/Button";
 
 import styles from "./RecipeListPage.module.css"
 
+// ======================ここからレシピ一覧のコンポーネント=========================
 export function RecipeListPage() {
-  const navigate = useNavigate();
 
-  function handleBack() {
-    navigate('/');
+  const { logout } = useContext(AuthContext);
+
+  function handleLogout() {
+    // AuthContextから受け取ったログアウト関数を実行
+    logout();
   }
 
   return (
@@ -18,8 +23,8 @@ export function RecipeListPage() {
         <h1>レシピ一覧ページ（開発中）</h1>
         <Button 
           variant="text"
-          onClick={handleBack}
-        >ログインページに戻る</Button>
+          onClick={handleLogout}
+        >ログアウト</Button>
       </div>
     </AppLayout>
   );
