@@ -1,27 +1,24 @@
-import { useState } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router';
+// React関連機能の読み込み
+import { useContext } from 'react';
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router';
 
+// 掲示板の読み込み
+import { AuthContext } from './contexts/AuthContext'
+
+// 各ページの読み込み
 import { LoginPage } from './pages/Login/LoginPage';
 import { RecipeListPage } from './pages/RecipeList/RecipeListPage';
 import { ComponentsPage } from './pages/Dev/ComponentsPage';
 
+export function App() {
+  // AuthContextのisLoggedinを使うことを宣言
+  const { isLoggedIn } = useContext(AuthContext);
 
-function App() {
-  // ログイン状態と状態変化の関数を定義
-  const [ isLoggedIn, setIsLoggedIn] = useState(false);
-
-  function handleLogin() {
-    setIsLoggedIn(true);
-  }
-
-  function handleLogout() {
-    setIsLoggedIn(false);
-  }
-
-  // ページ内のURLと作成ページをリンクさせている（リアクトルーターの機能）
   return (
+  // ページ内のURLと作成ページをリンクさせている（リアクトルーターの機能）
     <BrowserRouter>
       <Routes>
+
         {/* ログインページ */}
         <Route 
           path='/' 
@@ -29,7 +26,18 @@ function App() {
         />
 
         {/* レシピ一覧ページ */}
-        <Route path='/recipes' element={<RecipeListPage />} />
+        <Route 
+          path='/recipes'
+          // 表示内容をログイン状態の真偽で変えている
+          element={
+            isLoggedIn ? (
+              // 正の場合レシピ一覧ページを表示
+              <RecipeListPage />
+            ) : (
+              // 誤の場合トップページを表示
+              <Navigate to="/" replace />)
+          }
+        /> 
 
         {/* 開発用コンポーネントページ */}
         <Route
@@ -40,5 +48,3 @@ function App() {
     </BrowserRouter>
   );
 }
-
-export default App
