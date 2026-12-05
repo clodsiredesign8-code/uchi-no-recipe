@@ -9,9 +9,6 @@ import styles from "./LoginPage.module.css";
 export function LoginPage() {
   const navigate = useNavigate();
 
-  const email = import.meta.env.VITE_GUEST_EMAIL
-  const password = import.meta.env.VITE_GUEST_PASSWORD
-
   function handleLogin() {
     navigate('/recipes');
   }

@@ -19,7 +19,7 @@ export function RecipeListPage() {
         <Button 
           variant="text"
           onClick={handleBack}
-        >ログインページに戻る</Button>
+        >ログアウト</Button>
       </div>
     </AppLayout>
   );
