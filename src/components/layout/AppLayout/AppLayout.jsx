@@ -29,9 +29,10 @@ export function AppLayout({children}) {
       />
 
       {/* ハンバーガーメニュー */}
-      {isMenuOpen && (
-        <HamburgerMenu onClose={handleMenuClose}/> 
-      )}
+      <HamburgerMenu
+        isMenuOpen={isMenuOpen}
+        onMenuClose={handleMenuClose}
+      />
 
       {/* コンテンツ部分 */}
       <main className={styles.main}>
