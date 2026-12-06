@@ -49,7 +49,7 @@ export function LoginPage() {
 
   // =========================ここからJSX=====================
   return(
-    <AppLayout isLoggedIn={false}>
+    <AppLayout>
       <div className={styles.loginPage}>
 
         {/* ページタイトル */}
