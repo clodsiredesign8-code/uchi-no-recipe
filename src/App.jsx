@@ -6,8 +6,8 @@ import { BrowserRouter, Navigate, Routes, Route } from 'react-router';
 import { AuthContext } from './contexts/AuthContext'
 
 // 各ページの読み込み
-import { LoginPage } from './pages/Login/LoginPage';
-import { RecipeListPage } from './pages/RecipeList/RecipeListPage';
+import { LoginPage } from './pages/Auth/Login/LoginPage';
+import { RecipeListPage } from './pages/Recipes/RecipeList/RecipeListPage';
 import { ComponentsPage } from './pages/Dev/ComponentsPage';
 
 export function App() {
