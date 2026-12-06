@@ -5,14 +5,12 @@ import styles from './AppLayout.module.css';
 
 export function AppLayout({ 
   children,
-  isLoggedIn = false,
   onMenuClick,
 }) {
   return(
     <div className={styles.appLayout}>
       {/* ヘッダー */}
       <Header 
-        isLoggedIn={isLoggedIn}
         onMenuClick={onMenuClick}
       />
 
