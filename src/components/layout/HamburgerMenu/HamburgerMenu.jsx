@@ -1,9 +1,46 @@
 import { Link, useNavigate } from 'react-router';
-import { Book, X } from 'lucide-react';
+import { 
+  ArrowLeftRight,
+  Book,
+  User,
+  Users,
+  X, 
+} from 'lucide-react';
 
 import { Button } from '../../common/Button/Button';
+import familyPhoto from '../../../assets/images/family-photo-sample.jpg';
 
 import styles from './HamburgerMenu.module.css';
+
+//======================ナビゲーションメニュー用の配列を用意=================
+// アカウント関連メニュー
+const accountMenuItems = [
+  {
+    label: '家族グループ選択',
+    to: '/family-groups/select',
+    Icon: ArrowLeftRight,
+  },
+  {
+    label: 'マイページ',
+    to: '/mypage',
+    Icon: User,
+  },
+];
+
+// 家族グループ選択後メニュー
+const familyMenuItems = [
+  {
+    label: 'レシピ一覧',
+    to: '/recipes',
+    Icon: Book,
+  },
+  {
+    label: '家族グループ',
+    to: '/family-groups',
+    Icon: Users,
+  },
+];
+
 
 // =======================ここからハンバーガーメニューを記述============
 export function HamburgerMenu({isMenuOpen, onMenuClose}) {
@@ -15,6 +52,7 @@ export function HamburgerMenu({isMenuOpen, onMenuClose}) {
     navigate('/recipes/create');
   }
 
+  // ----------------------ここからJSX---------------------
   return(
     // isMenuOpenがtrueだったらmenuOpenというクラス名も付ける 
     <div className={`${styles.menu} ${isMenuOpen ? styles.menuOpen : ''}`}>
@@ -32,27 +70,60 @@ export function HamburgerMenu({isMenuOpen, onMenuClose}) {
       </div>
 
       {/* ナビゲーションメニュー */}
-      <nav className={styles.menuBody}>
-        {/* レシピ一覧 */}
-        <Link
-          to='/recipes'
-          className={`text-medium ${styles.menuLink}`}
-          onClick={onMenuClose}
-        > 
-          <Book size={24}/>
-          <span>レシピ一覧</span>
-        </Link>
-        {/* 後にナビゲーションを追加予定 */}
+      <div className={styles.menuBody}>
+        <nav className={styles.menuNavigation}>
+          {/* アカウント関連メニュー */}
+          {accountMenuItems.map(({ label, to, Icon }) =>(
+            <Link
+              key={label}
+              to={to}
+              className={`text-medium ${styles.menuLink}`}
+              onClick={onMenuClose}
+            > 
+              <Icon size={24}/>
+              <span>{label}</span>
+            </Link>
+          ))}
+
+          <hr className={styles.menuDivider}/>
+
+          {/* 表示確認用の家族名と写真 */}
+          <div className={styles.groupInfo}>
+            <h2 className={` kei-3 ${styles.groupTitle}`}>
+              <span className={`kei-2`}>山田家</span>のレシピ
+            </h2>
+            <img
+              src={familyPhoto}
+              alt="家族写真のサンプル"
+              className={styles.groupPhoto}
+            />
+          </div>
+          
+          {/* 家族グループ選択後メニュー */}
+          {familyMenuItems.map(({ label, to, Icon}) => (
+            <Link
+              key={label}
+              to={to}
+              className={`text-medium ${styles.menuLink}`}
+              onClick={onMenuClose}
+            >
+              <Icon size={24}/>
+              <span>{label}</span>
+            </Link>
+          ))}
+        </nav>
 
         {/* レシピ作成ボタン */}
-        <Button
-          variant='recipe'
-          type='button'
-          onClick={handleRecipeCreateClick}
-        >
-          レシピ<br />作成
-        </Button>
-      </nav>
+        <div className={styles.recipeCreate}>
+          <Button
+            variant='recipe'
+            type='button'
+            onClick={handleRecipeCreateClick}
+          >
+            レシピ<br />作成
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }

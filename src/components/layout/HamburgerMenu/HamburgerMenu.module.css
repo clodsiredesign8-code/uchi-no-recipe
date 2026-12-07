@@ -1,0 +1,146 @@
+/* -------------------- ハンバーガーメニュー全体 -------------------- */
+.menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 100;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 200px;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+
+  background-color: var(--color-background);
+  box-shadow: -4px 0 16px rgb(86 37 4 / 18%);
+
+  /* 閉じているときの位置 */
+  transform: translateX(100%);
+  visibility: hidden;
+  pointer-events: none;
+
+  /* 閉じるボタンを押したときの動き */
+  transition: 
+    transform 0.3s ease,
+    visibility 0.3s;
+}
+
+/* 開いている時の位置 */
+.menuOpen {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 0.3s ease;
+}
+
+/* ============================== 各部品 ============================== */
+
+/* -------------------- ヘッダーとバツボタン -------------------- */
+/* ヘッダーと重なるオレンジ色の部分 */
+.menuHeader {
+  position: relative;
+  flex: 0 0 100px;
+
+  background-color: var(--color-main);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 73%);
+}
+
+/* バツボタン */
+.closeButton {
+  position: absolute;
+  top: 40px;
+  right: 16px;
+
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+  padding: 0;
+
+  border: none;
+  background-color: transparent;
+  color: var(--color-text-base);
+}
+
+/* -------------------- ナビゲーション部分 -------------------- */
+/* ナビゲーション全体 */
+.menuBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+
+  padding: 16px 20px 32px 20px;
+}
+
+/* リンク部分 */
+.menuNavigation {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* ナビゲーションリンク */
+.menuLink {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+
+  min-height: 32px;
+
+  color: var(--color-action-tertiary);
+  text-decoration: none;
+}
+
+/* 区切り線 */
+.menuDivider {
+  flex: 0 0 2px;
+  width: 100%;
+  margin: 12px 0;
+  border: 0;
+  background-color: var(--color-action-tertiary);
+}
+
+/* -------------------- 家族情報部分 -------------------- */
+
+.groupInfo {
+  padding: 8px 0 16px;
+  text-align: center;
+}
+
+.groupTitle {
+  margin: 0;
+  text-align: center;
+}
+
+.groupPhoto {
+  width: 120px;
+  aspect-ratio: 1;
+  margin: 12px auto 0;
+  object-fit: cover;
+}
+
+/* -------------------- レシピ作成ボタン部分 -------------------- */
+.recipeCreate {
+  display: flex;
+  justify-content: center;
+  padding-top: 16px;
+}
+
+.recipeCreate > button {
+  width: 100%;
+  max-width: 160px;
+}
+
+/* ======================== PC版はヘッダーの下部の角度のみ調整 ============================== */
+@media (min-width: 768px) {
+  .menuHeader {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 82%);
+  }
+}
