@@ -1,4 +1,4 @@
-import { AppLayout } from "../../components/layout/AppLayout/AppLayout";
+import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
 
 import styles from "./RecipeEditPage.module.css";
 

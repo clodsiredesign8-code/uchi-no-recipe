@@ -1,11 +1,11 @@
 import { useState, useContext } from "react";
 import { useNavigate } from "react-router";
 
-import { AuthContext } from "../../contexts/AuthContext";
+import { AuthContext } from "../../../contexts/AuthContext";
 
-import { Button } from "../../components/common/Button";
-import { Input } from "../../components/common/Input/Input";
-import { AppLayout } from "../../components/layout/AppLayout/AppLayout";
+import { Button } from "../../../components/common/Button";
+import { Input } from "../../../components/common/Input/Input";
+import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
 
 import styles from "./LoginPage.module.css"; 
 

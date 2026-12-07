@@ -1,9 +1,9 @@
 import { useContext } from "react";
 
-import { AuthContext } from "../../contexts/AuthContext";
+import { AuthContext } from "../../../contexts/AuthContext";
 
-import { AppLayout } from "../../components/layout/AppLayout/AppLayout";
-import { Button } from "../../components/common/Button";
+import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
+import { Button } from "../../../components/common/Button";
 
 import styles from "./RecipeListPage.module.css"
 
