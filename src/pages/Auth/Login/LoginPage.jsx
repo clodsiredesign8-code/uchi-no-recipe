@@ -99,6 +99,8 @@ export function LoginPage() {
           <p></p>
           <p>メールアドレス：test@mail.com</p>
           <p>パスワード：recipe</p>
+          <br/>
+          <p>開発中のフロントエンド試作です。<br/>ログイン後、ハンバーガーメニューの開閉と画面遷移を確認できます。レシピ機能は現在制作中です。</p>
         </section>
 
         <section className={styles.registrationSection}>
