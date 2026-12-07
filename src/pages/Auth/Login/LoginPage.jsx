@@ -21,6 +21,7 @@ export function LoginPage() {
   const [ email, setEmail ] = useState("");
   const [ password, setPassword ] = useState("");
   const [ loginError, setLoginError ] = useState("");
+  const [ isDevelopmentModalOpen, setIsDevelopmentModalOpen ] = useState(true);
 
   // --------------ログインボタン押下時の関数を定義--------------
   function handleLogin() {
@@ -52,10 +53,51 @@ export function LoginPage() {
     <AppLayout>
       <div className={styles.loginPage}>
 
+        {isDevelopmentModalOpen && (
+          <div className={styles.modalBackdrop}>
+            <section
+              className={styles.statusModal}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="development-status-title"
+            >
+              <h2 id="development-status-title" className={styles.modalTitle}>
+                開発状況
+              </h2>
+              <p className={styles.modalDate}>
+                最終更新：<time dateTime="2026-12-07">2026.12.7</time>
+              </p>
+              <p className={styles.modalProgress}>
+                進捗：ハンバーガーメニューの実装が完了しました。
+              </p>
+              <a
+                className={styles.githubLink}
+                href="https://github.com/clodsiredesign8-code/uchi-no-recipe/blob/main/README.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                詳しい開発状況はGitHubのREADMEをご覧ください
+              </a>
+              <Button
+                type="button"
+                onClick={() => setIsDevelopmentModalOpen(false)}
+              >
+                アプリを見る
+              </Button>
+            </section>
+          </div>
+        )}
+
         {/* ページタイトル */}
         <h1 className={`kei-1`}>
           うちのレシピ（開発中）
         </h1>
+
+        <section className={styles.developmentNote} aria-label="アプリの開発状況">
+          <p>
+            現在はフロントエンド試作中です。
+          </p>
+        </section>
 
         {/* ログインフォーム */}
         <section className={styles.loginSection}>
@@ -96,7 +138,6 @@ export function LoginPage() {
 
         <section>
           <p>開発用アカウント情報</p>
-          <p></p>
           <p>メールアドレス：test@mail.com</p>
           <p>パスワード：recipe</p>
         </section>
