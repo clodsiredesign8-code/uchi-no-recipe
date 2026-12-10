@@ -62,10 +62,10 @@ export function LoginPage() {
                 開発状況
               </h2>
               <p className={styles.modalDate}>
-                最終更新：<time dateTime="2026-12-07">2026.12.7</time>
+                最終更新：<time dateTime="2026-12-07">2026.12.10</time>
               </p>
               <p className={styles.modalProgress}>
-                進捗：ハンバーガーメニューの実装が完了しました。
+                進捗：ページタイトルをコンポーネント化しました
               </p>
               <p>詳しい開発状況はGitHubのREADMEをご覧ください</p>
               <a
