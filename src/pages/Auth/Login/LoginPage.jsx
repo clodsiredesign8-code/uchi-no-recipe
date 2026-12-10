@@ -53,14 +53,10 @@ export function LoginPage() {
     <AppLayout>
       <div className={styles.loginPage}>
 
+        {/* 開発状況モーダル */}
         {isDevelopmentModalOpen && (
           <div className={styles.modalBackdrop}>
-            <section
-              className={styles.statusModal}
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="development-status-title"
-            >
+            <section className={styles.statusModal}>
               <h2 id="development-status-title" className={styles.modalTitle}>
                 開発状況
               </h2>
@@ -70,13 +66,14 @@ export function LoginPage() {
               <p className={styles.modalProgress}>
                 進捗：ハンバーガーメニューの実装が完了しました。
               </p>
+              <p>詳しい開発状況はGitHubのREADMEをご覧ください</p>
               <a
                 className={styles.githubLink}
                 href="https://github.com/clodsiredesign8-code/uchi-no-recipe/blob/main/README.md"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                詳しい開発状況はGitHubのREADMEをご覧ください
+                GitHub README
               </a>
               <Button
                 type="button"
@@ -87,6 +84,7 @@ export function LoginPage() {
             </section>
           </div>
         )}
+
 
         {/* ページタイトル */}
         <h1 className={`kei-1`}>

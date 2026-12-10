@@ -8,7 +8,8 @@
   padding: 0 var(--spacing-md);
 }
 
-/* 初回表示の開発状況モーダル */
+/* ================= 初回表示の開発状況モーダル ============================== */
+/* モーダル全体 */
 .modalBackdrop {
   position: fixed;
   inset: 0;
@@ -21,6 +22,7 @@
   background-color: rgb(41 18 2 / 55%);
 }
 
+/* モーダルの内容 */
 .statusModal {
   display: flex;
   flex-direction: column;
@@ -59,7 +61,6 @@
 
 .githubLink {
   color: var(--color-action-tertiary);
-  text-underline-offset: 3px;
 }
 
 .statusModal > button {
@@ -82,6 +83,8 @@
 .developmentNote p {
   margin: 0;
 }
+
+/* ========================= ログインページのCSS ============================== */
 
 /* ログインフォーム */
 .loginSection {
