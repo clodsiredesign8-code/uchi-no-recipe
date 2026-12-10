@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 
 import { AuthContext } from "../../../contexts/AuthContext";
 
+import { PageTitle } from "../../../components/common/PageTitle/PageTitle";
 import { Button } from "../../../components/common/Button";
 import { Input } from "../../../components/common/Input/Input";
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
@@ -61,10 +62,10 @@ export function LoginPage() {
                 開発状況
               </h2>
               <p className={styles.modalDate}>
-                最終更新：<time dateTime="2026-12-07">2026.12.7</time>
+                最終更新：<time dateTime="2026-12-07">2026.12.10</time>
               </p>
               <p className={styles.modalProgress}>
-                進捗：ハンバーガーメニューの実装が完了しました。
+                進捗：ページタイトルをコンポーネント化しました
               </p>
               <p>詳しい開発状況はGitHubのREADMEをご覧ください</p>
               <a
@@ -87,9 +88,7 @@ export function LoginPage() {
 
 
         {/* ページタイトル */}
-        <h1 className={`kei-1`}>
-          うちのレシピ（開発中）
-        </h1>
+        <PageTitle />
 
         <section className={styles.developmentNote} aria-label="アプリの開発状況">
           <p>
