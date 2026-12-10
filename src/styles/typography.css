@@ -62,6 +62,10 @@
   font: normal 20px / normal var(--font-family-accent);
 }
 
+.kei-4 {
+  font: normal 16px / normal var(--font-family-accent);
+}
+
 /* -------------------- 本文 -------------------- */
 .text {
   font: var(--font-weight-regular) var(--font-size-base) / normal var(--font-family-base);

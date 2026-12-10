@@ -7,6 +7,7 @@ import {
   X, 
 } from 'lucide-react';
 
+import { PageTitle } from '../../common/PageTitle/PageTitle';
 import { Button } from '../../common/Button/Button';
 import familyPhoto from '../../../assets/images/family-photo-sample.jpg';
 
@@ -89,9 +90,10 @@ export function HamburgerMenu({isMenuOpen, onMenuClose}) {
 
           {/* 表示確認用の家族名と写真 */}
           <div className={styles.groupInfo}>
-            <h2 className={` kei-3 ${styles.groupTitle}`}>
-              <span className={`kei-2`}>山田家</span>のレシピ
-            </h2>
+            <PageTitle 
+              familyName='山田家'
+              size='small'
+            />       
             <img
               src={familyPhoto}
               alt="家族写真のサンプル"

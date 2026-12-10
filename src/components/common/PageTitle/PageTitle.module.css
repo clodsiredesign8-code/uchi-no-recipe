@@ -4,10 +4,9 @@
   justify-content: center;
 
   margin: 0;
-  gap: var(--spacing-xs);
+  gap: 0.1em;
 
   width: 100%;
-  max-width: 100%;
   flex-wrap: wrap;
 
   color: var(--color-text-base);
