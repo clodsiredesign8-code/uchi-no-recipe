@@ -2,6 +2,7 @@ import { useContext } from "react";
 
 import { AuthContext } from "../../../contexts/AuthContext";
 
+import { PageTitle } from "../../../components/common/PageTitle/PageTitle";
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
 import { Button } from "../../../components/common/Button";
 
@@ -20,7 +21,7 @@ export function RecipeListPage() {
   return (
     <AppLayout>
       <div className={styles.reipePage}>
-        <h1>レシピ一覧ページ（開発中）</h1>
+        <PageTitle familyName="山田家" />
         <Button 
           variant="text"
           onClick={handleLogout}

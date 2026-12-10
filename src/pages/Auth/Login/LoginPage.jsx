@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 
 import { AuthContext } from "../../../contexts/AuthContext";
 
+import { PageTitle } from "../../../components/common/PageTitle/PageTitle";
 import { Button } from "../../../components/common/Button";
 import { Input } from "../../../components/common/Input/Input";
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
@@ -87,9 +88,7 @@ export function LoginPage() {
 
 
         {/* ページタイトル */}
-        <h1 className={`kei-1`}>
-          うちのレシピ（開発中）
-        </h1>
+        <PageTitle />
 
         <section className={styles.developmentNote} aria-label="アプリの開発状況">
           <p>

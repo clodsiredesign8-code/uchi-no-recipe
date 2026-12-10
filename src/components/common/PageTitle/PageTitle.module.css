@@ -1,0 +1,25 @@
+.title {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+
+  margin: 0;
+  gap: var(--spacing-xs);
+
+  width: 100%;
+  max-width: 100%;
+  flex-wrap: wrap;
+
+  color: var(--color-text-base);
+}
+
+.familyName {
+  display: inline-block;
+  margin-inline: 0.08em;
+  transform: rotate(-4deg);
+
+  text-decoration: underline;
+  text-decoration-color: var(--color-main);
+  text-decoration-thickness: 0.2em;
+  text-underline-offset: 0.04em;
+}
