@@ -30,12 +30,11 @@ export function RecipeListPage() {
 
         {/* レシピ一覧 */}
         <section className={styles.recipeGrid}>
-        {/* JSONファイルのrecipes配列をrecipeとして1つづつ取り出して、 */}
-        {/* その取り出したrecipeをpropsとしてRecipeCardに渡している */}
-        {recipes.map((recipe) => (
-          <RecipeCard key={recipe.id} recipe={recipe} />
-        ))}
-
+          {/* JSONファイルのrecipes配列をrecipeとして1つづつ取り出して、 */}
+          {/* その取り出したrecipeをpropsとしてRecipeCardに渡している */}
+          {recipes.map((recipe) => (
+            <RecipeCard key={recipe.id} recipe={recipe} />
+          ))}
         </section>
 
         <Button 
