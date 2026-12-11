@@ -1,0 +1,70 @@
+/* -------------------- カード全体 -------------------- */
+.recipeCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--spacing-md);
+  gap: var(--spacing-sm);
+
+  background-color: var(--color-background-secondary);
+  box-shadow: 0 2px 6px rgb(86 37 4 / 20%);
+}
+
+/* ----------------- 写真とリアクションボタン -------------------- */
+.imageArea {
+  position: relative;
+  padding-bottom: var(--spacing-sm);
+}
+
+.recipeImage {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.reactionButton {
+  /* 写真を基準とした位置 */
+  position: absolute;
+  right: 0;
+  bottom: calc(-1 * var(--spacing-sm));
+  z-index: 1;
+
+  /* アイコンと数字を横並びにし、縦位置を中央にそろえる */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: var(--spacing-sm) var(--spacing-md);
+
+  /* ボタンの見た目 */
+  border: 2px solid var(--color-main);
+  border-radius: 20px;
+
+  /* ★リアクションボタンの背景色 */
+  background-color: color-mix(
+    in srgb,
+    var(--color-background) 85%,
+    transparent
+  );
+  color: var(--color-action-primary);
+
+  cursor: pointer;
+}
+
+/* -------------------- 説明 -------------------- */
+/* 2行で省略する設定 */
+.recipeTitle,
+.recipeMemo {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;  /*古いブラウザ用*/
+  line-clamp: 2;  /*新しいブラウザ用*/
+  overflow: hidden;
+}
+
+/* タイトルの高さを常に2行分確保 */
+.recipeTitle {
+  min-height: 2lh;
+}
+

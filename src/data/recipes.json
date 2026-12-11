@@ -1,0 +1,101 @@
+[
+  {
+    "id": "recipe-001",
+    "title": "煮卵",
+    "thumbnail": "/images/recipes/recipe-001-boiled-egg.jpg",
+    "ingredients": [
+      { "name": "卵", "amount": "4個" },
+      { "name": "めんつゆ", "amount": "50ml" },
+      { "name": "にんにく", "amount": "1cm" },
+      { "name": "水", "amount": "50ml" }
+    ],
+    "steps": [
+      "卵をこっこちゃんで6分半レンジにかける",
+      "タッパーに調味料と水を混ぜておく",
+      "冷水で冷やした卵の殻をむき、調味料に漬ける",
+      "1日～2日漬けて完成"
+    ],
+    "memo": "レンジは6分半がちょい半熟でなんとか剥ける",
+    "reactionCount": 1
+  },
+  {
+    "id": "recipe-002",
+    "title": "豚肉しめじ炒め",
+    "thumbnail": "/images/recipes/recipe-002-pork-shimeji.jpg",
+    "ingredients": [
+      { "name": "豚肉", "amount": "200g" },
+      { "name": "しめじ", "amount": "1パック" },
+      { "name": "青ねぎ", "amount": "適量" },
+      { "name": "オイスターソース", "amount": "大さじ1" },
+      { "name": "しょうゆ", "amount": "小さじ1" }
+    ],
+    "steps": [
+      "しめじは石づきを取ってほぐす",
+      "フライパンで豚肉を炒める",
+      "しめじを加えて火が通るまで炒め、オイスターソースとしょうゆで味付けする",
+      "器に盛り、青ねぎをのせる"
+    ],
+    "memo": "オイスター濃いめが好評、旦那さんのお気に入り。がっつり食べたいときの候補にぴったりの一品。",
+    "reactionCount": 3
+  },
+  {
+    "id": "recipe-003",
+    "title": "鶏むね肉とブロッコリーのマヨネーズ炒め～ダイエット用バージョン～",
+    "thumbnail": "/images/recipes/recipe-003-chicken-broccoli.jpg",
+    "ingredients": [
+      { "name": "鶏むね肉", "amount": "1枚" },
+      { "name": "ブロッコリー", "amount": "1株" },
+      { "name": "マヨネーズ", "amount": "大さじ2" },
+      { "name": "塩こしょう", "amount": "少々" }
+    ],
+    "steps": [
+      "鶏むね肉を食べやすい大きさに切り、塩こしょうをふる",
+      "ブロッコリーを小房に分けて、食べやすい固さにゆでる",
+      "フライパンで鶏むね肉に火が通るまで炒める",
+      "ブロッコリーとマヨネーズを加えて炒め合わせる"
+    ],
+    "memo": "ダイエット中はこれたくさん作るかも",
+    "reactionCount": 0
+  },
+  {
+    "id": "recipe-004",
+    "title": "炊き込みご飯",
+    "thumbnail": "/images/recipes/recipe-004-takikomi-gohan.jpg",
+    "ingredients": [
+      { "name": "米", "amount": "2合" },
+      { "name": "煮物の残り汁", "amount": "適量" },
+      { "name": "鶏肉", "amount": "100g" },
+      { "name": "にんじん", "amount": "1/3本" },
+      { "name": "しめじ", "amount": "1/2パック" },
+      { "name": "みりん", "amount": "小さじ2" }
+    ],
+    "steps": [
+      "米をといで炊飯器に入れる",
+      "煮物の残り汁とみりんを加え、2合の目盛りまで水を入れる",
+      "食べやすく切った鶏肉、にんじん、しめじをのせる",
+      "炊飯し、炊き上がったら全体を混ぜる"
+    ],
+    "memo": "和風の煮物の残り汁で作る",
+    "reactionCount": 0
+  },
+  {
+    "id": "recipe-005",
+    "title": "仕事用おにぎり",
+    "thumbnail": "/images/recipes/recipe-005-onigiri.jpg",
+    "ingredients": [
+      { "name": "ご飯", "amount": "茶碗3杯分" },
+      { "name": "カニカマ", "amount": "4本" },
+      { "name": "マヨネーズ", "amount": "大さじ1" },
+      { "name": "わさび", "amount": "少々" },
+      { "name": "焼きのり", "amount": "3枚" }
+    ],
+    "steps": [
+      "カニカマをほぐし、マヨネーズとわさびを混ぜる",
+      "ご飯を3等分する",
+      "具を包んで三角に握る",
+      "焼きのりを巻く"
+    ],
+    "memo": "カニカマわさびマヨはなるべく作る。全部で3つ作る",
+    "reactionCount": 2
+  }
+]

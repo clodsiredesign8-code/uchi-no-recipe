@@ -61,6 +61,7 @@
 
 .githubLink {
   color: var(--color-action-tertiary);
+  text-decoration: underline;
 }
 
 .statusModal > button {
