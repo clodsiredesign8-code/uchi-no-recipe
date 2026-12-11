@@ -26,6 +26,7 @@ export function RecipeCard({recipe}) {
   // --------------------ここから返すJSX-------------------
   return(
     <article className={styles.recipeCard}>
+      {/* 画像とリアクションボタン */}
       <div className={styles.imageArea}>
         <img
           className={styles.recipeImage}
@@ -46,10 +47,9 @@ export function RecipeCard({recipe}) {
         </button>
       </div>
 
+      {/* 料理名とひとこと */}
       <h3 className={`heading-4 ${styles.recipeTitle}`}>{recipe.title}</h3>
       <p className={`caption ${styles.recipeMemo}`}>{recipe.memo}</p>
-
-      
     </article>
   );
 }
