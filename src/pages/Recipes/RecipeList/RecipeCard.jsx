@@ -26,26 +26,30 @@ export function RecipeCard({recipe}) {
   // --------------------ここから返すJSX-------------------
   return(
     <article className={styles.recipeCard}>
-      <img
-        className={styles.recipeImage}
-        src={recipe.thumbnail}
-        alt={recipe.title}
-      />
-      <h2 className={styles.recipeTitle}>{recipe.title}</h2>
-      <p className={styles.recipeMemo}>{recipe.memo}</p>
-
-      {/* リアクションボタン */}
-      <button
-        className={styles.reactionButton}
-        type="button"
-        onClick={handleLikeClick}
-      >
-        <ThumbsUp
-          className={styles.reactionIcon}
-          fill={isLiked ? "currentColor" : "none"}
+      <div className={styles.imageArea}>
+        <img
+          className={styles.recipeImage}
+          src={recipe.thumbnail}
+          alt={recipe.title}
         />
-        <span>{reactionCount}</span>
-      </button>     
+        {/* リアクションボタン */}
+        <button
+          className={styles.reactionButton}
+          type="button"
+          onClick={handleLikeClick}
+        >
+          <ThumbsUp
+            className={styles.reactionIcon}
+            fill={isLiked ? "currentColor" : "none"}
+          />
+          <span className={`kei-3`}>{reactionCount}</span>
+        </button>
+      </div>
+
+      <h3 className={`heading-4 ${styles.recipeTitle}`}>{recipe.title}</h3>
+      <p className={`caption ${styles.recipeMemo}`}>{recipe.memo}</p>
+
+      
     </article>
   );
 }
