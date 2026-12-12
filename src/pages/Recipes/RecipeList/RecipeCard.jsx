@@ -49,7 +49,7 @@ export function RecipeCard({recipe}) {
 
       {/* 料理名とひとこと */}
       <h3 className={`heading-4 ${styles.recipeTitle}`}>{recipe.title}</h3>
-      <p className={`caption ${styles.recipeMemo}`}>{recipe.memo}</p>
+      <p className={`caption ${styles.recipeMemo}`}>{recipe.oneLine}</p>
     </article>
   );
 }
