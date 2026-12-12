@@ -52,6 +52,7 @@ export function RecipeCard({recipe}) {
       <h4 className={`heading-4 ${styles.recipeTitle}`}>
         {/* カード全体にかける透明なLink用のフィルター */}
         <Link
+          // ★リンク先のURLのrecipeId変数にJSONファイルから引っ張ってきたidを入れている
           to={`/recipes/${recipe.id}`}
           className={styles.recipeTitleLink}
         >
