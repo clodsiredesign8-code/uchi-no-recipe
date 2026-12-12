@@ -5,12 +5,13 @@ import styles from './Footer.module.css'
 export function Footer() {
   return(
     <footer className={styles.footer}>
-
-      <img 
-        src={twoPots} 
-        alt="2つの鍋" 
-        className={styles.twoPots}
-      />
+      <div className={styles.footerBar}>
+        <img 
+          src={twoPots} 
+          alt="2つの鍋" 
+          className={styles.twoPots}
+        />
+      </div>
     </footer>
   );
 }
