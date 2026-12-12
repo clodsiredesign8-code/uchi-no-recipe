@@ -49,7 +49,7 @@ export function RecipeDetailPage() {
               alt={recipe.title}
             />
             {/* リアクションボタン */}
-            <span>{recipe.reactionCount}</span>
+            {/* <span>{recipe.reactionCount}</span> */}
             {/* ひとこと */}
             <div className={styles.oneLine}>
               <h3 className={`kei-3`}>ひとこと</h3>
