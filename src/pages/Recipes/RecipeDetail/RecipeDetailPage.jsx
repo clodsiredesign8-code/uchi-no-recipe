@@ -22,10 +22,12 @@ export function RecipeDetailPage() {
   if(!recipe) {
     return (
       <AppLayout>
-        <div className={styles.recipeDetailPage}>
-          <h1 className={`heading-1`}>レシピが見つかりません</h1>
+        <div className={styles.notFound}>
+          <h1 className={`heading-2`}>レシピが見つかりません</h1>
           <p>指定されたレシピが見つかりませんでした。</p>
-          <Link to="/recipes">レシピ一覧に戻る</Link>
+          <Link className={styles.backLink} to="/recipes">
+            レシピ一覧に戻る
+          </Link>
         </div>
       </AppLayout>
     );

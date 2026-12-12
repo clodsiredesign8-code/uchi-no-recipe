@@ -1,4 +1,5 @@
 import { useContext } from "react";
+import { Link } from "react-router";
 
 import recipes from "../../../data/recipes.json"
 import { AuthContext } from "../../../contexts/AuthContext";
@@ -35,12 +36,20 @@ export function RecipeListPage() {
           {recipes.map((recipe) => (
             <RecipeCard key={recipe.id} recipe={recipe} />
           ))}
+          
         </section>
+        
+        
+        <div className={styles.development}>
+          <h2>開発用</h2>
+          <Link className={styles.notFound} to="/recipes/not-found">
+            レシピ未登録確認用
+          </Link>
 
-        <Button 
-          variant="text"
-          onClick={handleLogout}
-        >ログアウト</Button>
+          <Button variant="text" onClick={handleLogout}>
+            ログアウト
+          </Button>
+        </div>
       </div>
     </AppLayout>
   );

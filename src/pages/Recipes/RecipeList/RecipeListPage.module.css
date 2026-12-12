@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-lg);
+  gap: var(--spacing-xl);
 }
 
 /* -------------------- レシピ一覧 -------------------- */
@@ -12,4 +12,12 @@
   grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
   gap:var(--spacing-md);
   width: 100%;
+}
+
+/* ============================== 開発用 ============================== */
+.development {
+  text-align: center;
+}
+.notFound {
+  text-decoration: underline;
 }

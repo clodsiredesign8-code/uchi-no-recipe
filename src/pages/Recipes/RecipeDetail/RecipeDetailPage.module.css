@@ -1,4 +1,4 @@
-/* -------------------- ページ全体 -------------------- */
+/* ============================== ページ全体（正常時） ============================== */
 .recipeDetailPage {
   display: flex;
   flex-direction: column;
@@ -53,6 +53,7 @@
   width: 100%;
 }
 
+/* -------------------- 見出し2 -------------------- */
 /* 詳細のh2の装飾 */
 .recipeContent h2 {
   display: flex;
@@ -137,7 +138,6 @@
     gap: var(--spacing-lg);
   }
 
-
   .recipeDetailPage > article {
     flex-direction: row;
     justify-content: center;
@@ -153,4 +153,28 @@
     flex: 1;
     min-width: 0;
   }
+  
+  /* バランス的に修正 */
+  .recipeContent h2 {
+    font-size: 24px;
+  }
+}
+
+/* ============================== URLが未登録のrecipeIdだった場合 ============================== */
+.notFound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+
+  width: 100%;
+  max-width: 1200px;
+  box-sizing: border-box;
+  margin: var(--spacing-2xl) auto;
+  padding: var(--spacing-xl);
+
+}
+
+.backLink {
+  text-decoration: underline;
 }
