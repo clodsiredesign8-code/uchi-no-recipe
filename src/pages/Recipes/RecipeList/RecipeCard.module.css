@@ -1,6 +1,7 @@
 /* -------------------- カード全体 -------------------- */
 .recipeCard {
   display: flex;
+  position: relative;
   flex-direction: column;
   min-width: 0;
   padding: var(--spacing-md);
@@ -10,7 +11,7 @@
   box-shadow: 0 2px 6px rgb(86 37 4 / 20%);
 }
 
-/* ----------------- 写真とリアクションボタン -------------------- */
+/* ----------------- 写真とリアクションボタンのレイアウト -------------------- */
 .imageArea {
   position: relative;
   padding-bottom: var(--spacing-sm);
@@ -27,7 +28,7 @@
   position: absolute;
   right: 0;
   bottom: calc(-1 * var(--spacing-sm));
-  z-index: 1;
+  z-index: 2;
 
   /* アイコンと数字を横並びにし、縦位置を中央にそろえる */
   display: flex;
@@ -52,19 +53,34 @@
   cursor: pointer;
 }
 
-/* -------------------- 説明 -------------------- */
-/* 2行で省略する設定 */
-.recipeTitle,
-.recipeMemo {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;  /*古いブラウザ用*/
-  line-clamp: 2;  /*新しいブラウザ用*/
-  overflow: hidden;
-}
+/* -------------------- 料理名 -------------------- */
 
 /* タイトルの高さを常に2行分確保 */
 .recipeTitle {
   min-height: 2lh;
 }
 
+.recipeTitleLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ★Linkの疑似要素でカード全体をクリック可能にする */
+.recipeTitleLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+
+/* -------------------- 文章の省略設定 -------------------- */
+/* 2行で省略する設定 */
+.recipeTitle,
+.recipeOneLine {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;  /*古いブラウザ用*/
+  line-clamp: 2;  /*新しいブラウザ用*/
+  overflow: hidden;
+}

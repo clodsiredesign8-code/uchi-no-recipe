@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ThumbsUp } from "lucide-react";
 
 import styles from "./RecipeCard.module.css"
+import { Link } from "react-router";
 
 // ===================レシピカードのコンポーネント===================
 export function RecipeCard({recipe}) {
@@ -47,9 +48,19 @@ export function RecipeCard({recipe}) {
         </button>
       </div>
 
-      {/* 料理名とひとこと */}
-      <h3 className={`heading-4 ${styles.recipeTitle}`}>{recipe.title}</h3>
-      <p className={`caption ${styles.recipeMemo}`}>{recipe.oneLine}</p>
+      {/* 料理名 */}
+      <h4 className={`heading-4 ${styles.recipeTitle}`}>
+        {/* カード全体にかける透明なLink用のフィルター */}
+        <Link
+          to={`/recipes/${recipe.id}`}
+          className={styles.recipeTitleLink}
+        >
+          {recipe.title}
+        </Link>
+      </h4>
+
+      {/* ひとこと */}
+      <p className={`caption ${styles.recipeOneLine}`}>{recipe.oneLine}</p>
     </article>
   );
 }
