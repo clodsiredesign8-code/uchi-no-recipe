@@ -1,3 +1,156 @@
-.recipePage {
+/* -------------------- ページ全体 -------------------- */
+.recipeDetailPage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
   width: 100%;
+}
+
+.recipeDetailPage > article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+/* ============================== レシピ概要 ============================== */
+.recipeOverview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+
+  min-width: 0;
+  max-width: 400px;
+  padding: var(--spacing-md);
+  margin: var(--spacing-md);
+
+  background-color: var(--color-background-secondary);
+  border: 1px solid var(--color-action-tertiary);
+  box-shadow: 0 2px 6px rgb(86 37 4 / 20%);
+
+  transform: rotate(-4deg);
+}
+
+.recipeImage {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.oneLine {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+/* ============================== レシピ詳細 ============================== */
+/* 詳細全体 */
+.recipeContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+
+  width: 100%;
+}
+
+/* 詳細のh2の装飾 */
+.recipeContent h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+
+  margin: var(--spacing-sm);
+} 
+
+/* ★h2の左右にある線 */
+.recipeContent h2::before,
+.recipeContent h2::after {
+  content: "";
+  height: 2px;
+  background-color: var(--color-action-primary);
+}
+
+.recipeContent h2::before {
+  flex: 0 0 32px;
+}
+
+.recipeContent h2::after {
+  flex: 1;
+}
+
+
+/* -------------------- 材料 -------------------- */
+.ingredients li {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 var(--spacing-md);
+  padding: var(--spacing-sm);
+
+  border-bottom: 1px dashed var(--color-sub);
+}
+
+/* -------------------- 作り方 -------------------- */
+/* リストの親要素 */
+.steps ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin: 0 var(--spacing-md);
+  padding: var(--spacing-sm);
+  
+  list-style: none;
+}
+
+/* リストの1行 */
+.steps li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--spacing-sm);
+}
+
+/* 手順番号 */
+.stepNumber {
+  /* 要素は1つだが〇の中央に配置するためにflexコンテナにした */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+
+  background-color: var(--color-main);
+  color: var(--color-text-white);
+  line-height: 1;
+}
+
+/* -------------------- メモ -------------------- */
+.memo p {
+  margin: 0 var(--spacing-md);
+}
+
+/* ============================== レスポンシブ（PC） ============================== */
+@media (min-width: 768px) {
+  /* 横並び */
+  .recipeDetailPage {
+    gap: var(--spacing-lg);
+  }
+
+
+  .recipeDetailPage > article {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-2xl);
+  }
+
+  .recipeOverview {
+    flex: 0 0 40%;
+  }
+
+  .recipeContent {
+    flex: 1;
+    min-width: 0;
+  }
 }

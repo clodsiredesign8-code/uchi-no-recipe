@@ -1,8 +1,9 @@
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 
 import recipes from "../../../data/recipes.json"
 
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
+import { PageTitle } from "../../../components/common/PageTitle/PageTitle";
 
 import styles from "./RecipeDetailPage.module.css";
 
@@ -16,12 +17,82 @@ export function RecipeDetailPage() {
   // recipeに代入している
   const recipe = recipes.find((item) => item.id === recipeId);
 
-  
-  // -----------------ここからJSX----------------
+  // -------------------------ここからJSX----------------------
+  // もし、レシピがみつからなかった時にエラーにならないように先にエラー時の処理を記述
+  if(!recipe) {
+    return (
+      <AppLayout>
+        <div className={styles.recipeDetailPage}>
+          <h1 className={`heading-1`}>レシピが見つかりません</h1>
+          <p>指定されたレシピが見つかりませんでした。</p>
+          <Link to="/recipes">レシピ一覧に戻る</Link>
+        </div>
+      </AppLayout>
+    );
+  }
+
+  // ------------ここから正常時のJSX----------------
   return (
     <AppLayout>
-      <div className={styles.recipePage}>
-        <h1>レシピ詳細ページ（開発中）</h1>
+      <div className={styles.recipeDetailPage}>
+        <PageTitle familyName={recipe.title}/>
+
+        {/* ここからレシピの内容 */}
+        <article>
+          <section className={styles.recipeOverview}>
+            {/* 画像 */}
+            <img 
+              className={styles.recipeImage}
+              src={recipe.thumbnail}
+              alt={recipe.title}
+            />
+            {/* リアクションボタン */}
+            <span>{recipe.reactionCount}</span>
+            {/* ひとこと */}
+            <div className={styles.oneLine}>
+              <h3 className={`kei-3`}>ひとこと</h3>
+              <p>{recipe.oneLine}</p>
+            </div>
+          </section>
+
+          <div className={styles.recipeContent}>
+            {/* 材料 */}
+            <section className={styles.ingredients}>
+              <h2 className={`heading-2`}>材料</h2>
+              <ul>
+                {recipe.ingredients.map((ingredient) => (
+                  <li key={ingredient.name}>
+                    <span className={`text-medium`}>{ingredient.name}</span>
+                    <span className={`text-medium`}>{ingredient.amount}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {/* 作り方 */}
+            <section className={styles.steps}>
+              <h2 className={`heading-2`}>作り方</h2>
+              <ol>
+                {recipe.steps.map((step, index) => (
+                  <li key={index}>
+                    <span className={styles.stepNumber}>{index + 1}</span>
+                    <span 
+                      className={`text-medium ${styles.stepText}`}
+                    >
+                      {step}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            {/* メモ */}
+            <section className={styles.memo}>
+              <h2 className={`heading-2`}>メモ</h2>
+              <p>{recipe.memo}</p>
+            </section>
+          </div>
+        </article>
       </div>
     </AppLayout>
   );
