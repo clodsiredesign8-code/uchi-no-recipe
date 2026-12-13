@@ -45,7 +45,7 @@ export function RecipeDetailPage() {
           <h1 className={`kei-1 ${styles.recipeTitle}`}>{recipe.title}</h1>
 
           <LinkButton
-            to={`recipes/${recipe.id}/edit`} 
+            to={`/recipes/${recipe.id}/edit`} 
             variant="secondary"
             width="small"
             icon={<Pencil size={20}/>}
