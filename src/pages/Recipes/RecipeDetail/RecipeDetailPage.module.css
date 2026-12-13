@@ -13,6 +13,12 @@
   gap: var(--spacing-xl);
 }
 
+.recipeTitle {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
 /* ============================== レシピ概要 ============================== */
 .recipeOverview {
   display: flex;

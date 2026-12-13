@@ -37,7 +37,7 @@ export function RecipeDetailPage() {
   return (
     <AppLayout>
       <div className={styles.recipeDetailPage}>
-        <PageTitle familyName={recipe.title}/>
+        <h1 className={`kei-1 ${styles.recipeTitle}`}>{recipe.title}</h1>
 
         {/* ここからレシピの内容 */}
         <article>
