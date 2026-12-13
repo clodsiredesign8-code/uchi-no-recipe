@@ -1,9 +1,11 @@
 import { Link, useParams } from "react-router";
+import { Pencil, ArrowLeft } from "lucide-react";
 
 import recipes from "../../../data/recipes.json"
 
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
-import { PageTitle } from "../../../components/common/PageTitle/PageTitle";
+import { ReactionButton } from "../../../components/common/ReactionButton/ReactionButton";
+import { LinkButton } from "../../../components/common/Button/LinkButton";
 
 import styles from "./RecipeDetailPage.module.css";
 
@@ -37,19 +39,39 @@ export function RecipeDetailPage() {
   return (
     <AppLayout>
       <div className={styles.recipeDetailPage}>
-        <PageTitle familyName={recipe.title}/>
 
+        {/* タイトルと編集ボタン */}
+        <div className={styles.recipeHeading}>
+          <h1 className={`kei-1 ${styles.recipeTitle}`}>{recipe.title}</h1>
+
+          <LinkButton
+            to={`recipes/${recipe.id}/edit`} 
+            variant="secondary"
+            width="small"
+            icon={<Pencil size={20}/>}
+            className={styles.editButton}
+          >
+            編集する
+          </LinkButton>
+        </div>
+        
         {/* ここからレシピの内容 */}
         <article>
           <section className={styles.recipeOverview}>
-            {/* 画像 */}
-            <img 
-              className={styles.recipeImage}
-              src={recipe.thumbnail}
-              alt={recipe.title}
-            />
-            {/* リアクションボタン */}
-            {/* <span>{recipe.reactionCount}</span> */}
+            <div className={styles.imageArea}>
+              {/* 画像 */}
+              <img 
+                className={styles.recipeImage}
+                src={recipe.thumbnail}
+                alt={recipe.title}
+              />
+              {/* リアクションボタン */}
+              <ReactionButton
+                initialCount={recipe.reactionCount}
+                className={styles.reactionButtonLayout}
+              />
+            </div>
+
             {/* ひとこと */}
             <div className={styles.oneLine}>
               <h3 className={`kei-3`}>ひとこと</h3>
@@ -95,6 +117,15 @@ export function RecipeDetailPage() {
             </section>
           </div>
         </article>
+
+        {/* 一覧へ戻るボタン */}
+        <LinkButton
+          to={`/recipes`}
+
+          icon={<ArrowLeft size={20}/>}
+        >
+          レシピ一覧へ戻る
+        </LinkButton>
       </div>
     </AppLayout>
   );

@@ -13,6 +13,25 @@
   gap: var(--spacing-xl);
 }
 
+/* ============================== タイトルと編集ボタン ============================== */
+
+.recipeHeading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.recipeTitle {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+.editButton {
+  align-self: flex-end;
+}
+
+
 /* ============================== レシピ概要 ============================== */
 .recipeOverview {
   display: flex;
@@ -29,6 +48,18 @@
   box-shadow: 0 2px 6px rgb(86 37 4 / 20%);
 
   transform: rotate(-4deg);
+}
+
+.imageArea {
+  position: relative;
+  padding-bottom: var(--spacing-sm);
+}
+
+.reactionButtonLayout {
+  position: absolute;
+  right: 0;
+  bottom: calc(-1 * var(--spacing-sm));
+  z-index: 2;
 }
 
 .recipeImage {
