@@ -1,0 +1,27 @@
+.reactionButton {
+  /* アイコンと数字を横並びにし、縦位置を中央にそろえる */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0;
+
+  /* ボタンの見た目 */
+  border: 2px solid var(--color-main);
+  border-radius: 20px;
+
+  /* ★リアクションボタンの背景色 */
+  background-color: color-mix(
+    in srgb,
+    var(--color-background) 85%,
+    transparent
+  );
+  color: var(--color-action-primary);
+
+  cursor: pointer;
+}
+
+.reactionIcon {
+  width: 24px;
+  height: 24px;
+}
