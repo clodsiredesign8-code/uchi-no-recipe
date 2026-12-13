@@ -37,6 +37,18 @@
   transform: rotate(-4deg);
 }
 
+.imageArea {
+  position: relative;
+  padding-bottom: var(--spacing-sm);
+}
+
+.reactionButtonLayout {
+  position: absolute;
+  right: 0;
+  bottom: calc(-1 * var(--spacing-sm));
+  z-index: 2;
+}
+
 .recipeImage {
   width: 100%;
   aspect-ratio: 1 / 1;

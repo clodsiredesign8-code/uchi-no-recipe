@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router";
 import recipes from "../../../data/recipes.json"
 
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
-import { PageTitle } from "../../../components/common/PageTitle/PageTitle";
+import { ReactionButton } from "../../../components/common/ReactionButton/ReactionButton";
 
 import styles from "./RecipeDetailPage.module.css";
 
@@ -42,14 +42,20 @@ export function RecipeDetailPage() {
         {/* ここからレシピの内容 */}
         <article>
           <section className={styles.recipeOverview}>
-            {/* 画像 */}
-            <img 
-              className={styles.recipeImage}
-              src={recipe.thumbnail}
-              alt={recipe.title}
-            />
-            {/* リアクションボタン */}
-            {/* <span>{recipe.reactionCount}</span> */}
+            <div className={styles.imageArea}>
+              {/* 画像 */}
+              <img 
+                className={styles.recipeImage}
+                src={recipe.thumbnail}
+                alt={recipe.title}
+              />
+              {/* リアクションボタン */}
+              <ReactionButton
+                initialCount={recipe.reactionCount}
+                className={styles.reactionButtonLayout}
+              />
+            </div>
+
             {/* ひとこと */}
             <div className={styles.oneLine}>
               <h3 className={`kei-3`}>ひとこと</h3>
