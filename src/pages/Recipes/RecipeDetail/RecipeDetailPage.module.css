@@ -13,11 +13,24 @@
   gap: var(--spacing-xl);
 }
 
+/* ============================== タイトルと編集ボタン ============================== */
+
+.recipeHeading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
 .recipeTitle {
   width: 100%;
   margin: 0;
   text-align: center;
 }
+
+.editButton {
+  align-self: flex-end;
+}
+
 
 /* ============================== レシピ概要 ============================== */
 .recipeOverview {
