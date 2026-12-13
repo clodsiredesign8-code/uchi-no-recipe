@@ -105,3 +105,11 @@
 
   font-weight: var(--font-weight-regular);
 }
+
+/* ============================== レスポンシブ ============================== */
+@media (min-width: 768px){
+  .small {
+    width: 15%;
+    padding: 0;
+  }
+}

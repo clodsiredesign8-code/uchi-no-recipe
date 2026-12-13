@@ -10,6 +10,7 @@ import { LoginPage } from './pages/Auth/Login/LoginPage';
 
 import { RecipeListPage } from './pages/Recipes/RecipeList/RecipeListPage';
 import { RecipeDetailPage } from './pages/Recipes/RecipeDetail/RecipeDetailPage';
+import { RecipeEditPage } from './pages/Recipes/RecipeEdit/RecipeEditPage';
 import { RecipeCreatePage } from './pages/Recipes/RecipeCreate/RecipeCreatePage';
 
 import { MyPage } from './pages/Account/MyPage/MyPage';
@@ -44,7 +45,13 @@ export function App() {
           path='/recipes/:recipeId'
           element={ isLoggedIn ? (<RecipeDetailPage />) : (<Navigate to="/" replace />)}
         />
-
+        
+        {/* レシピ編集ページ */}
+        <Route
+          path='/recipes/:recipeId/edit'
+          element={isLoggedIn ? (<RecipeEditPage />) : (<Navigate to="/" replace />)}
+        />
+        
         {/* レシピ作成ページ */}
         <Route 
           path='/recipes/create'
