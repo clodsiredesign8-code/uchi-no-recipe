@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 import { AuthContext } from "../../../contexts/AuthContext";
 
 import { PageTitle } from "../../../components/common/PageTitle/PageTitle";
-import { ActionButton } from "../../../components/common/Button";
+import { ActionButton, LinkButton } from "../../../components/common/Button";
 import { Input } from "../../../components/common/Input/Input";
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
 
@@ -128,9 +128,9 @@ export function LoginPage() {
           </ActionButton>
           
           {/* PW忘れ */}
-          <ActionButton variant="text">
+          <LinkButton to="">
             パスワードをお忘れの方はこちら
-          </ActionButton>
+          </LinkButton>
         </section>
 
         <section>
@@ -141,9 +141,9 @@ export function LoginPage() {
 
         <section className={styles.registrationSection}>
           <h2 className={`heading-2`}>初めてご利用の方</h2>
-          <ActionButton variant="secondary">
+          <LinkButton to="" variant="secondary">
             アカウント登録
-          </ActionButton>
+          </LinkButton>
         </section>
 
         <ActionButton variant="text" onClick={handleComponents}>開発用コンポーネントページ</ActionButton>
