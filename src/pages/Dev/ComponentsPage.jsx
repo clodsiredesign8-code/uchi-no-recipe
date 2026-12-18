@@ -1,5 +1,6 @@
 import { ActionButton } from "../../components/common/Button";
-import { Input } from "../../components/common/Input/Input";
+import { TextInput } from "../../components/common/Form/TextInput";
+import { Textarea } from "../../components/common/Form/Textarea";
 import styles from "./ComponentsPage.module.css";
 
 export function ComponentsPage() {
@@ -30,7 +31,7 @@ export function ComponentsPage() {
       <section className={styles.section}>
         <h2 className={`heading-2`}>Form</h2>
         <div className={styles.formList}>
-          <Input
+          <TextInput
             label="氏名"
             name="name"
             required="true"
@@ -38,7 +39,7 @@ export function ComponentsPage() {
           />
 
           {/* 複数設定ありのテキストボックス */}
-          <Input
+          <TextInput
             label="氏名"
             labelSize="large"
             name="name"
@@ -46,6 +47,13 @@ export function ComponentsPage() {
             placeholder="氏名を入力してください"
             disabled="ture"
             error="ここは入力できません"
+          />
+
+          <Textarea
+            label="メモ"
+            name="memo"
+            rows={4}
+            placeholder="メモなど複数行の場合はこちらを使用"
           />
         </div>
         

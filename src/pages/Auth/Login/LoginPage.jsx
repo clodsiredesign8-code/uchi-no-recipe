@@ -5,7 +5,7 @@ import { AuthContext } from "../../../contexts/AuthContext";
 
 import { PageTitle } from "../../../components/common/PageTitle/PageTitle";
 import { ActionButton, LinkButton } from "../../../components/common/Button";
-import { Input } from "../../../components/common/Input/Input";
+import { TextInput } from "../../../components/common/Form/TextInput";
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
 
 import styles from "./LoginPage.module.css"; 
@@ -100,7 +100,7 @@ export function LoginPage() {
         {/* ログインフォーム */}
         <section className={styles.loginSection}>
           {/* メールアドレス */}
-          <Input
+          <TextInput
             label="メールアドレス"
             labelSize="large"
             type="email"
@@ -113,7 +113,7 @@ export function LoginPage() {
           />
 
           {/* パスワード */}
-          <Input
+          <TextInput
             label="パスワード"
             labelSize="large"
             type="password"

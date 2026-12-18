@@ -1,0 +1,32 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: 100%;
+}
+
+.label {
+  color: var(--color-text-base);
+}
+
+.label--default {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+}
+
+.label--large {
+  font-size: 20px;
+  font-weight: var(--font-weight-bold);
+}
+
+.required {
+  margin-left: var(--spacing-xs);
+  color: var(--color-action-tertiary);
+  font-size: var(--font-size-caption);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-danger);
+}
