@@ -3,7 +3,7 @@ import { FormField } from "./FormField";
 import styles from "./TextInput.module.css";
 
 export function TextInput ({
-  // 共通のprops
+  // 共通のFormFieldに関するprops
   label,
   labelSize = "default",
   type = "text",
@@ -14,6 +14,7 @@ export function TextInput ({
   value,
   onChange,
   placeholder,
+  maxLength,
   disabled = false,
 }) {
   // ======================= JSX =================
@@ -34,6 +35,7 @@ export function TextInput ({
         value={value}
         onChange={onChange}
         placeholder={placeholder}
+        maxLength={maxLength}
         required={required}
         disabled={disabled}
       />
