@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 import { AuthContext } from "../../../contexts/AuthContext";
 
 import { PageTitle } from "../../../components/common/PageTitle/PageTitle";
-import { Button } from "../../../components/common/Button";
+import { ActionButton } from "../../../components/common/Button";
 import { Input } from "../../../components/common/Input/Input";
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
 
@@ -76,12 +76,12 @@ export function LoginPage() {
               >
                 GitHub README
               </a>
-              <Button
+              <ActionButton
                 type="button"
                 onClick={() => setIsDevelopmentModalOpen(false)}
               >
                 アプリを見る
-              </Button>
+              </ActionButton>
             </section>
           </div>
         )}
@@ -123,14 +123,14 @@ export function LoginPage() {
             error={loginError}
           />
           {/* ログインボタン */}
-          <Button variant="primary" onClick={handleLogin}>
+          <ActionButton variant="primary" onClick={handleLogin}>
             ログイン
-          </Button>
+          </ActionButton>
           
           {/* PW忘れ */}
-          <Button variant="text">
+          <ActionButton variant="text">
             パスワードをお忘れの方はこちら
-          </Button>
+          </ActionButton>
         </section>
 
         <section>
@@ -141,12 +141,12 @@ export function LoginPage() {
 
         <section className={styles.registrationSection}>
           <h2 className={`heading-2`}>初めてご利用の方</h2>
-          <Button variant="secondary">
+          <ActionButton variant="secondary">
             アカウント登録
-          </Button>
+          </ActionButton>
         </section>
 
-        <Button variant="text" onClick={handleComponents}>開発用コンポーネントページ</Button>
+        <ActionButton variant="text" onClick={handleComponents}>開発用コンポーネントページ</ActionButton>
       </div>
     </AppLayout>
   );
