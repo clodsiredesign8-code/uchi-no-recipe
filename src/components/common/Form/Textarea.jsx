@@ -3,19 +3,28 @@ import { FormField } from "./FormField";
 import styles from "./Textarea.module.css";
 
 export function Textarea({
+  // -------------FormFieldに渡す共通のprops ---------------
   label,
   labelSize = "default",
+  required = false,
+  error,
+
+  // ------------ textarea要素に渡す固有のprops ---------------
+  // name:htmlForとエリアのidに設定し、結びつける
   name,
+  // valueとonChange：処理に関わる系
   value,
   onChange,
+  //placeholder
   placeholder,
+  // 行数の初期値
   rows = 4,
+  //最大文字（初期値はなし）
   maxLength,
-  required = false,
+  //入力無効かどうか
   disabled = false,
-  error,
 }) {
-  // ====================== JSX ====================
+  // =========================== JSX ===========================
   // FormFieldのchildren要素としてtextarea要素を配置している
   return (
     <FormField
@@ -25,8 +34,10 @@ export function Textarea({
       required={required}
       error={error}
     >
+      {/* 子要素としてテキストエリアがある */}
+      {/* テキストエリア固有の見た目はstyles.textareaで指定されている */}
       <textarea
-        className={styles.textarea}
+        className={`text ${styles.textarea}`}
         id={name}
         value={value}
         onChange={onChange}
