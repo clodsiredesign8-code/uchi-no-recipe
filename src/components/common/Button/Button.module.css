@@ -41,6 +41,11 @@
   width: 100%;
 }
 
+/* コンテンツに合わせるボタン */
+.content {
+  width: fit-content;
+}
+
 .small {
   width: 33%;
   padding: 0;

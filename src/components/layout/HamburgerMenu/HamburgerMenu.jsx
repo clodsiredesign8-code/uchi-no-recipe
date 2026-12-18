@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 
 import { PageTitle } from '../../common/PageTitle/PageTitle';
-import { Button } from '../../common/Button/Button';
+import { ActionButton } from '../../common/Button';
 import familyPhoto from '../../../assets/images/family-photo-sample.jpg';
 
 import styles from './HamburgerMenu.module.css';
@@ -117,13 +117,14 @@ export function HamburgerMenu({isMenuOpen, onMenuClose}) {
 
         {/* レシピ作成ボタン */}
         <div className={styles.recipeCreate}>
-          <Button
+          <ActionButton
             variant='recipe'
+            width='full'
             type='button'
             onClick={handleRecipeCreateClick}
           >
             レシピ<br />作成
-          </Button>
+          </ActionButton>
         </div>
       </div>
     </div>

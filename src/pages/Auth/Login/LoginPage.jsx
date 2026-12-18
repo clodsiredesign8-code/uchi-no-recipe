@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 import { AuthContext } from "../../../contexts/AuthContext";
 
 import { PageTitle } from "../../../components/common/PageTitle/PageTitle";
-import { Button } from "../../../components/common/Button";
+import { ActionButton, LinkButton } from "../../../components/common/Button";
 import { Input } from "../../../components/common/Input/Input";
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
 
@@ -62,10 +62,10 @@ export function LoginPage() {
                 開発状況
               </h2>
               <p className={styles.modalDate}>
-                最終更新：<time dateTime="2026-12-13">2026.12.13</time>
+                最終更新：<time dateTime="2026-12-18">2026.12.18</time>
               </p>
               <p className={styles.modalProgress}>
-                進捗：レシピ詳細の初期実装をしました
+                進捗：編集ページ作成に向けてボタンコンポーネントを再編しました
               </p>
               <p>詳しい開発状況はGitHubのREADMEをご覧ください</p>
               <a
@@ -76,12 +76,13 @@ export function LoginPage() {
               >
                 GitHub README
               </a>
-              <Button
+              <ActionButton
                 type="button"
+                width="full"
                 onClick={() => setIsDevelopmentModalOpen(false)}
               >
                 アプリを見る
-              </Button>
+              </ActionButton>
             </section>
           </div>
         )}
@@ -123,14 +124,14 @@ export function LoginPage() {
             error={loginError}
           />
           {/* ログインボタン */}
-          <Button variant="primary" onClick={handleLogin}>
+          <ActionButton variant="primary" width="full" onClick={handleLogin}>
             ログイン
-          </Button>
+          </ActionButton>
           
           {/* PW忘れ */}
-          <Button variant="text">
+          <LinkButton to="">
             パスワードをお忘れの方はこちら
-          </Button>
+          </LinkButton>
         </section>
 
         <section>
@@ -141,12 +142,12 @@ export function LoginPage() {
 
         <section className={styles.registrationSection}>
           <h2 className={`heading-2`}>初めてご利用の方</h2>
-          <Button variant="secondary">
+          <LinkButton to="" variant="secondary" width="full">
             アカウント登録
-          </Button>
+          </LinkButton>
         </section>
 
-        <Button variant="text" onClick={handleComponents}>開発用コンポーネントページ</Button>
+        <ActionButton variant="text" onClick={handleComponents}>開発用コンポーネントページ</ActionButton>
       </div>
     </AppLayout>
   );

@@ -6,7 +6,7 @@ import { AuthContext } from "../../../contexts/AuthContext";
 
 import { PageTitle } from "../../../components/common/PageTitle/PageTitle";
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
-import { Button } from "../../../components/common/Button";
+import { ActionButton } from "../../../components/common/Button";
 
 import { RecipeCard } from "./RecipeCard";
 
@@ -46,9 +46,9 @@ export function RecipeListPage() {
             レシピ未登録確認用
           </Link>
 
-          <Button variant="text" onClick={handleLogout}>
+          <ActionButton variant="text" onClick={handleLogout}>
             ログアウト
-          </Button>
+          </ActionButton>
         </div>
       </div>
     </AppLayout>

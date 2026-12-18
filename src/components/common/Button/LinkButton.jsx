@@ -1,27 +1,24 @@
 import { Link } from "react-router";
-import styles from "./Button.module.css";
 
+import { ButtonBase } from "./ButtonBase";
+
+// LinkButtonとして呼び出された場合は、
+// 1)to,を取り出してLink要素のtoとして入れる
+// 2)variant,widthにはリンクボタンとしての初期値を入れる
+// 3)asとしてLinkを指定して、遷移先と残りのpropsをButtonBaseに渡す
 export function LinkButton({
   to,
   variant = "text",
-  width="full",
-  icon = null,
-  className = "",
-  children
+  width="content",
+  ...props
 }){
   return(
-    <Link
+    <ButtonBase
+      as={Link}
       to={to}
-      className={`
-        ${styles.button} 
-        ${styles[variant]} 
-        ${styles[width]}
-        ${icon ? styles.withIcon : ""}
-        ${className}
-      `}
-    >
-      {icon}
-      {children}
-    </Link>
+      variant={variant}
+      width={width}
+      {...props}
+    />
   );
 }
