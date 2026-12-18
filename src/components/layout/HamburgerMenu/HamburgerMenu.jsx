@@ -119,6 +119,7 @@ export function HamburgerMenu({isMenuOpen, onMenuClose}) {
         <div className={styles.recipeCreate}>
           <ActionButton
             variant='recipe'
+            width='full'
             type='button'
             onClick={handleRecipeCreateClick}
           >

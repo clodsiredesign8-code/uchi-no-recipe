@@ -16,9 +16,9 @@ export function ComponentsPage() {
 
         <div className={styles.buttonList}>
           <div className={styles.buttonFullWidth}>
-            <ActionButton variant="primary">プライマリー</ActionButton>
-            <ActionButton variant="secondary">セカンダリー</ActionButton>
-            <ActionButton variant="danger">デンジャー</ActionButton>
+            <ActionButton variant="primary" width="full">プライマリー</ActionButton>
+            <ActionButton variant="secondary" width="full">セカンダリー</ActionButton>
+            <ActionButton variant="danger" width="full">デンジャー</ActionButton>
           </div>
           <ActionButton variant="recipe">レシピ<br />作成</ActionButton>
           <ActionButton variant="tertiary">ターシャリー</ActionButton>

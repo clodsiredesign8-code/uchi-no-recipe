@@ -78,6 +78,7 @@ export function LoginPage() {
               </a>
               <ActionButton
                 type="button"
+                width="full"
                 onClick={() => setIsDevelopmentModalOpen(false)}
               >
                 アプリを見る
@@ -123,7 +124,7 @@ export function LoginPage() {
             error={loginError}
           />
           {/* ログインボタン */}
-          <ActionButton variant="primary" onClick={handleLogin}>
+          <ActionButton variant="primary" width="full" onClick={handleLogin}>
             ログイン
           </ActionButton>
           
@@ -141,7 +142,7 @@ export function LoginPage() {
 
         <section className={styles.registrationSection}>
           <h2 className={`heading-2`}>初めてご利用の方</h2>
-          <LinkButton to="" variant="secondary">
+          <LinkButton to="" variant="secondary" width="full">
             アカウント登録
           </LinkButton>
         </section>
