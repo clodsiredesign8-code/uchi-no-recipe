@@ -5,6 +5,7 @@ import { ButtonBase } from "./ButtonBase";
 export function ActionButton({
   type = "button",
   onClick,
+  width = "content",
   ...props
 }) {
   return (
@@ -12,6 +13,7 @@ export function ActionButton({
       as="button"
       type={type}
       onClick={onClick}
+      width={width}
       {...props}
     />
   );

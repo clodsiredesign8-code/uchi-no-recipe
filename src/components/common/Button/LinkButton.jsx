@@ -9,7 +9,7 @@ import { ButtonBase } from "./ButtonBase";
 export function LinkButton({
   to,
   variant = "text",
-  width="full",
+  width="content",
   icon = null,
   ...props
 }){
