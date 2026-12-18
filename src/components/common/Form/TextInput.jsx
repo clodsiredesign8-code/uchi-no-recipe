@@ -3,19 +3,21 @@ import { FormField } from "./FormField";
 import styles from "./TextInput.module.css";
 
 export function TextInput ({
+  // 共通のprops
   label,
   labelSize = "default",
   type = "text",
+  required = false,
+  error,
+  // inputに渡すprops
   name,
   value,
   onChange,
   placeholder,
-  required = false,
   disabled = false,
-  error
 }) {
   // ======================= JSX =================
-  // FormFieldコンポ―ネントのchildrenとしてTextInputを配置してコンポ―ネントにしている
+  // FormField のchildrenとしてinput要素を配置している
   return(
     <FormField
       label={label}
@@ -24,8 +26,9 @@ export function TextInput ({
       required={required}
       error={error}
     >
+      {/* 子要素としてinputタグがある */}
       <input
-        className={styles.input}
+        className={`text ${styles.input}`}
         id={name}
         type={type}
         value={value}

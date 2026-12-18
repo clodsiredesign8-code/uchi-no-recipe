@@ -7,11 +7,7 @@
   border: 1px solid var(--color-text-base);
   border-radius: 8px;
 
-  /* global.cssの値でいいけど、ブラウザによるかもだから一応明示的に記載 */
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-base);
   color: var(--color-text-base);
-
   background-color: var(--color-background-white);
 }
 

@@ -34,7 +34,7 @@ export function Textarea({
       required={required}
       error={error}
     >
-      {/* 子要素としてテキストエリアがある */}
+      {/* 子要素としてtextareaタグがある */}
       {/* テキストエリア固有の見た目はstyles.textareaで指定されている */}
       <textarea
         className={`text ${styles.textarea}`}
