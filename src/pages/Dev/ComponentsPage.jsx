@@ -1,4 +1,4 @@
-import { Button } from "../../components/common/Button";
+import { ActionButton } from "../../components/common/Button";
 import { Input } from "../../components/common/Input/Input";
 import styles from "./ComponentsPage.module.css";
 
@@ -16,13 +16,13 @@ export function ComponentsPage() {
 
         <div className={styles.buttonList}>
           <div className={styles.buttonFullWidth}>
-            <Button variant="primary">プライマリー</Button>
-            <Button variant="secondary">セカンダリー</Button>
-            <Button variant="danger">デンジャー</Button>
+            <ActionButton variant="primary">プライマリー</ActionButton>
+            <ActionButton variant="secondary">セカンダリー</ActionButton>
+            <ActionButton variant="danger">デンジャー</ActionButton>
           </div>
-          <Button variant="recipe">レシピ<br />作成</Button>
-          <Button variant="tertiary">ターシャリー</Button>
-          <Button variant="text">テキストボタン</Button>
+          <ActionButton variant="recipe">レシピ<br />作成</ActionButton>
+          <ActionButton variant="tertiary">ターシャリー</ActionButton>
+          <ActionButton variant="text">テキストボタン</ActionButton>
         </div>
       </section>
 
