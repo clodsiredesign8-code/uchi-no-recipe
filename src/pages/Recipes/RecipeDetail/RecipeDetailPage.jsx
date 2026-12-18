@@ -5,7 +5,7 @@ import recipes from "../../../data/recipes.json"
 
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
 import { ReactionButton } from "../../../components/common/ReactionButton/ReactionButton";
-import { LinkButton } from "../../../components/common/Button/LinkButton";
+import { LinkButton } from "../../../components/common/Button";
 
 import styles from "./RecipeDetailPage.module.css";
 
@@ -47,7 +47,6 @@ export function RecipeDetailPage() {
           <LinkButton
             to={`/recipes/${recipe.id}/edit`} 
             variant="secondary"
-            width="small"
             icon={<Pencil size={20}/>}
             className={styles.editButton}
           >
@@ -121,6 +120,7 @@ export function RecipeDetailPage() {
         {/* 一覧へ戻るボタン */}
         <LinkButton
           to={`/recipes`}
+          width="content"
 
           icon={<ArrowLeft size={20}/>}
         >
