@@ -10,7 +10,6 @@ export function LinkButton({
   to,
   variant = "text",
   width="content",
-  icon = null,
   ...props
 }){
   return(
