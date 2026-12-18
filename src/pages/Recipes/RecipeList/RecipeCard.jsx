@@ -1,26 +1,21 @@
-import { Link } from "react-router";
+import { Link } from 'react-router';
 
-import { ReactionButton } from "../../../components/common/ReactionButton/ReactionButton";
+import { ReactionButton } from '../components/ReactionButton/ReactionButton';
 
-import styles from "./RecipeCard.module.css"
+import styles from './RecipeCard.module.css';
 
 // ===================レシピカードのコンポーネント===================
-export function RecipeCard({recipe}) {
-
+export function RecipeCard({ recipe }) {
   // --------------------ここから返すJSX-------------------
-  return(
+  return (
     <article className={styles.recipeCard}>
       {/* 画像とリアクションボタン */}
       <div className={styles.imageArea}>
-        <img
-          className={styles.recipeImage}
-          src={recipe.thumbnail}
-          alt={recipe.title}
-        />
+        <img className={styles.recipeImage} src={recipe.thumbnail} alt={recipe.title} />
         {/* リアクションボタン */}
-        <ReactionButton 
+        <ReactionButton
           initialCount={recipe.reactionCount}
-          className={styles.reactionButtonPosition}  
+          className={styles.reactionButtonPosition}
         />
       </div>
 
