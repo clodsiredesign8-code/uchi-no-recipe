@@ -1,14 +1,13 @@
-import { Link, useParams } from "react-router";
-import { Pencil, ArrowLeft } from "lucide-react";
+import { Link, useParams } from 'react-router';
+import { Pencil, ArrowLeft } from 'lucide-react';
 
-import recipes from "../../../data/recipes.json"
+import recipes from '../../../data/recipes.json';
 
-import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
-import { ReactionButton } from "../../../components/common/ReactionButton/ReactionButton";
-import { LinkButton } from "../../../components/common/Button";
+import { AppLayout } from '../../../components/layout/AppLayout/AppLayout';
+import { ReactionButton } from '../components/ReactionButton/ReactionButton';
+import { LinkButton } from '../../../components/common/Button';
 
-import styles from "./RecipeDetailPage.module.css";
-
+import styles from './RecipeDetailPage.module.css';
 
 // ======================ここからレシピ詳細のコンポーネント=========================
 export function RecipeDetailPage() {
@@ -21,7 +20,7 @@ export function RecipeDetailPage() {
 
   // -------------------------ここからJSX----------------------
   // もし、レシピがみつからなかった時にエラーにならないように先にエラー時の処理を記述
-  if(!recipe) {
+  if (!recipe) {
     return (
       <AppLayout>
         <div className={styles.notFound}>
@@ -39,31 +38,26 @@ export function RecipeDetailPage() {
   return (
     <AppLayout>
       <div className={styles.recipeDetailPage}>
-
         {/* タイトルと編集ボタン */}
         <div className={styles.recipeHeading}>
           <h1 className={`kei-1 ${styles.recipeTitle}`}>{recipe.title}</h1>
 
           <LinkButton
-            to={`/recipes/${recipe.id}/edit`} 
+            to={`/recipes/${recipe.id}/edit`}
             variant="secondary"
-            icon={<Pencil size={20}/>}
+            icon={<Pencil size={20} />}
             className={styles.editButton}
           >
             編集する
           </LinkButton>
         </div>
-        
+
         {/* ここからレシピの内容 */}
         <article>
           <section className={styles.recipeOverview}>
             <div className={styles.imageArea}>
               {/* 画像 */}
-              <img 
-                className={styles.recipeImage}
-                src={recipe.thumbnail}
-                alt={recipe.title}
-              />
+              <img className={styles.recipeImage} src={recipe.thumbnail} alt={recipe.title} />
               {/* リアクションボタン */}
               <ReactionButton
                 initialCount={recipe.reactionCount}
@@ -99,11 +93,7 @@ export function RecipeDetailPage() {
                 {recipe.steps.map((step, index) => (
                   <li key={index}>
                     <span className={styles.stepNumber}>{index + 1}</span>
-                    <span 
-                      className={`text-medium ${styles.stepText}`}
-                    >
-                      {step}
-                    </span>
+                    <span className={`text-medium ${styles.stepText}`}>{step}</span>
                   </li>
                 ))}
               </ol>
@@ -118,12 +108,7 @@ export function RecipeDetailPage() {
         </article>
 
         {/* 一覧へ戻るボタン */}
-        <LinkButton
-          to={`/recipes`}
-          width="content"
-
-          icon={<ArrowLeft size={20}/>}
-        >
+        <LinkButton to={`/recipes`} width="content" icon={<ArrowLeft size={20} />}>
           レシピ一覧へ戻る
         </LinkButton>
       </div>
