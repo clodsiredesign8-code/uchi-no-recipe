@@ -19,7 +19,7 @@ function toRecipe(row) {
   };
 }
 
-// ======================== レシピをDBに登録する関数 ================
+// ======================== レシピをDBに登録する関数createRecipe()の処理定義 ================
 export async function createRecipe({
   title,
   oneLine,
@@ -36,22 +36,19 @@ export async function createRecipe({
     steps: steps,
     memo: memo || null,
   };
-
   // 指示2.supabaseのレシピテーブルをrecipeTableと定義
   const recipesTable = supabase.from("recipes");
-
   // 指示3.recipeTableにrecipeToInsert（引数のまとまり）をinsertする指示をinsertQueryと定義
   const insertQuery = recipesTable.insert(recipeToInsert);
-
   // 指示4.insertQueryした行のデータを取り出す指示をselectQueryと定義
   const selectQuery = insertQuery.select();
-
   // 指示5.返ってくるデータを1つのオブジェクトにする指示をsingleQueryと定義
+  // （insertは複数同時にもできるため結果が配列で返ってくるため、0番目だけのものを1つのオブジェクトにする）
   const singleQuery = selectQuery.single();
 
   // -------2.メインの処理.組み立てた2~5の指示をsupabaseへ送り、その結果をresultに代入-------
-  // 非同期処理のため、返事が返ってくるまで待ち、結果が返ってきたらresultに代入される。
-  // supabaseからの返事のルールとしてdataとerrorが返ってくる。
+  // 非同期処理のため、返事が返ってくるまで待ち、結果が返ってきたらresultに代入される
+  // supabaseからの返事のルールとしてdataとerrorが返ってくる
   // dataの中にはselect()で取り出したinsertしたレシピの内容が入っている
   const result = await singleQuery;
 
