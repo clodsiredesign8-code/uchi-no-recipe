@@ -3,7 +3,8 @@
 
 import { supabase } from "./supabaseClient.js";
 
-// =================== Reactプロジェクト側の単語の値とDBの値を結びつける処理 ====================
+// --------------------- 準備 ------------------------
+// resultで返ってきた内容をReact側のキャメルケースにあてはめるための補足的な処理の関数を先に定義------
 function toRecipe(row) {
   return {
     id: row.id,
@@ -19,7 +20,7 @@ function toRecipe(row) {
   };
 }
 
-// ======================== レシピをDBに登録する関数createRecipe()の処理定義 ================
+// =============★通信する重要な関数createRecipe：レシピをDBに登録する処理を定義 ================
 export async function createRecipe({
   title,
   oneLine,
@@ -46,7 +47,7 @@ export async function createRecipe({
   // （insertは複数同時にもできるため結果が配列で返ってくるため、0番目だけのものを1つのオブジェクトにする）
   const singleQuery = selectQuery.single();
 
-  // -------2.メインの処理.組み立てた2~5の指示をsupabaseへ送り、その結果をresultに代入-------
+  // ------------------- 2.メインの処理.組み立てた2~5の指示をsupabaseへ送り、その結果をresultに代入-------
   // 非同期処理のため、返事が返ってくるまで待ち、結果が返ってきたらresultに代入される
   // supabaseからの返事のルールとしてdataとerrorが返ってくる
   // dataの中にはselect()で取り出したinsertしたレシピの内容が入っている
