@@ -6,6 +6,7 @@ import { RecipeForm } from "../components/RecipeForm/RecipeForm";
 import styles from "./RecipeCreatePage.module.css";
 
 export function RecipeCreatePage() {
+  // ---------------------- 準備 -----------------------------
   // 準備1：RecipeFormのonSubmitとして渡すhandleCreateRecipe関数を定義する
   // ★実際に通信を行うのはcreateRecipe。ここではそのcreateRecipeを呼び出して処理を作っている。
   async function handleCreateRecipe(values) {
