@@ -62,10 +62,10 @@ export function LoginPage() {
                 開発状況
               </h2>
               <p className={styles.modalDate}>
-                最終更新：<time dateTime="2026-12-18">2026.12.18</time>
+                最終更新：<time dateTime="2026-12-24">2026.12.24</time>
               </p>
               <p className={styles.modalProgress}>
-                進捗：編集ページ作成に向けてボタンコンポーネントを再編しました
+                進捗：12/23よりsupabaseを使ったCRUD機能の実装に着手しています
               </p>
               <p>詳しい開発状況はGitHubのREADMEをご覧ください</p>
               <a
