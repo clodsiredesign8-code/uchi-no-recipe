@@ -66,7 +66,7 @@ create policy "dev_only_all"
 create index recipes_group_id_idx
   on public.recipes(group_id);
 
--- 5.初期データのサンプルレシピを作成
+-- ============= 5.初期データのサンプルレシピを作成 ================
 insert into public.recipes(title, one_line, ingredients, steps, memo)
 values (
   'サンプルの味噌汁',
@@ -77,3 +77,41 @@ values (
   '["水を沸かす","豆腐を入れる","味噌を溶く"]'::jsonb,
   '初期データです。自由に編集削除して大丈夫です。'
 );
+
+-- ========== 6.レシピテーブルの登録の上限を100件にする設定を追加 ==========
+-- やっていること：insert時に発動するトリガーを設定。そのトリガーの処理がcheck_recipes_limit()という関数
+
+-- ----------- 準備：check_recipes_limitという関数を定義 -------------------
+create or replace function public.check_recipes_limit()
+-- 宣言1：戻り値として最後になにか（trigger）を返すトリガー用関数であることを宣言
+returns trigger
+-- 宣言2：中身の処理をplpgsqlで書くとこを宣言
+language plpgsql
+
+-- 関数の処理を定義
+as $$
+begin
+  -- 処理1：同時に登録されても順番に処理させる
+  perform pg_advisory_xact_lock(hashtext('recipes_limit'));
+
+  -- 処理2：100件以上の場合は上限に達したことを伝える
+  if (select count(*) from public.recipes) >= 100 then
+    raise exception 'recipe limit reached';
+  end if;
+
+  -- 処理3：処理2が起きなければ新しく入れる行をそのまま通す
+  return new;
+end;
+$$;
+
+-- ------------------ここからがトリガーに関する定義 -------------------
+-- 2回目以降で実行した時にすでにこのtriggerがあれば古いtriggerは消す指示
+drop trigger if exists recipes_limit_trigger on public.recipes;
+
+-- recipes_limit_triggerというトリガーを作る
+create trigger recipes_limit_trigger
+-- レシピテーブルに新しい行を入れる前にそのトリガーを置く
+before insert on public.recipes
+for each row
+
+execute function public.check_recipes_limit();
