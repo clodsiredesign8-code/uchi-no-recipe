@@ -53,7 +53,7 @@ export function ComponentsPage() {
             label="メモ"
             name="memo"
             rows={4}
-            placeholder="メモなど複数行の場合はこちらを使用"
+            placeholder="メモなど。長くなると文章量によって高さがのびる。"
           />
         </div>
         
