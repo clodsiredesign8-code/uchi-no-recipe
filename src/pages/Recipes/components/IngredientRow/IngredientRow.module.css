@@ -1,0 +1,12 @@
+.row {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: flex-end;
+}
+
+.nameField {
+  flex: 6;
+}
+.amountField {
+  flex: 4;
+}
