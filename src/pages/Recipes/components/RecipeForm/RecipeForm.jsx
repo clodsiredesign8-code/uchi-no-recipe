@@ -8,6 +8,9 @@ import { TextInput } from "../../../../components/common/Form/TextInput";
 import { Textarea } from "../../../../components/common/Form/Textarea";
 import { ActionButton } from "../../../../components/common/Button";
 
+import { IngredientRow } from "../IngredientRow/IngredientRow";
+import { StepRow } from "../StepRow/StepRow";
+
 import styles from "./RecipeForm.module.css";
 
 export function RecipeForm({
@@ -60,6 +63,7 @@ export function RecipeForm({
     // noValidateはブラウザ標準の入力チェックを中止
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
       {/* それぞれvalueは状態変数にして、中身が書き換わったら最新のものをvalueにする */}
+      
       {/* 料理名 */}
       <TextInput 
         label="料理名"
@@ -85,10 +89,36 @@ export function RecipeForm({
         onChange={(event) => setOneLine(event.target.value)}     
       />
 
+      {/* 材料 */}
+      <section className={styles.section}>
+        <h2 className="heading-4">材料</h2>
+        <IngredientRow
+          index={0}
+          ingredientName="卵"
+          ingredientAmount="2個"
+          onChangeName={() => {}}
+          onChangeAmount={() => {}}
+          onRemove={() => {}}
+        />
+      </section>
+
+      {/* 作り方 */}
+      {/* 作り方のみラベルを使わずに別で見出しを用意 */}
+      <section className={styles.section}>
+        <h2 className="heading-4">作り方</h2>
+        <StepRow 
+          index={0}
+          text="卵を溶く"
+          onChangeText={() => {}}
+          onRemove={() => {}}
+        />
+      </section>
+
       {/* メモ */}
       <Textarea 
         label="メモ"
         name="memo"
+        rows={4}
         placeholder="料理のコツなど自由に記入できます。"
         value={memo}
         onChange={(event) => setMemo(event.target.value)}     
