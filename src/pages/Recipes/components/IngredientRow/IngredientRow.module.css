@@ -1,7 +1,12 @@
 .row {
   display: flex;
   gap: var(--spacing-sm);
-  align-items: flex-end;
+  align-items: center;
+}
+
+.dragIcon {
+  display: flex;
+  color: var(--color-text-placeholder);
 }
 
 .nameField {
