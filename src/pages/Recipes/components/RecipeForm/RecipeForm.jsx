@@ -13,12 +13,14 @@ import { StepRow } from "../StepRow/StepRow";
 
 import styles from "./RecipeForm.module.css";
 
+// =================================== ここからコンポーネント関数 =========================
 export function RecipeForm({
-  // 最初の値、作成と編集で変わる
+  // 作成ページと編集ページの両方で使えるようにpropsを設定
+  // 初期の入力値
   initialValues, 
-  // 実際の処理を各ページ側で設定できる
+  // ボタン押下時の処理
   onSubmit, 
-  // "保存する"か"更新する"
+  // ボタンのラベル
   submitLabel
 }) {
   // ---------------　準備1:useState ---------------------
@@ -58,7 +60,7 @@ export function RecipeForm({
     });
   }
 
-  // =================== JSX ======================
+  // ======================================= JSX =======================================
   return (
     // noValidateはブラウザ標準の入力チェックを中止
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
