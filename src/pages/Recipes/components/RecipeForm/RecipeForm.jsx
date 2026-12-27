@@ -25,9 +25,9 @@ export function RecipeForm({
   // ボタンのラベル
   submitLabel
 }) {
-  // =========================== 準備 =================================
+  // ========================================== 準備 ========================================
   
-  // -----------------------　準備1:useState ------------------------
+  // -----------------------　準備1:変化する値をuseStateで管理 ------------------------
   // useStateを使ってそれぞれのvalueを状態変数として管理できるように定義
   // オプショナルチェーンはinitialValuesがなくてもエラーにならないようにするため
   // 料理名
@@ -44,12 +44,64 @@ export function RecipeForm({
   );
   // メモ
   const [ memo, setMemo ] = useState(initialValues?.memo ?? "");
-
-
-  // ---------------------　準備2:handleSubmit(保存ボタンを押したときの処理) ---------------------
-  // 必須項目のため未入力時のエラーメッセージを状態変数で管理
+  // エラーメッセージ（必須項目がないときの）
   const [ titleError, setTitleError] = useState("");
 
+  // ------------------　準備2:材料セクションのアクションボタンの操作を定義 ---------------------
+  // 2-1.材料追加ボタン
+  function handleAddIngredient() {
+    setIngredients((currentIngredients) => [...currentIngredients,{ name: "", amount: ""}]);
+  }
+  // 2-2. 材料削除ボタン
+  function handleRemoveIngredient(index) {
+    setIngredients((currentIngredients) =>
+    // ★filter：要素を1つずつ見て、条件に合うものだけを残した新しい配列を作る
+    // 今回は要素そのものは使わず、第二引数の行番号だけを見る。消したい行番号以外の行番号の要素で新たな配列を作る
+      currentIngredients.filter((_, currentIndex) => currentIndex !== index));
+  }
+
+  // 2-3.材料名変更操作
+  function handleChangeIngredientName(index, value) {
+    setIngredients((currentIngredients) =>
+      // 現在の配列をもとにmapで新たな配列を作る
+      currentIngredients.map((ingredient, currentIndex) =>
+        // 指定されたindexと同じindexを持つ場合、スプレッド構文でnameがvalueに上書きされる。
+        // indexが該当しなければそのまま
+        // ★スプレッド構文で、同じ名前のプロパティは後ろで書いたもので上書きされる。
+        currentIndex === index ? {...ingredient, name: value } : ingredient));
+  }
+
+  // 2-4.分量変更操作
+  function handleChangeAmount(index, value) {
+    setIngredients((currentIngredients) =>
+      currentIngredients.map((ingredent, currentIndex) => 
+        currentIndex === index ? {...ingredent, amount: value} : ingredent));
+  }
+
+// ------------------ 準備3:作り方セクションの操作を定義 ---------------------
+// 3-1.作り方追加ボタン
+function handleAddStep() {
+  // スプレッド構文で配列に追加
+  setSteps((currentSteps) => [...currentSteps, ""]);
+}
+
+// 3-2.作り方削除ボタン
+function handleRemoveStep(index) {
+  setSteps((currentSteps) =>
+    // 該当のindexでないもので新たな配列を作成
+    currentSteps.filter((_, currentIndex) => currentIndex !== index)
+  );
+}
+
+// 3-3.作り方変更操作
+function handleChangeStepText(index, value) {
+  setSteps((currentSteps) =>
+    // 変更された該当のindexだった場合、stepは文字列のためそのstep自体がvalueになる
+    currentSteps.map((step, currentIndex) => currentIndex === index ? value : step));
+}
+  
+
+  // ---------------------　準備3:handleSubmit(保存ボタンを押したときの処理) ---------------------
   // formタグのonSubmitに設定した関数には送信イベントがeventとして渡される
   function handleSubmit(event) {
     // 処理1.ブラウザ標準の「ページを再読み込みして送信する」を中止
@@ -106,18 +158,18 @@ export function RecipeForm({
       {/* 材料 */}
       <IngredientsSection 
         ingredients={ingredients}
-        onChangeName={() => {}}
-        onChangeAmount={() => {}}
-        onRemove={() => {}}
-        onAdd={() => {}}
+        onChangeName={handleChangeIngredientName}
+        onChangeAmount={handleChangeAmount}
+        onRemove={handleRemoveIngredient}
+        onAdd={handleAddIngredient}
       />
 
       {/* 作り方 */}
       <StepsSection 
         steps={steps}
-        onChangeText={() => {}}
-        onRemove={() => {}}
-        onAdd={() => {}}
+        onChangeText={handleChangeStepText}
+        onRemove={handleRemoveStep}
+        onAdd={handleAddStep}
       />
 
       {/* メモ */}
