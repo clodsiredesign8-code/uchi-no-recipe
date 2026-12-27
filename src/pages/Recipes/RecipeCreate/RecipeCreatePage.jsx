@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate } from "react-router";
 
 import { createRecipe } from "../../../lib/recipesApi";
@@ -12,12 +13,18 @@ export function RecipeCreatePage() {
   // 準備1：保存後に詳細ページへ移動するためのNavigateを用意
   const navigate = useNavigate();
 
-  // 準備2：RecipeFormのonSaveとして渡すhandleCreateRecipe関数を定義する
+  // 準備2:保存処理のエラーを状態管理
+  const [ saveError, setSaveError ] = useState("");
+
+  // 準備3：RecipeFormのonSaveとして渡すhandleCreateRecipe関数を定義する
   // ★実際に通信を行うのはcreateRecipe。ここではそのcreateRecipeを呼び出して処理を作っている。
   async function handleCreateRecipe(recipeValues) {
-    // try:失敗するかもしれない処理を記述。
+    // 3-1.保存処理エラーを空欄に更新
+    setSaveError("");
+    
+    // 3-2.通信処理を呼び出して行う。try:失敗するかもしれない処理を記述。
     try {
-      // 成功時処理1.引数を使ってcreateRecipeを実行し、その結果をsavedRecipeに入れる
+      // 3-3.引数を使ってcreateRecipeを実行し、その結果をsavedRecipeに入れる
       const savedRecipe = await createRecipe({
         title: recipeValues.title,
         oneLine: recipeValues.oneLine,
@@ -26,12 +33,13 @@ export function RecipeCreatePage() {
         memo: recipeValues.memo
       });
 
-      // 成功時処理2.保存したレシピidのページへ遷移
+      // 3-4.保存したレシピidのページへ遷移
       navigate(`/recipes/${savedRecipe.id}`);
 
     } catch (error) {
       // エラー時処理.通信に失敗して何かしらのエラーが出た時の処理
       console.error("保存に失敗しました", error);
+      setSaveError("保存に失敗しました。もう一度お試しください。");
     }
   }
 
@@ -45,7 +53,11 @@ export function RecipeCreatePage() {
           DBに登録が成功するとコンソールに保存できたレシピとして出力される<br/>
           ※ドットアイコンの順番入れ替え機能の実装はCRUD機能実装後に実装予定
         </p>
+        
+        {/* 保存処理のエラー表示 */}
+        {saveError && <p className="caption">{saveError}</p>}
 
+        {/* レシピ入力欄 */}
         {/* initialValuesは作成ページなのでなし。RecipeFormの方で、ない場合は空欄が1つずつ入るようになっている。 */}
         <RecipeForm 
           onSave={handleCreateRecipe}
