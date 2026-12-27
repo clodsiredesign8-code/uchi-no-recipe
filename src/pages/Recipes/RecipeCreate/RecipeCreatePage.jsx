@@ -16,8 +16,8 @@ export function RecipeCreatePage() {
       const savedRecipe = await createRecipe({
         title: values.title,
         oneLine: values.oneLine,
-        ingredients: [],
-        steps: [],
+        ingredients: values.ingredients,
+        steps: values.steps,
         memo: values.memo
       });
 
