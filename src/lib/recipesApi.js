@@ -3,7 +3,7 @@
 
 import { supabase } from "./supabaseClient.js";
 
-// --------------------- 準備 ------------------------
+// =============================== 準備 ============================
 // resultで返ってきた内容をReact側のキャメルケースにあてはめるための補足的な処理の関数を先に定義------
 function toRecipe(row) {
   return {
@@ -20,7 +20,7 @@ function toRecipe(row) {
   };
 }
 
-// =============★Create処理の関数createRecipe：レシピをDBに登録する処理を定義 ================
+// =============★1.Create処理の関数createRecipe：レシピをDBに登録する処理を定義 ================
 export async function createRecipe({
   title,
   oneLine,
@@ -63,7 +63,7 @@ export async function createRecipe({
   return toRecipe(result.data);
 }
 
-// =============★Read機能の関数：getRecipeById：IDでレシピを1件取得する処理を定義 ================
+// =============★2.Read機能の関数：getRecipeById：IDでレシピを1件取得する処理を定義 ================
 export async function getRecipeById(id) {
   const result = await supabase
     .from("recipes")
@@ -81,4 +81,22 @@ export async function getRecipeById(id) {
 
     // errorがなければオブジェクトにtoRecipe処理を行う
     return toRecipe(result.data);
+}
+
+// =============★3.Read機能の関数：getRecipes：レシピを全件取得する処理を定義 ================
+export async function getRecipes() {
+  const result = await supabase
+    .from("recipes")
+    .select("*")
+    // 第一引数で基準を指定（今回はcreated_atで作成日時）
+    // 第二引数で昇順かどうか（今回はfalseで降順なので新しい順になる）
+    .order("created_at", { ascending: false });
+
+  if (result.error) {
+    throw result.error;
+  }
+
+  // select("*")によりすべてのレシピが配列で返ってくるため、
+  // その配列をもとにそれぞれtoRecipeした新しい配列を返す
+  return result.data.map((row) => toRecipe(row));
 }
