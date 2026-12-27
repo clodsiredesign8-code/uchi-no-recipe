@@ -1,10 +1,18 @@
 /* 入力欄 */
 .textarea {
   width: 100%;
-  min-height: 128px;
   padding: 12px 16px;
-  /* 利用者が上下方向に高さを変えられる */
-  resize: vertical;
+
+  /* 中身の量に合わせて高さを変える */
+  field-sizing: content;
+
+  /* 初期の高さはrowsで設定した行数の初期値に依存する */
+  /* 最小の高さは、rows × 1行分の高さ + 上下の余白24px + 上下の枠線2px */
+  min-height: calc(var(--textarea-rows) * 1lh + 26px);
+  /* 手動で高さは変えられない設定。field-sizing: content;と相性が悪いため　 */
+  resize: none;
+  /* 入力欄からはみ出した中身は見せない */
+  overflow: hidden;
 
   border: 1px solid var(--color-text-base);
   border-radius: 8px;

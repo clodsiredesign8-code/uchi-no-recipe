@@ -1,0 +1,21 @@
+.row {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: flex-start;
+}
+
+.dragIcon {
+  display: flex;
+  padding-top: 12px;
+  color: var(--color-text-placeholder);
+}
+
+.number {
+  padding-top: 12px;
+  font-weight: var(--font-weight-bold);
+}
+
+.textField {
+  flex: 1;
+  min-width: 0;
+}

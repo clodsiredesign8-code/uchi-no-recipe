@@ -111,6 +111,17 @@
   font-weight: var(--font-weight-regular);
 }
 
+/* アイコンのみボタン */
+.icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background-color: transparent;
+  color: var(--color-text-base);
+  border: none;
+  box-shadow: none;
+}
+
 /* ============================== レスポンシブ ============================== */
 @media (min-width: 768px){
   .small {
