@@ -4,12 +4,14 @@
 
 import { useState } from "react";
 
+// 料理名・ひとこと・メモ用
 import { TextInput } from "../../../../components/common/Form/TextInput";
 import { Textarea } from "../../../../components/common/Form/Textarea";
-import { ActionButton } from "../../../../components/common/Button";
-
+// 材料・作り方用
 import { IngredientsSection } from "../Ingredients/IngredientsSection";
-
+import { StepsSection } from "../Steps/StepsSection";
+// 保存ボタン用
+import { ActionButton } from "../../../../components/common/Button";
 
 import styles from "./RecipeForm.module.css";
 
@@ -37,7 +39,9 @@ export function RecipeForm({
     initialValues?.ingredients ?? [{ name: "", amount: ""}]
   );
   // 作り方
-
+  const [steps, setSteps] = useState(
+    initialValues?.steps ?? [""]
+  );
   // メモ
   const [ memo, setMemo ] = useState(initialValues?.memo ?? "");
 
@@ -109,7 +113,12 @@ export function RecipeForm({
       />
 
       {/* 作り方 */}
-
+      <StepsSection 
+        steps={steps}
+        onChangeText={() => {}}
+        onRemove={() => {}}
+        onAdd={() => {}}
+      />
 
       {/* メモ */}
       <Textarea 
