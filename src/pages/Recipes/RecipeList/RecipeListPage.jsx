@@ -42,7 +42,7 @@ export function RecipeListPage() {
         // （ここで一覧画面側で使える配列recipesにDBのデータが入る）
         setRecipes(loadedRecipes);
       } catch (error) {
-        // getRecipeByIdでerrorを投げられたいた場合の処理
+        // getRecipesでerrorを投げられていた場合の処理
         console.error("レシピ一覧の取得に失敗しました",error);
         setLoadError("レシピ一覧の取得に失敗しました。");
       } finally {

@@ -21,7 +21,7 @@ export function RecipeCreatePage() {
   async function handleCreateRecipe(recipeValues) {
     // 3-1.保存処理エラーを空欄に更新
     setSaveError("");
-    
+
     // 3-2.通信処理を呼び出して行う。try:失敗するかもしれない処理を記述。
     try {
       // 3-3.引数を使ってcreateRecipeを実行し、その結果をsavedRecipeに入れる
@@ -49,8 +49,6 @@ export function RecipeCreatePage() {
       <div className={styles.recipePage}>
         <h1>レシピ作成</h1>
         <p className="caption">
-          12/27supabaseへの登録は実装完了<br/>
-          DBに登録が成功するとコンソールに保存できたレシピとして出力される<br/>
           ※ドットアイコンの順番入れ替え機能の実装はCRUD機能実装後に実装予定
         </p>
         
