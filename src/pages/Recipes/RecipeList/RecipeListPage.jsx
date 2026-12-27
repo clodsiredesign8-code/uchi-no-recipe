@@ -1,8 +1,8 @@
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Link } from "react-router";
 
-import recipes from "../../../data/recipes.json"
 import { AuthContext } from "../../../contexts/AuthContext";
+import { getRecipes } from "../../../lib/recipesApi";
 
 import { PageTitle } from "../../../components/common/PageTitle/PageTitle";
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
@@ -14,15 +14,47 @@ import styles from "./RecipeListPage.module.css";
 
 // ======================ここからレシピ一覧のコンポーネント=========================
 export function RecipeListPage() {
-
-  // AuthContextからlogout関数を引用
+  
+  // ====================== 準備 ========================
+  // 準備1.AuthContextからlogout関数を引用し、handlelogout関数に設定
   const { logout } = useContext(AuthContext);
-
   function handleLogout() {
     // AuthContextから受け取ったログアウト関数を実行
     logout();
   }
-  
+
+  // 準備2.レシピのデータ、取得状態、取得結果（エラー）を状態変数で管理
+  const [ recipes, setRecipes ] = useState([]);
+  const [ isLoading, setIsLoading ] = useState(true);
+  const [ loadError, setLoadError ] = useState("");
+
+  // ★準備3.useEffectで起こす処理を定義
+  useEffect(() => {
+    async function loadRecipes() {
+      // 3-1.初期状態をセット
+      setIsLoading(true);
+      setLoadError("");
+
+      // 3-2.
+      try {
+        const loadedRecipes = await getRecipes();
+        // ★取得した結果を状態変数recipeにセット
+        // （ここで一覧画面側で使える配列recipesにDBのデータが入る）
+        setRecipes(loadedRecipes);
+      } catch (error) {
+        // getRecipesでerrorを投げられていた場合の処理
+        console.error("レシピ一覧の取得に失敗しました",error);
+        setLoadError("レシピ一覧の取得に失敗しました。");
+      } finally {
+        // 処理の最後に処理中をfalseにする
+        setIsLoading(false);
+      }
+    }
+
+    loadRecipes();
+    // 依存配列に[]を設定し、初回描画時にuseEffectが発動して取得する
+  }, []);
+
   // ----------------ここからJSX--------------
   return (
     <AppLayout>
@@ -31,12 +63,22 @@ export function RecipeListPage() {
 
         {/* レシピ一覧 */}
         <section className={styles.recipeGrid}>
-          {/* JSONファイルのrecipes配列をrecipeとして1つづつ取り出して、 */}
-          {/* その取り出したrecipeをpropsとしてRecipeCardに渡している */}
-          {recipes.map((recipe) => (
-            <RecipeCard key={recipe.id} recipe={recipe} />
-          ))}
+          {/* 読み込み中の表示 */}
+          {isLoading && <p>読み込み中_</p>}
+
+          {/* 読み込みエラーの表示 */}
+          {!isLoading && loadError && <p>{loadError}</p>}
           
+          {/* 登録レシピ0件の時の表示 */}
+          {!isLoading && !loadError && recipes.length === 0 && (
+            <p>レシピはまだありません。</p>
+          )}
+
+          {!isLoading && !loadError && 
+            recipes.map((recipe) =>(
+              <RecipeCard key={recipe.id} recipe={recipe} />
+            ))
+          }
         </section>
         
         

@@ -2,6 +2,8 @@ import { Link } from 'react-router';
 
 import { ReactionButton } from '../components/ReactionButton/ReactionButton';
 
+import defaultThumbnail from "../../../assets/images/default-thumbnail.png";
+
 import styles from './RecipeCard.module.css';
 
 // ===================レシピカードのコンポーネント===================
@@ -11,10 +13,14 @@ export function RecipeCard({ recipe }) {
     <article className={styles.recipeCard}>
       {/* 画像とリアクションボタン */}
       <div className={styles.imageArea}>
-        <img className={styles.recipeImage} src={recipe.thumbnail} alt={recipe.title} />
+        <img 
+          className={styles.recipeImage} 
+          src={recipe.thumbnail || defaultThumbnail} 
+          alt={recipe.title} 
+        />
         {/* リアクションボタン */}
         <ReactionButton
-          initialCount={recipe.reactionCount}
+          initialCount={recipe.reactionCount ?? 0}
           className={styles.reactionButtonPosition}
         />
       </div>

@@ -62,10 +62,11 @@ export function LoginPage() {
                 開発状況
               </h2>
               <p className={styles.modalDate}>
-                最終更新：<time dateTime="2026-12-24">2026.12.24</time>
+                最終更新：<time dateTime="2026-12-27">2026.12.27</time>
               </p>
               <p className={styles.modalProgress}>
-                進捗：12/23よりsupabaseを使ったCRUD機能の実装に着手しています
+                進捗：レシピ作成と閲覧機能を実装しました<br/>
+                ハンバーガーメニューのレシピ作成ボタンより作成すると詳細と一覧で確認できます
               </p>
               <p>詳しい開発状況はGitHubのREADMEをご覧ください</p>
               <a
