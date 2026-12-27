@@ -1,3 +1,5 @@
+import { useNavigate } from "react-router";
+
 import { createRecipe } from "../../../lib/recipesApi";
 
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
@@ -6,8 +8,11 @@ import { RecipeForm } from "../components/RecipeForm/RecipeForm";
 import styles from "./RecipeCreatePage.module.css";
 
 export function RecipeCreatePage() {
-  // ---------------------- 準備 -----------------------------
-  // 準備1：RecipeFormのonSaveとして渡すhandleCreateRecipe関数を定義する
+  // -------------------------- 準備 -----------------------------
+  // 準備1：保存後に詳細ページへ移動するためのNavigateを用意
+  const navigate = useNavigate();
+
+  // 準備2：RecipeFormのonSaveとして渡すhandleCreateRecipe関数を定義する
   // ★実際に通信を行うのはcreateRecipe。ここではそのcreateRecipeを呼び出して処理を作っている。
   async function handleCreateRecipe(recipeValues) {
     // try:失敗するかもしれない処理を記述。
@@ -21,11 +26,10 @@ export function RecipeCreatePage() {
         memo: recipeValues.memo
       });
 
-      // 成功時処理2.本来はここからこのsavedRecipeを使って詳細や一覧を作るが、
-      // 今はとりあえずコンソールに表示
-      console.log("保存できたレシピ",savedRecipe)
-    } catch (error) {
+      // 成功時処理2.保存したレシピidのページへ遷移
+      navigate(`/recipes/${savedRecipe.id}`);
 
+    } catch (error) {
       // エラー時処理.通信に失敗して何かしらのエラーが出た時の処理
       console.error("保存に失敗しました", error);
     }
