@@ -8,14 +8,14 @@ import { TextInput } from "../../../../components/common/Form/TextInput";
 import { Textarea } from "../../../../components/common/Form/Textarea";
 import { ActionButton } from "../../../../components/common/Button";
 
-import { IngredientRow } from "../Ingredients/IngredientRow";
-import { StepRow } from "../Steps/StepRow";
+import { IngredientsSection } from "../Ingredients/IngredientsSection";
+
 
 import styles from "./RecipeForm.module.css";
 
 // =================================== ここからコンポーネント関数 =========================
 export function RecipeForm({
-  // 作成ページと編集ページの両方で使えるようにpropsを設定
+  // ------------------ 設置ページより受け取るprops -------------
   // 初期の入力値
   initialValues, 
   // ボタン押下時の処理
@@ -23,15 +23,26 @@ export function RecipeForm({
   // ボタンのラベル
   submitLabel
 }) {
-  // ---------------　準備1:useState ---------------------
+  // =========================== 準備 =================================
+  
+  // -----------------------　準備1:useState ------------------------
   // useStateを使ってそれぞれのvalueを状態変数として管理できるように定義
-  // このキャメルケースの変数がcreateRecipe関数の処理の中（指示1）でDBのスネークケースの変数と対応する
   // オプショナルチェーンはinitialValuesがなくてもエラーにならないようにするため
+  // 料理名
   const [ title, setTitle ] = useState(initialValues?.title ?? "");
+  // ひとこと
   const [ oneLine, setOneLine ] = useState(initialValues?.oneLine ?? "");
+  // 材料
+  const [ ingredients, setIngredients ] = useState(
+    initialValues?.ingredients ?? [{ name: "", amount: ""}]
+  );
+  // 作り方
+
+  // メモ
   const [ memo, setMemo ] = useState(initialValues?.memo ?? "");
 
-  // ---------------　準備2:handleSubmit(保存ボタンを押したときの処理) ---------------------
+
+  // ---------------------　準備2:handleSubmit(保存ボタンを押したときの処理) ---------------------
   // 必須項目のため未入力時のエラーメッセージを状態変数で管理
   const [ titleError, setTitleError] = useState("");
 
@@ -39,16 +50,13 @@ export function RecipeForm({
   function handleSubmit(event) {
     // 処理1.ブラウザ標準の「ページを再読み込みして送信する」を中止
     event.preventDefault();
-
     // 処理2.料理名が空または空白だけならエラーを出して止める
     if (!title.trim()) {
       setTitleError("料理名を入力してください");
       return;
     }
-
     // 処理3.料理名が記入されていたらエラーメッセージを空にする
     setTitleError("");
-    
     // ★処理4.親ページからpropsとして受け取ったonSubmitに登録されている関数を呼び出す。
       // 作成か編集によってページごとに呼び出す関数が変わるのでここでは呼び出すだけ。
     // その際に引数としてtitleとoneLineとmemoを渡す
@@ -92,29 +100,16 @@ export function RecipeForm({
       />
 
       {/* 材料 */}
-      <section className={styles.section}>
-        <h2 className="heading-4">材料</h2>
-        <IngredientRow
-          index={0}
-          ingredientName="卵"
-          ingredientAmount="2個"
-          onChangeName={() => {}}
-          onChangeAmount={() => {}}
-          onRemove={() => {}}
-        />
-      </section>
+      <IngredientsSection 
+        ingredients={ingredients}
+        onChangeName={() => {}}
+        onChangeAmount={() => {}}
+        onRemove={() => {}}
+        onAdd={() => {}}
+      />
 
       {/* 作り方 */}
-      {/* 作り方のみラベルを使わずに別で見出しを用意 */}
-      <section className={styles.section}>
-        <h2 className="heading-4">作り方</h2>
-        <StepRow 
-          index={0}
-          text="卵を溶く"
-          onChangeText={() => {}}
-          onRemove={() => {}}
-        />
-      </section>
+
 
       {/* メモ */}
       <Textarea 
