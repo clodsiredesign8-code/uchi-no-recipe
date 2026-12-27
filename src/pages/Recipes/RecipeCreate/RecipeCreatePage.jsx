@@ -36,11 +36,14 @@ export function RecipeCreatePage() {
     <AppLayout>
       <div className={styles.recipePage}>
         <h1>レシピ作成</h1>
-        <p className="caption">まずはシンプルな料理名・ひとこと・メモのみでDBへ登録できるか実装中<br/>
-        DBに登録が成功するとコンソールに保存できたレシピとして出力される</p>
+        <p className="caption">
+          12/27supabaseへの登録は実装完了<br/>
+          DBに登録が成功するとコンソールに保存できたレシピとして出力される<br/>
+          ※ドットアイコンの順番入れ替え機能の実装はCRUD機能実装後に実装予定
+        </p>
 
+        {/* initialValuesは作成ページなのでなし。RecipeFormの方で、ない場合は空欄が1つずつ入るようになっている。 */}
         <RecipeForm 
-          initialValues={{title: "",oneLine: "", memo:""}}
           onSave={handleCreateRecipe}
           submitLabel="保存する"
         />
