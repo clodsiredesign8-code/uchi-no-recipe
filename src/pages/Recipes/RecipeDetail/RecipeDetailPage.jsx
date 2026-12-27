@@ -8,6 +8,8 @@ import { AppLayout } from '../../../components/layout/AppLayout/AppLayout';
 import { ReactionButton } from '../components/ReactionButton/ReactionButton';
 import { LinkButton } from '../../../components/common/Button';
 
+import defaultThumbnail from "../../../assets/images/default-thumbnail.png";
+
 import styles from './RecipeDetailPage.module.css';
 
 // ============================== ここからコンポーネント関数=====================================
@@ -102,9 +104,11 @@ export function RecipeDetailPage() {
             <div className={styles.imageArea}>
               {/* 画像 */}
               {/* （未実装のため）サムネイルがあれば表示 */}
-              {recipe.thumbnail && (
-                <img className={styles.recipeImage} src={recipe.thumbnail} alt={recipe.title} />
-              )}
+              <img 
+                className={styles.recipeImage} 
+                src={recipe.thumbnail || defaultThumbnail} 
+                alt={recipe.title} 
+              />
                          
               {/* リアクションボタン */}
               {/* （未実装のため）一旦0を表示 */}
