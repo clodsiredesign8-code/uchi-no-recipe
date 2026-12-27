@@ -20,7 +20,7 @@ function toRecipe(row) {
   };
 }
 
-// =============★通信する重要な関数createRecipe：レシピをDBに登録する処理を定義 ================
+// =============★Create処理の関数createRecipe：レシピをDBに登録する処理を定義 ================
 export async function createRecipe({
   title,
   oneLine,
@@ -61,4 +61,24 @@ export async function createRecipe({
 
   // エラーがなく成功していれば、Reactプロジェクト側で使われている単語にDBの値をそれぞれ入れて1つのオブジェクトとして返す
   return toRecipe(result.data);
+}
+
+// =============★Read機能の関数：getRecipeById：IDでレシピを1件取得する処理を定義 ================
+export async function getRecipeById(id) {
+  const result = await supabase
+    .from("recipes")
+    // *:すべての列を選択
+    .select("*")
+    // id列の値が引数のidと一致するもののみに絞り込み
+    .eq("id",id)
+    // 配列で返ってくるため1つのオブジェクトにする
+    .single();
+
+    // もしエラーが存在したらそのエラーを次の処理に投げ、ここで処理を終わらせる
+    if(result.error) {
+      throw result.error;
+    }
+
+    // errorがなければオブジェクトにtoRecipe処理を行う
+    return toRecipe(result.data);
 }
