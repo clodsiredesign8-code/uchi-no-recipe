@@ -8,8 +8,8 @@ import { TextInput } from "../../../../components/common/Form/TextInput";
 import { Textarea } from "../../../../components/common/Form/Textarea";
 import { ActionButton } from "../../../../components/common/Button";
 
-import { IngredientRow } from "../IngredientRow/IngredientRow";
-import { StepRow } from "../StepRow/StepRow";
+import { IngredientRow } from "../Ingredients/IngredientRow";
+import { StepRow } from "../Steps/StepRow";
 
 import styles from "./RecipeForm.module.css";
 
