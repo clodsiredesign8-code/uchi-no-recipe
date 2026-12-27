@@ -46,6 +46,8 @@ export function RecipeForm({
   const [ memo, setMemo ] = useState(initialValues?.memo ?? "");
   // エラーメッセージ（必須項目がないときの）
   const [ titleError, setTitleError] = useState("");
+  // 保存中かどうか
+  const [ isSaving, setIsSaving ] = useState(false);
 
   // ------------------　準備2:材料セクションのアクションボタンの操作を定義 ---------------------
   // 2-1.材料追加ボタン
@@ -102,18 +104,18 @@ export function RecipeForm({
   
   // ---------------------　準備4:handleSubmit(保存ボタンを押したときの処理) ---------------------
   // formタグのonSubmitに設定した関数には送信イベントがeventとして渡される
-  function handleSubmit(event) {
-    // 3-1.ブラウザ標準の「ページを再読み込みして送信する」を中止
+  async function handleSubmit(event) {
+    // 4-1.ブラウザ標準の「ページを再読み込みして送信する」を中止
     event.preventDefault();
-    // 3-2.料理名が空または空白だけならエラーを出して止める
+    // 4-2.料理名が空または空白だけならエラーを出して止める
     if (!title.trim()) {
       setTitleError("料理名を入力してください");
       return;
     }
-    // 3-3.料理名が記入されていたらエラーメッセージを空にする
+    // 4-3.料理名が記入されていたらエラーメッセージを空にする
     setTitleError("");
 
-    // 3-4.材料の空白と空行を取り除く
+    // 4-4.材料の空白と空行を取り除く
     const cleanedIngredients = ingredients.map((ingredient) => ({
       name: ingredient.name.trim(),
       amount: ingredient.amount.trim(),
@@ -122,24 +124,30 @@ export function RecipeForm({
     // filterは→の先の戻り値がtrueのものだけで新しい配列を作成する
     .filter((ingredient) => ingredient.name);
 
-    // 3-5.作り方の空行を取り除く
+    // 4-5.作り方の空行を取り除く
     // メソッドチェーンでtrimした新しい配列にした上で、filterをかけている
     const cleanedSteps = steps.map((step) => step.trim())
     // filterの条件はstepの値が存在すること
     .filter((step) => step);
 
+    // 4-6.保存中を正にする
+    setIsSaving(true);
 
-    // ★3-6.親ページからpropsとして受け取ったonSaveに登録されている関数を呼び出す。
-    // 作成か編集によってページごとに呼び出す関数が変わるのでここでは呼び出すだけ。
+    // ★4-7.親ページからpropsとして受け取った保存用の関数を呼び出す。
     // その際に引数としてtitleとoneLineとingredientsとstepsとmemoを渡す
-    // titleは必須のためtrim処理を行い、titleの値としている、他はキーと変数名が同じため、省略して書かれている
-    onSave({
-      title: title.trim(),
-      oneLine,
-      ingredients: cleanedIngredients,
-      steps: cleanedSteps,
-      memo,
-    });
+    // titleは必須のためtrim処理を行い、titleの値としている
+    try {
+      await onSave({
+       title: title.trim(),
+       oneLine,
+       ingredients: cleanedIngredients,
+       steps: cleanedSteps,
+       memo,
+      }); 
+    } finally {
+      // 4-8.finally により上記の処理が失敗しても成功しても最後に必ず実行される
+      setIsSaving(false);
+    }
   }
 
   // ======================================= JSX =======================================
@@ -203,8 +211,8 @@ export function RecipeForm({
       {/* 保存ボタン */}
       {/* デフォルトではtype=buttonなのでsubmitを指定し、
       formタグのonsubmit処理の契機になるようにしている */}
-      <ActionButton type="submit">
-        {submitLabel}
+      <ActionButton type="submit" disabled={isSaving}>
+        {isSaving ? "保存中…" : submitLabel}
       </ActionButton>
     </form>
   );
