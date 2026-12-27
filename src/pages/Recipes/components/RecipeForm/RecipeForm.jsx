@@ -1,6 +1,6 @@
 // このコンポーネントはフォームの組み立てのみ担当
 // 作成ページと編集ページの両方で使いまわせるようにpropsを設定
-// DBとの通信処理は各ページ側で定義し、その関数をonSubmitとして受け取る
+// DBとの通信処理は各ページ側で定義し、その関数をonSaveとして受け取る
 
 import { useState } from "react";
 
@@ -21,7 +21,7 @@ export function RecipeForm({
   // 初期の入力値
   initialValues, 
   // ボタン押下時の処理
-  onSubmit, 
+  onSave, 
   // ボタンのラベル
   submitLabel
 }) {
@@ -100,7 +100,7 @@ export function RecipeForm({
       currentSteps.map((step, currentIndex) => currentIndex === index ? value : step));
   }
   
-  // ---------------------　準備3:handleSubmit(保存ボタンを押したときの処理) ---------------------
+  // ---------------------　準備4:handleSubmit(保存ボタンを押したときの処理) ---------------------
   // formタグのonSubmitに設定した関数には送信イベントがeventとして渡される
   function handleSubmit(event) {
     // 3-1.ブラウザ標準の「ページを再読み込みして送信する」を中止
@@ -129,11 +129,11 @@ export function RecipeForm({
     .filter((step) => step);
 
 
-    // ★3-6.親ページからpropsとして受け取ったonSubmitに登録されている関数を呼び出す。
+    // ★3-6.親ページからpropsとして受け取ったonSaveに登録されている関数を呼び出す。
     // 作成か編集によってページごとに呼び出す関数が変わるのでここでは呼び出すだけ。
-    // その際に引数としてtitleとoneLineとmemoを渡す
+    // その際に引数としてtitleとoneLineとingredientsとstepsとmemoを渡す
     // titleは必須のためtrim処理を行い、titleの値としている、他はキーと変数名が同じため、省略して書かれている
-    onSubmit({
+    onSave({
       title: title.trim(),
       oneLine,
       ingredients: cleanedIngredients,

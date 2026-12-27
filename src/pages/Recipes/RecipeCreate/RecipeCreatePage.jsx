@@ -7,18 +7,18 @@ import styles from "./RecipeCreatePage.module.css";
 
 export function RecipeCreatePage() {
   // ---------------------- 準備 -----------------------------
-  // 準備1：RecipeFormのonSubmitとして渡すhandleCreateRecipe関数を定義する
+  // 準備1：RecipeFormのonSaveとして渡すhandleCreateRecipe関数を定義する
   // ★実際に通信を行うのはcreateRecipe。ここではそのcreateRecipeを呼び出して処理を作っている。
-  async function handleCreateRecipe(values) {
+  async function handleCreateRecipe(recipeValues) {
     // try:失敗するかもしれない処理を記述。
     try {
       // 成功時処理1.引数を使ってcreateRecipeを実行し、その結果をsavedRecipeに入れる
       const savedRecipe = await createRecipe({
-        title: values.title,
-        oneLine: values.oneLine,
-        ingredients: values.ingredients,
-        steps: values.steps,
-        memo: values.memo
+        title: recipeValues.title,
+        oneLine: recipeValues.oneLine,
+        ingredients: recipeValues.ingredients,
+        steps: recipeValues.steps,
+        memo: recipeValues.memo
       });
 
       // 成功時処理2.本来はここからこのsavedRecipeを使って詳細や一覧を作るが、
@@ -41,7 +41,7 @@ export function RecipeCreatePage() {
 
         <RecipeForm 
           initialValues={{title: "",oneLine: "", memo:""}}
-          onSubmit={handleCreateRecipe}
+          onSave={handleCreateRecipe}
           submitLabel="保存する"
         />
       </div>
