@@ -122,6 +122,12 @@
   box-shadow: none;
 }
 
+/* 取り消せない操作のボタン（削除など） */
+.danger {
+  background-color: var(--color-danger);
+  color: #fff;
+}
+
 /* ============================== レスポンシブ ============================== */
 @media (min-width: 768px){
   .small {
