@@ -1,9 +1,18 @@
+import { useState } from "react";
 import { ActionButton } from "../../components/common/Button";
 import { TextInput } from "../../components/common/Form/TextInput";
 import { Textarea } from "../../components/common/Form/Textarea";
+
+import { ConfirmModal } from "../../components/common/ConfirmModal/ConfirmModal";
+
 import styles from "./ComponentsPage.module.css";
 
+import { Trash2, X } from "lucide-react";
+
 export function ComponentsPage() {
+
+  const [ isModalOpen, setIsModalOpen ] = useState(false);
+
   return(
     <main className={styles.container}>
      <header className={styles.header}>
@@ -56,6 +65,27 @@ export function ComponentsPage() {
             placeholder="メモなど。長くなると文章量によって高さがのびる。"
           />
         </div>
+
+        <ActionButton
+          type="button"
+          variant="secondary"
+          onClick={() => setIsModalOpen(true)}
+        >
+          モーダルを開く
+        </ActionButton>
+
+        <ConfirmModal 
+          isOpen={isModalOpen}
+          title="レシピを削除しますか?"
+          message="このレシピを削除すると、元に戻せません。"
+          cancelIcon={<X size={18} />}
+          cancelLabel="キャンセル"
+          confirmIcon={<Trash2 size={18} />}
+          confirmLabel="削除する"
+          onCancel={() => setIsModalOpen(false)}
+          onConfirm={() => setIsModalOpen(false)}
+          isConfirming={false}
+        />
         
       </section>
 
