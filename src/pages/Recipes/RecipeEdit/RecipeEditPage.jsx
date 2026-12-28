@@ -1,12 +1,92 @@
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router";
+
+import { getRecipeById, updateRecipe } from "../../../lib/recipesApi";
+
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
+
+import { RecipeForm } from "../components/RecipeForm/RecipeForm";
 
 import styles from "./RecipeEditPage.module.css";
 
+// =========================== ここからコンポーネント関数 ==========================
 export function RecipeEditPage() {
+  // ========================== 準備 ===========================
+  // 準備1.idをURLから取得
+  const { recipeId } = useParams();
+  const navigate = useNavigate();
+
+  // 準備2.useState
+  const [ recipe, setRecipe ] = useState(null);
+  const [ isLoading, setIsLoading ] = useState(true);
+  const [ loadError, setLoadError ] = useState("");
+  const [ saveError, setSaveError ] = useState("");
+
+  // 準備3.useEffectを定義し発動しておく
+  // 初回読み込みとrecipeId変化時にloadRecipeという一連の処理を実行する
+  useEffect(() => {
+    // 取得してrecipeに入れるloadRecipeを定義
+    async function loadRecipe() {
+      // 3-1.初期状態をセット
+      setIsLoading(true);
+      setLoadError("");
+
+      // 3-2.getRecipeByIdで取得したレシピデータをloadedRecipeに入れ、状態変数recipeに入れる
+      try {
+        const loadedRecipe = await getRecipeById(recipeId);
+        setRecipe(loadedRecipe);
+      } catch (error) {
+        console.error("レシピの取得に失敗しました", error)
+        setLoadError("レシピが見つかりませんでした。")
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    loadRecipe();
+  },[recipeId]);
+
+  // 準備4.保存ボタン押下時の処理を定義
+   async function handleUpdateRecipe(recipeValues) {
+    // 4-1.初期状態をセット
+    setSaveError("");
+
+    // 4-2.updateRecipeを実行し結果を待つ
+    try {
+      await updateRecipe(recipeId, recipeValues);
+      navigate(`/recipes/${recipeId}`);
+    } catch (error) {
+      console.error("更新に失敗しました", error);
+      setSaveError("更新できませんでした。もう一度お試しください。");
+    }
+  }
+
+  // =============================== ここからJSX ========================
   return (
     <AppLayout>
       <div className={styles.recipePage}>
-        <h1>レシピ編集ページ（開発中）</h1>
+        <h1>レシピ編集</h1>
+        {/* 取得中 */}
+        {isLoading && <p>読み込み中…</p>}
+
+        {/* エラーがある場合 */}
+        {!isLoading && loadError && <p>{loadError}</p>}
+
+        {/* 正常に表示できる場合（エラーがなく、レシピデータがある） */}
+        {!isLoading && recipe && (
+          <>
+            {/* 保存エラーが出たらここに表示する */}
+            {saveError && <p>{saveError}</p>}
+
+            <RecipeForm 
+              // ★初期値として取得して状態変数に入れたrecipeを入れる
+              initialValues={recipe}
+              onSave={handleUpdateRecipe}
+              submitLabel="保存する"
+            />
+          </>
+        )}
+
       </div>
     </AppLayout>
   );
