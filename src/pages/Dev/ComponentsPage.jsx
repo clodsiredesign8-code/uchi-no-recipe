@@ -11,6 +11,7 @@ import { Trash2, X } from "lucide-react";
 
 export function ComponentsPage() {
 
+  // モーダル用の状態管理変数
   const [ isModalOpen, setIsModalOpen ] = useState(false);
 
   return(
@@ -66,6 +67,7 @@ export function ComponentsPage() {
           />
         </div>
 
+        {/* モーダル */}
         <ActionButton
           type="button"
           variant="secondary"
