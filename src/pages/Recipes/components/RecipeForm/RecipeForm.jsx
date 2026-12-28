@@ -159,7 +159,7 @@ export function RecipeForm({
       
       {/* 料理名 */}
       <TextInput 
-        label="料理名"
+        label="料理名（20文字以内）"
         name="title"
         required
         maxLength={20}
@@ -174,7 +174,7 @@ export function RecipeForm({
 
       {/* ひとこと */}
       <TextInput 
-        label="ひとこと"
+        label="ひとこと（20文字以内）"
         name="oneLine"
         maxLength={20}
         placeholder="みりん少し多めが美味しい"
