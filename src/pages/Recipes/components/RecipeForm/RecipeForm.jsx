@@ -211,7 +211,11 @@ export function RecipeForm({
       {/* 保存ボタン */}
       {/* デフォルトではtype=buttonなのでsubmitを指定し、
       formタグのonsubmit処理の契機になるようにしている */}
-      <ActionButton type="submit" disabled={isSaving}>
+      <ActionButton 
+        type="submit"
+        width="full" 
+        disabled={isSaving}
+      >
         {isSaving ? "保存中…" : submitLabel}
       </ActionButton>
     </form>
