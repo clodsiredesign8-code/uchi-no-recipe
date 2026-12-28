@@ -15,13 +15,14 @@ export function ConfirmModal({
   isConfirming,
 }){
   // ============================== JSX =============================
-  // これにより親から渡された isOpen が true のときだけ表示する
+  // コンポーネント側で状態変数(true or false)で管理し、
+  // isOpenの状態がfalseならなにも表示せず、ボタンなどを契機に、trueになったときに下の要素を表示する
   if (!isOpen) {
     return null;
   }
 
   return (
-    // 画面全体
+    // 画面全体　★divにonclick属性をつけることで要素全体に対してクリック処理を付けられる
     <div className={styles.overlay} onClick={onCancel}>
       <div
         className={styles.modal}
