@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { Trash2, X } from "lucide-react";
 
-import { getRecipeById, updateRecipe } from "../../../lib/recipesApi";
+import { getRecipeById, updateRecipe, deleteRecipe } from "../../../lib/recipesApi";
 
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
 import { ConfirmModal } from "../../../components/common/ConfirmModal/ConfirmModal"
@@ -28,6 +28,11 @@ export function RecipeEditPage() {
 
   // モーダル用
   const [ isModalOpen, setIsModalOpen ] = useState(false);
+
+  // 削除処理関連
+  // ★通信を伴う処理ではuseStateで通信中という状態を作る
+  const [ isDeleting, setIsDeleting ] = useState(false);
+  const [ deleteError, setDeleteError ] = useState("");
 
   // ----------------- 準備3.useEffectを定義し発動しておく ----------------------
   // 初回読み込みとrecipeId変化時にloadRecipeという一連の処理を実行する
@@ -68,6 +73,24 @@ export function RecipeEditPage() {
     }
   }
 
+  // --------------- 準備5.削除ボタン押下時の処理を定義 -------------
+  async function handleDeleteRecipe() {
+    // 5-1.初期状態をセット（削除中にする）
+    setIsDeleting(true);
+    setDeleteError("");
+
+    try {
+      // 5-2.レシピIdをもとに削除処理を行い、その後レシピ一覧に遷移する
+      await deleteRecipe(recipeId);
+      navigate("/recipes");
+    } catch (error) {
+      // 5-3.エラーをキャッチしたらエラーを表示して削除中を解除
+      console.error("削除に失敗しました", error);
+      setDeleteError("削除できませんでした。もう一度お試しください。");
+      setIsDeleting(false);
+    }
+  }
+
   // =================================== ここからJSX =================================
   return (
     <AppLayout>
@@ -103,6 +126,10 @@ export function RecipeEditPage() {
               このレシピを削除する
             </ActionButton>
 
+            {/* 削除処理のエラーがあれば表示 */}
+            {deleteError && <p>{deleteError}</p>}
+
+            {/* 削除確認モーダル */}
             <ConfirmModal
               // 表示を管理する状態変数を指定
               isOpen={isModalOpen}
