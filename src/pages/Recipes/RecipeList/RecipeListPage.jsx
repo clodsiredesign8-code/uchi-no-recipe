@@ -71,7 +71,7 @@ export function RecipeListPage() {
           
           {/* 登録レシピ0件の時の表示 */}
           {!isLoading && !loadError && recipes.length === 0 && (
-            <p>レシピはまだありません。</p>
+            <p className={styles.statusMessage}>レシピはまだありません。</p>
           )}
 
           {!isLoading && !loadError && 
