@@ -36,11 +36,12 @@ export function RecipeForm({
   const [ oneLine, setOneLine ] = useState(initialValues?.oneLine ?? "");
   // 材料
   const [ ingredients, setIngredients ] = useState(
-    initialValues?.ingredients ?? [{ name: "", amount: ""}]
+    // ★最初に入れる入力値の材料配列の数が存在したら、その存在する配列を、しなければ1つの空欄の配列を入れる
+    initialValues?.ingredients?.length ? initialValues.ingredients : [{ name: "", amount: ""}]
   );
   // 作り方
   const [steps, setSteps] = useState(
-    initialValues?.steps ?? [""]
+    initialValues?.steps?.length ? initialValues.steps : [""]
   );
   // メモ
   const [ memo, setMemo ] = useState(initialValues?.memo ?? "");
