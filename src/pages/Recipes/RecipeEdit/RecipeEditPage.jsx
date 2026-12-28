@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
+import { Trash2, X } from "lucide-react";
 
 import { getRecipeById, updateRecipe } from "../../../lib/recipesApi";
 
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
+import { ConfirmModal } from "../../../components/common/ConfirmModal/ConfirmModal"
 
 import { RecipeForm } from "../components/RecipeForm/RecipeForm";
 
 import styles from "./RecipeEditPage.module.css";
+import { ActionButton } from "../../../components/common/Button";
 
 // =========================== ここからコンポーネント関数 ==========================
 export function RecipeEditPage() {
@@ -22,7 +25,7 @@ export function RecipeEditPage() {
   const [ loadError, setLoadError ] = useState("");
   const [ saveError, setSaveError ] = useState("");
 
-  // 準備3.useEffectを定義し発動しておく
+  // ----------------- 準備3.useEffectを定義し発動しておく ----------------------
   // 初回読み込みとrecipeId変化時にloadRecipeという一連の処理を実行する
   useEffect(() => {
     // 取得してrecipeに入れるloadRecipeを定義
@@ -46,7 +49,7 @@ export function RecipeEditPage() {
     loadRecipe();
   },[recipeId]);
 
-  // 準備4.保存ボタン押下時の処理を定義
+  // ---------------- 準備4.保存ボタン押下時の処理を定義 --------------------
    async function handleUpdateRecipe(recipeValues) {
     // 4-1.初期状態をセット
     setSaveError("");
@@ -61,7 +64,7 @@ export function RecipeEditPage() {
     }
   }
 
-  // =============================== ここからJSX ========================
+  // =================================== ここからJSX =================================
   return (
     <AppLayout>
       <div className={styles.recipePage}>
@@ -74,7 +77,7 @@ export function RecipeEditPage() {
 
         {/* 正常に表示できる場合（エラーがなく、レシピデータがある） */}
         {!isLoading && recipe && (
-          <>
+          <section className={styles.editForm}>
             {/* 保存エラーが出たらここに表示する */}
             {saveError && <p>{saveError}</p>}
 
@@ -84,7 +87,17 @@ export function RecipeEditPage() {
               onSave={handleUpdateRecipe}
               submitLabel="保存する"
             />
-          </>
+
+            <ActionButton
+              type="button"
+              width="full"
+              variant="danger"
+              icon={<Trash2 size={18}/>}
+            >
+              このレシピを削除する
+            </ActionButton>
+
+          </section>
         )}
 
       </div>
