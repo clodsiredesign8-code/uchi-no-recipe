@@ -12,7 +12,7 @@ import { RecipeForm } from "../components/RecipeForm/RecipeForm";
 import styles from "./RecipeEditPage.module.css";
 import { ActionButton } from "../../../components/common/Button";
 
-// =========================== ここからコンポーネント関数 ==========================
+// ================================= ここからコンポーネント関数 ==========================
 export function RecipeEditPage() {
   // ========================== 準備 ===========================
   // 準備1.idをURLから取得
@@ -20,10 +20,14 @@ export function RecipeEditPage() {
   const navigate = useNavigate();
 
   // 準備2.useState
+  // レシピ関連
   const [ recipe, setRecipe ] = useState(null);
   const [ isLoading, setIsLoading ] = useState(true);
   const [ loadError, setLoadError ] = useState("");
   const [ saveError, setSaveError ] = useState("");
+
+  // モーダル用
+  const [ isModalOpen, setIsModalOpen ] = useState(false);
 
   // ----------------- 準備3.useEffectを定義し発動しておく ----------------------
   // 初回読み込みとrecipeId変化時にloadRecipeという一連の処理を実行する
@@ -88,14 +92,32 @@ export function RecipeEditPage() {
               submitLabel="保存する"
             />
 
+            {/* レシピ削除ボタン */}
             <ActionButton
               type="button"
               width="full"
               variant="danger"
               icon={<Trash2 size={18}/>}
+              onClick={() => setIsModalOpen(true)}
             >
               このレシピを削除する
             </ActionButton>
+
+            <ConfirmModal
+              // 表示を管理する状態変数を指定
+              isOpen={isModalOpen}
+              // 中身
+              title="本当に削除しますか？"
+              message="削除したデータは元に戻せません。"
+              cancelIcon={<X size={18} />}
+              cancelLabel="キャンセル"
+              confirmIcon={<Trash2 size={18} />}
+              confirmLabel="このレシピを削除する"
+              // 動作時の処理
+              onCancel={() => setIsModalOpen(false)}
+              onConfirm={handleDeleteRecipe}
+              isConfirming={isDeleting}
+            />
 
           </section>
         )}
