@@ -39,12 +39,34 @@
 
 /* -------------------- ヘッダーとバツボタン -------------------- */
 /* ヘッダーと重なるオレンジ色の部分 */
+/* 領域の箱のサイズのみ決める */
 .menuHeader {
   position: relative;
   flex: 0 0 100px;
+}
+
+/* オレンジの部分 */
+.menuHeader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
 
   background-color: var(--color-main);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 73%);
+}
+
+/* 影の部分 */
+/* 同じ形を影の色にして4px下げたもの。
+ clip-pathを付けた要素に影を付けると、影まで切り取られてしまうため代替案として  */
+.menuHeader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background-color: rgb(250 180 86 / 25%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 73%);
+  transform: translateY(4px);
 }
 
 /* バツボタン */
