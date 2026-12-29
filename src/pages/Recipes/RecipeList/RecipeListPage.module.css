@@ -19,6 +19,22 @@
   text-align: center;
 }
 
+/* -------------------- レシピカードのレスポンシブデザイン -------------------- */
+/* 縦長になりすぎないように段階的に調整 */
+
+@media (min-width: 768px) {
+  .recipeGrid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+@media (min-width: 600px) {
+  .recipeGrid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+
 /* ============================== 開発用 ============================== */
 .development {
   text-align: center;
