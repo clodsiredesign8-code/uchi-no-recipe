@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 
 import { AuthContext } from "../../../contexts/AuthContext";
 
-import { PageTitle } from "../../../components/common/PageTitle/PageTitle";
+import { PageTitle } from "../../../components/common/Heading/PageTitle";
 import { ActionButton, LinkButton } from "../../../components/common/Button";
 import { TextInput } from "../../../components/common/Form/TextInput";
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
