@@ -1,21 +1,20 @@
-import { useContext, useEffect, useState } from "react";
-import { Link } from "react-router";
+import { useContext, useEffect, useState } from 'react';
+import { Link } from 'react-router';
 
-import { AuthContext } from "../../../contexts/AuthContext";
-import { getRecipes } from "../../../lib/recipesApi";
+import { AuthContext } from '../../../contexts/AuthContext';
+import { getRecipes } from '../../../lib/recipesApi';
 
-import { PageTitle } from "../../../components/common/PageTitle/PageTitle";
-import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
-import { ActionButton } from "../../../components/common/Button";
-import { LinkButton } from "../../../components/common/Button";
+import { PageTitle } from '../../../components/common/Heading/PageTitle';
+import { AppLayout } from '../../../components/layout/AppLayout/AppLayout';
+import { ActionButton } from '../../../components/common/Button';
+import { LinkButton } from '../../../components/common/Button';
 
-import { RecipeCard } from "./RecipeCard";
+import { RecipeCard } from './RecipeCard';
 
-import styles from "./RecipeListPage.module.css";
+import styles from './RecipeListPage.module.css';
 
 // ======================ここからレシピ一覧のコンポーネント=========================
 export function RecipeListPage() {
-  
   // ====================== 準備 ========================
   // 準備1.AuthContextからlogout関数を引用し、handlelogout関数に設定
   const { logout } = useContext(AuthContext);
@@ -25,16 +24,16 @@ export function RecipeListPage() {
   }
 
   // 準備2.レシピのデータ、取得状態、取得結果（エラー）を状態変数で管理
-  const [ recipes, setRecipes ] = useState([]);
-  const [ isLoading, setIsLoading ] = useState(true);
-  const [ loadError, setLoadError ] = useState("");
+  const [recipes, setRecipes] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
 
   // ★準備3.useEffectで起こす処理を定義
   useEffect(() => {
     async function loadRecipes() {
       // 3-1.初期状態をセット
       setIsLoading(true);
-      setLoadError("");
+      setLoadError('');
 
       // 3-2.
       try {
@@ -44,8 +43,8 @@ export function RecipeListPage() {
         setRecipes(loadedRecipes);
       } catch (error) {
         // getRecipesでerrorを投げられていた場合の処理
-        console.error("レシピ一覧の取得に失敗しました",error);
-        setLoadError("レシピ一覧の取得に失敗しました。");
+        console.error('レシピ一覧の取得に失敗しました', error);
+        setLoadError('レシピ一覧の取得に失敗しました。');
       } finally {
         // 処理の最後に処理中をfalseにする
         setIsLoading(false);
@@ -81,20 +80,17 @@ export function RecipeListPage() {
 
           {/* 読み込みエラーの表示 */}
           {!isLoading && loadError && <p>{loadError}</p>}
-          
+
           {/* 登録レシピ0件の時の表示 */}
           {!isLoading && !loadError && recipes.length === 0 && (
             <p className={styles.statusMessage}>レシピはまだありません。</p>
           )}
 
-          {!isLoading && !loadError && 
-            recipes.map((recipe) =>(
-              <RecipeCard key={recipe.id} recipe={recipe} />
-            ))
-          }
+          {!isLoading &&
+            !loadError &&
+            recipes.map((recipe) => <RecipeCard key={recipe.id} recipe={recipe} />)}
         </section>
-        
-        
+
         <div className={styles.development}>
           <h2>開発用</h2>
           <Link className={styles.notFound} to="/recipes/not-found">

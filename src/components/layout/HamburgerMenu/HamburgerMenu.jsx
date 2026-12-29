@@ -1,13 +1,7 @@
 import { Link, useNavigate } from 'react-router';
-import { 
-  ArrowLeftRight,
-  Book,
-  User,
-  Users,
-  X, 
-} from 'lucide-react';
+import { ArrowLeftRight, Book, User, Users, X } from 'lucide-react';
 
-import { PageTitle } from '../../common/PageTitle/PageTitle';
+import { PageTitle } from '../../common/Heading/PageTitle';
 import { ActionButton } from '../../common/Button';
 import familyPhoto from '../../../assets/images/family-photo-sample.jpg';
 
@@ -42,9 +36,8 @@ const familyMenuItems = [
   },
 ];
 
-
 // =======================ここからハンバーガーメニューを記述============
-export function HamburgerMenu({isMenuOpen, onMenuClose}) {
+export function HamburgerMenu({ isMenuOpen, onMenuClose }) {
   const navigate = useNavigate();
 
   // レシピ作成ボタンの遷移を定義
@@ -54,18 +47,13 @@ export function HamburgerMenu({isMenuOpen, onMenuClose}) {
   }
 
   // ----------------------ここからJSX---------------------
-  return(
-    // isMenuOpenがtrueだったらmenuOpenというクラス名も付ける 
+  return (
+    // isMenuOpenがtrueだったらmenuOpenというクラス名も付ける
     <div className={`${styles.menu} ${isMenuOpen ? styles.menuOpen : ''}`}>
-
       {/* 上部：ヘッダーと重なる部分と×ボタン */}
       <div className={styles.menuHeader}>
         {/* バツボタン */}
-        <button
-          type='button'
-          className={styles.closeButton}
-          onClick={onMenuClose}
-        >
+        <button type="button" className={styles.closeButton} onClick={onMenuClose}>
           <X size={32} />
         </button>
       </div>
@@ -74,42 +62,35 @@ export function HamburgerMenu({isMenuOpen, onMenuClose}) {
       <div className={styles.menuBody}>
         <nav className={styles.menuNavigation}>
           {/* アカウント関連メニュー */}
-          {accountMenuItems.map(({ label, to, Icon }) =>(
-            <Link
-              key={label}
-              to={to}
-              className={`text-medium ${styles.menuLink}`}
-              onClick={onMenuClose}
-            > 
-              <Icon size={24}/>
-              <span>{label}</span>
-            </Link>
-          ))}
-
-          <hr className={styles.menuDivider}/>
-
-          {/* 表示確認用の家族名と写真 */}
-          <div className={styles.groupInfo}>
-            <PageTitle 
-              familyName='山田家'
-              size='small'
-            />       
-            <img
-              src={familyPhoto}
-              alt="家族写真のサンプル"
-              className={styles.groupPhoto}
-            />
-          </div>
-          
-          {/* 家族グループ選択後メニュー */}
-          {familyMenuItems.map(({ label, to, Icon}) => (
+          {accountMenuItems.map(({ label, to, Icon }) => (
             <Link
               key={label}
               to={to}
               className={`text-medium ${styles.menuLink}`}
               onClick={onMenuClose}
             >
-              <Icon size={24}/>
+              <Icon size={24} />
+              <span>{label}</span>
+            </Link>
+          ))}
+
+          <hr className={styles.menuDivider} />
+
+          {/* 表示確認用の家族名と写真 */}
+          <div className={styles.groupInfo}>
+            <PageTitle familyName="山田家" size="small" />
+            <img src={familyPhoto} alt="家族写真のサンプル" className={styles.groupPhoto} />
+          </div>
+
+          {/* 家族グループ選択後メニュー */}
+          {familyMenuItems.map(({ label, to, Icon }) => (
+            <Link
+              key={label}
+              to={to}
+              className={`text-medium ${styles.menuLink}`}
+              onClick={onMenuClose}
+            >
+              <Icon size={24} />
               <span>{label}</span>
             </Link>
           ))}
@@ -118,12 +99,14 @@ export function HamburgerMenu({isMenuOpen, onMenuClose}) {
         {/* レシピ作成ボタン */}
         <div className={styles.recipeCreate}>
           <ActionButton
-            variant='recipe'
-            width='full'
-            type='button'
+            variant="recipe"
+            width="full"
+            type="button"
             onClick={handleRecipeCreateClick}
           >
-            レシピ<br />作成
+            レシピ
+            <br />
+            作成
           </ActionButton>
         </div>
       </div>
