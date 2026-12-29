@@ -74,13 +74,14 @@
 
 /* レシピ作成ボタン*/
 .recipe {
-  color: var(--color-text-base);
-  background-color: var(--color-main);
-  border-radius: 48px;
+  text-align: center;
 
   height: auto;
   padding: 20px 44px;
 
+  color: var(--color-text-base);
+  background-color: var(--color-main);
+  border-radius: 48px;
 
   font-family: var(--font-family-accent);
   font-size: 24px;
