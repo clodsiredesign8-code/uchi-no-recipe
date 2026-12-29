@@ -1,7 +1,14 @@
+/* タイトル共通 */
+.simpleTitle,
+.title {
+  margin-top: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+
 /* -------------------- シンプルなタイトル -------------------- */
 .simpleTitle {
   width: 100%;
-  margin: 0;
   text-align: center;
   color: var(--color-text-base);
 }
@@ -13,7 +20,6 @@
   align-items: baseline;
   justify-content: center;
 
-  margin: 0;
   gap: 0.1em;
 
   width: 100%;
