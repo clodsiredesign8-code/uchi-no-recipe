@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 import { ActionButton } from "../Button";
 
 import styles from "./ConfirmModal.module.css";
@@ -29,22 +30,21 @@ export function ConfirmModal({
         // モーダルの中でのクリックは外側のオーバーレイには伝わらないようにする
         onClick={(event) => event.stopPropagation()}
       >
+        {/* 閉じるボタン */}
+        <ActionButton
+          type="button"
+          variant="icon"
+          className={styles.closeButton}
+          icon={<X size={24}/>}
+          onClick={onCancel}
+          disabled={isConfirming}
+        />
+
         <h2>{title}</h2>
         <p>{message}</p>
 
         <div className={styles.actions}>
-          {/* キャンセルボタン */}
-          <ActionButton
-            type="button"
-            width="full"
-            variant="secondary"
-            icon={cancelIcon}
-            onClick={onCancel}
-            disabled={isConfirming}
-          >
-            {cancelLabel}
-          </ActionButton>
-
+          
           {/* 削除実行ボタン */}
           <ActionButton
             type="button"
@@ -56,6 +56,20 @@ export function ConfirmModal({
           >
             {confirmLabel}
           </ActionButton>
+
+          {/* キャンセルボタン */}
+          <ActionButton
+            type="button"
+            width="full"
+            variant="text"
+            icon={cancelIcon}
+            onClick={onCancel}
+            disabled={isConfirming}
+          >
+            {cancelLabel}
+          </ActionButton>
+
+          
         </div>
 
       </div>
