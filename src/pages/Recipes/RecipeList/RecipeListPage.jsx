@@ -7,6 +7,7 @@ import { getRecipes } from "../../../lib/recipesApi";
 import { PageTitle } from "../../../components/common/PageTitle/PageTitle";
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
 import { ActionButton } from "../../../components/common/Button";
+import { LinkButton } from "../../../components/common/Button";
 
 import { RecipeCard } from "./RecipeCard";
 
@@ -59,7 +60,19 @@ export function RecipeListPage() {
   return (
     <AppLayout>
       <div className={styles.recipePage}>
-        <PageTitle familyName="山田家" />
+        {/* タイトルと作成ボタン */}
+        <div className={styles.heading}>
+          <PageTitle familyName="山田家" />
+
+          <LinkButton
+            to="/recipes/create"
+            className={styles.createButton}
+            variant="recipe"
+            width="content"
+          >
+            レシピ作成
+          </LinkButton>
+        </div>
 
         {/* レシピ一覧 */}
         <section className={styles.recipeGrid}>
