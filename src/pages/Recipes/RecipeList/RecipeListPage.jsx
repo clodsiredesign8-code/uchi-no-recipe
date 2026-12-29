@@ -59,11 +59,18 @@ export function RecipeListPage() {
   return (
     <AppLayout>
       <div className={styles.recipePage}>
-        
+
         {/* タイトルと作成ボタン */}
         <PageHeading
           title={<PageTitle familyName="山田家" />}
-          action={<LinkButton variant="recipe">レシピ作成</LinkButton>}
+          action={
+            <LinkButton 
+              to="/recipes/create"
+              variant="recipe"
+            >
+              レシピ作成
+            </LinkButton>
+          }
         />
 
 
