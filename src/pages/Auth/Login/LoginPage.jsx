@@ -62,11 +62,11 @@ export function LoginPage() {
                 開発状況
               </h2>
               <p className={styles.modalDate}>
-                最終更新：<time dateTime="2026-12-27">2026.12.27</time>
+                最終更新：<time dateTime="2026-12-29">2026.12.29</time>
               </p>
               <p className={styles.modalProgress}>
-                進捗：レシピ作成と閲覧機能を実装しました<br/>
-                ハンバーガーメニューのレシピ作成ボタンより作成すると詳細と一覧で確認できます
+                進捗：レシピの作成・閲覧・編集・削除を実装しました<br />
+                材料や作り方も含めて保存できます
               </p>
               <p>詳しい開発状況はGitHubのREADMEをご覧ください</p>
               <a
@@ -94,7 +94,7 @@ export function LoginPage() {
 
         <section className={styles.developmentNote} aria-label="アプリの開発状況">
           <p>
-            現在はフロントエンド試作中です。
+            現在はデータベース実装中です。
           </p>
         </section>
 

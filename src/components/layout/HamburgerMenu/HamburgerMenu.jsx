@@ -69,7 +69,7 @@ export function HamburgerMenu({ isMenuOpen, onMenuClose }) {
               className={`text-medium ${styles.menuLink}`}
               onClick={onMenuClose}
             >
-              <Icon size={24} />
+              <Icon size={20} />
               <span>{label}</span>
             </Link>
           ))}
