@@ -1,0 +1,10 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  width: 100%;
+}
+
+.action {
+  align-self: flex-end;
+}
