@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ActionButton } from "../../components/common/Button";
+import { LinkButton } from "../../components/common/Button";
 import { TextInput } from "../../components/common/Form/TextInput";
 import { Textarea } from "../../components/common/Form/Textarea";
 
@@ -7,7 +8,7 @@ import { ConfirmModal } from "../../components/common/ConfirmModal/ConfirmModal"
 
 import styles from "./ComponentsPage.module.css";
 
-import { Trash2, X } from "lucide-react";
+import { Link, Trash2, X } from "lucide-react";
 
 export function ComponentsPage() {
 
@@ -66,7 +67,10 @@ export function ComponentsPage() {
             placeholder="メモなど。長くなると文章量によって高さがのびる。"
           />
         </div>
+      </section>
 
+      <section className={styles.section}>
+        <h2 className={`heading-2`}>Modal</h2>
         {/* モーダル */}
         <ActionButton
           type="button"
@@ -88,15 +92,20 @@ export function ComponentsPage() {
           onConfirm={() => setIsModalOpen(false)}
           isConfirming={false}
         />
-        
       </section>
 
       {/* タイポグラフィ */}
       <section className={styles.section}>
-        <h2 className={`heading-2`}>Typography</h2>
+        <h2 className={`heading-2`}>Others</h2>
 
         {/* 今後見出しや本文を追加 */}
       </section>
+
+      <LinkButton
+        to={`/`}
+      >
+        TOPへ戻る
+      </LinkButton>
     </main>
   );
 }
