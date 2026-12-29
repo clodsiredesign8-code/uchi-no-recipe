@@ -5,6 +5,7 @@ import { Pencil, ArrowLeft } from 'lucide-react';
 import { getRecipeById } from '../../../lib/recipesApi';
 
 import { AppLayout } from '../../../components/layout/AppLayout/AppLayout';
+import { PageHeading, PageTitle } from '../../../components/common/Heading';
 import { ReactionButton } from '../components/ReactionButton/ReactionButton';
 import { LinkButton } from '../../../components/common/Button';
 
@@ -85,18 +86,17 @@ export function RecipeDetailPage() {
     <AppLayout>
       <div className={styles.recipeDetailPage}>
         {/* タイトルと編集ボタン */}
-        <div className={styles.recipeHeading}>
-          <h1 className={`kei-1 ${styles.recipeTitle}`}>{recipe.title}</h1>
-
-          <LinkButton
-            to={`/recipes/${recipe.id}/edit`}
-            variant="secondary"
-            icon={<Pencil size={20} />}
-            className={styles.editButton}
-          >
-            編集する
-          </LinkButton>
-        </div>
+        <PageHeading
+          title={<PageTitle variant="simple">{recipe.title}</PageTitle>}
+          action={
+            <LinkButton
+              to={`/recipes/${recipe.id}/edit`}
+              variant='secondary'
+              icon={<Pencil size={18}/>}
+            >
+              編集する
+            </LinkButton>}
+        />
 
         {/* ここからレシピの内容 */}
         <article>
