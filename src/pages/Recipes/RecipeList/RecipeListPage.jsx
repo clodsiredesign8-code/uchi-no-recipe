@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { AuthContext } from '../../../contexts/AuthContext';
 import { getRecipes } from '../../../lib/recipesApi';
 
-import { PageTitle } from '../../../components/common/Heading/PageTitle';
+import { PageHeading, PageTitle } from '../../../components/common/Heading';
 import { AppLayout } from '../../../components/layout/AppLayout/AppLayout';
 import { ActionButton } from '../../../components/common/Button';
 import { LinkButton } from '../../../components/common/Button';
@@ -59,19 +59,13 @@ export function RecipeListPage() {
   return (
     <AppLayout>
       <div className={styles.recipePage}>
+        
         {/* タイトルと作成ボタン */}
-        <div className={styles.heading}>
-          <PageTitle familyName="山田家" />
+        <PageHeading
+          title={<PageTitle familyName="山田家" />}
+          action={<LinkButton variant="recipe">レシピ作成</LinkButton>}
+        />
 
-          <LinkButton
-            to="/recipes/create"
-            className={styles.createButton}
-            variant="recipe"
-            width="content"
-          >
-            レシピ作成
-          </LinkButton>
-        </div>
 
         {/* レシピ一覧 */}
         <section className={styles.recipeGrid}>
