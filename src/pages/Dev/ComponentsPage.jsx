@@ -1,10 +1,11 @@
 import { useState } from "react";
+
 import { ActionButton } from "../../components/common/Button";
 import { LinkButton } from "../../components/common/Button";
 import { TextInput } from "../../components/common/Form/TextInput";
 import { Textarea } from "../../components/common/Form/Textarea";
-
 import { ConfirmModal } from "../../components/common/ConfirmModal/ConfirmModal";
+import { PageHeading, PageTitle } from "../../components/common/Heading";
 
 import styles from "./ComponentsPage.module.css";
 
@@ -94,9 +95,33 @@ export function ComponentsPage() {
         />
       </section>
 
-      {/* タイポグラフィ */}
+      {/* その他 */}
       <section className={styles.section}>
-        <h2 className={`heading-2`}>Others</h2>
+        <h2 className={`heading-2`}>Heading</h2>
+        
+        <PageHeading 
+          title={<PageTitle familyName="山田家" />}
+          action={
+            <LinkButton
+              to={""}
+              variant="secondary"
+              width="content"
+            >
+              編集する
+            </LinkButton>
+          }
+        />
+
+        {/* シンプルなページタイトル */}
+        <PageHeading
+          title={
+            <PageTitle
+              variant="simple"
+            >
+              シンプルなページタイトル
+            </PageTitle>}
+        />
+
 
         {/* 今後見出しや本文を追加 */}
       </section>

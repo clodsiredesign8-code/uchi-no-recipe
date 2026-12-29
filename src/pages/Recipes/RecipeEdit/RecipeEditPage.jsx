@@ -5,6 +5,7 @@ import { Trash2, X } from "lucide-react";
 import { getRecipeById, updateRecipe, deleteRecipe } from "../../../lib/recipesApi";
 
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
+import { PageHeading, PageTitle } from "../../../components/common/Heading";
 import { ConfirmModal } from "../../../components/common/ConfirmModal/ConfirmModal"
 
 import { RecipeForm } from "../components/RecipeForm/RecipeForm";
@@ -95,7 +96,12 @@ export function RecipeEditPage() {
   return (
     <AppLayout>
       <div className={styles.recipePage}>
-        <h1>レシピ編集</h1>
+        
+        {/* ページタイトル */}
+        <PageHeading
+          title={<PageTitle variant="simple">レシピ編集</PageTitle>}
+        />
+
         {/* 取得中 */}
         {isLoading && <p>読み込み中…</p>}
 

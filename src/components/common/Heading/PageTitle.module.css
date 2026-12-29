@@ -1,9 +1,25 @@
+/* タイトル共通 */
+.simpleTitle,
+.title {
+  margin-top: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+
+/* -------------------- シンプルなタイトル -------------------- */
+.simpleTitle {
+  width: 100%;
+  text-align: center;
+  color: var(--color-text-base);
+}
+
+
+/* -------------------- うちのレシピ用タイトル -------------------- */
 .title {
   display: flex;
   align-items: baseline;
   justify-content: center;
 
-  margin: 0;
   gap: 0.1em;
 
   width: 100%;

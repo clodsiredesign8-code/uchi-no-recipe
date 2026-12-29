@@ -6,20 +6,6 @@
   gap: var(--spacing-xl);
 }
 
-/* -------------------- ページタイトルと作成ボタン -------------------- */
-
-.heading {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
-
-  width: 100%;
-}
-
-.createButton {
-  align-self: flex-end;
-}
-
 /* -------------------- レシピ一覧 -------------------- */
 .recipeGrid {
   display: grid;
