@@ -52,7 +52,7 @@
   inset: 0;
 
   background-color: var(--color-main);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 73%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 72%);
 }
 
 /* 影の部分 */
@@ -65,7 +65,7 @@
   z-index: -1;
 
   background-color: rgb(250 180 86 / 25%);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 73%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 72%);
   transform: translateY(4px);
 }
 
@@ -95,7 +95,7 @@
   flex-direction: column;
   min-height: 0;
 
-  padding: 16px 20px 32px 20px;
+  padding: 16px 12px 32px;
 }
 
 /* リンク部分 */
@@ -104,6 +104,8 @@
   flex: 1;
   flex-direction: column;
   gap: var(--spacing-md);
+
+  padding: var(--spacing-sm) 0;
   min-height: 0;
   overflow-y: auto;
 }
@@ -132,7 +134,7 @@
 /* -------------------- 家族情報部分 -------------------- */
 
 .groupInfo {
-  padding: 8px 0 16px;
+  padding: 0 0 16px;
   text-align: center;
 }
 
@@ -155,8 +157,24 @@
 }
 
 /* ======================== PC版はヘッダーの下部の角度のみ調整 ============================== */
-@media (min-width: 768px) {
-  .menuHeader {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 82%);
+@media (min-width: 600px) {
+  .menuHeader::before,
+  .menuHeader::after {
+    clip-path: polygon(0 0, 100% 0, 100% 92%, 0 76%);
   }
 }
+
+@media (min-width: 768px) {
+  .menuHeader::before,
+  .menuHeader::after {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 80%);
+  }
+}
+
+@media (min-width: 1200px) {
+  .menuHeader::before,
+  .menuHeader::after {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 86%);
+  }
+}
+
