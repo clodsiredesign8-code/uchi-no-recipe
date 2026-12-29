@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import { createRecipe } from "../../../lib/recipesApi";
 
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
+import { PageHeading, PageTitle } from "../../../components/common/Heading";
 import { RecipeForm } from "../components/RecipeForm/RecipeForm";
 
 import styles from "./RecipeCreatePage.module.css";
@@ -43,11 +44,17 @@ export function RecipeCreatePage() {
     }
   }
 
-  // ==================== JSX ====================
+  // ====================================== JSX =====================================
   return (
     <AppLayout>
       <div className={styles.recipePage}>
-        <h1>レシピ作成</h1>
+
+        {/* ページタイトル */}
+        <PageHeading
+          title={<PageTitle variant="simple">レシピ作成</PageTitle>}
+        />
+
+        {/* 開発用注釈 */}
         <p className="caption">
           ※ドットアイコンの順番入れ替え機能の実装はCRUD機能実装後に実装予定
         </p>
