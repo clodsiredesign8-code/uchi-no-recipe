@@ -1,9 +1,20 @@
+import { useState } from "react";
 import { ActionButton } from "../../components/common/Button";
+import { LinkButton } from "../../components/common/Button";
 import { TextInput } from "../../components/common/Form/TextInput";
 import { Textarea } from "../../components/common/Form/Textarea";
+
+import { ConfirmModal } from "../../components/common/ConfirmModal/ConfirmModal";
+
 import styles from "./ComponentsPage.module.css";
 
+import { Link, Trash2, X } from "lucide-react";
+
 export function ComponentsPage() {
+
+  // モーダル用の状態管理変数
+  const [ isModalOpen, setIsModalOpen ] = useState(false);
+
   return(
     <main className={styles.container}>
      <header className={styles.header}>
@@ -56,15 +67,45 @@ export function ComponentsPage() {
             placeholder="メモなど。長くなると文章量によって高さがのびる。"
           />
         </div>
-        
+      </section>
+
+      <section className={styles.section}>
+        <h2 className={`heading-2`}>Modal</h2>
+        {/* モーダル */}
+        <ActionButton
+          type="button"
+          variant="secondary"
+          onClick={() => setIsModalOpen(true)}
+        >
+          モーダルを開く
+        </ActionButton>
+
+        <ConfirmModal 
+          isOpen={isModalOpen}
+          title="レシピを削除しますか?"
+          message="このレシピを削除すると、元に戻せません。"
+          cancelIcon={<X size={18} />}
+          cancelLabel="キャンセル"
+          confirmIcon={<Trash2 size={18} />}
+          confirmLabel="削除する"
+          onCancel={() => setIsModalOpen(false)}
+          onConfirm={() => setIsModalOpen(false)}
+          isConfirming={false}
+        />
       </section>
 
       {/* タイポグラフィ */}
       <section className={styles.section}>
-        <h2 className={`heading-2`}>Typography</h2>
+        <h2 className={`heading-2`}>Others</h2>
 
         {/* 今後見出しや本文を追加 */}
       </section>
+
+      <LinkButton
+        to={`/`}
+      >
+        TOPへ戻る
+      </LinkButton>
     </main>
   );
 }

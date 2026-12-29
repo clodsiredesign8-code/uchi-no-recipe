@@ -36,11 +36,12 @@ export function RecipeForm({
   const [ oneLine, setOneLine ] = useState(initialValues?.oneLine ?? "");
   // 材料
   const [ ingredients, setIngredients ] = useState(
-    initialValues?.ingredients ?? [{ name: "", amount: ""}]
+    // ★最初に入れる入力値の材料配列の数が存在したら、その存在する配列を、しなければ1つの空欄の配列を入れる
+    initialValues?.ingredients?.length ? initialValues.ingredients : [{ name: "", amount: ""}]
   );
   // 作り方
   const [steps, setSteps] = useState(
-    initialValues?.steps ?? [""]
+    initialValues?.steps?.length ? initialValues.steps : [""]
   );
   // メモ
   const [ memo, setMemo ] = useState(initialValues?.memo ?? "");
@@ -158,7 +159,7 @@ export function RecipeForm({
       
       {/* 料理名 */}
       <TextInput 
-        label="料理名"
+        label="料理名（20文字以内）"
         name="title"
         required
         maxLength={20}
@@ -173,7 +174,7 @@ export function RecipeForm({
 
       {/* ひとこと */}
       <TextInput 
-        label="ひとこと"
+        label="ひとこと（20文字以内）"
         name="oneLine"
         maxLength={20}
         placeholder="みりん少し多めが美味しい"
@@ -211,7 +212,11 @@ export function RecipeForm({
       {/* 保存ボタン */}
       {/* デフォルトではtype=buttonなのでsubmitを指定し、
       formタグのonsubmit処理の契機になるようにしている */}
-      <ActionButton type="submit" disabled={isSaving}>
+      <ActionButton 
+        type="submit"
+        width="full" 
+        disabled={isSaving}
+      >
         {isSaving ? "保存中…" : submitLabel}
       </ActionButton>
     </form>

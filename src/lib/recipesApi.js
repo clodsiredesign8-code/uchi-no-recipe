@@ -100,3 +100,39 @@ export async function getRecipes() {
   // その配列をもとにそれぞれtoRecipeした新しい配列を返す
   return result.data.map((row) => toRecipe(row));
 }
+
+// =============★4.Update機能の関数：updateRecipe：指定idのレシピの中身を上書き ================
+export async function updateRecipe(id, recipeValues) {
+  // 結果として更新した内容を返す
+  const result = await supabase
+    .from("recipes")
+    .update({
+      title: recipeValues.title,
+      one_line: recipeValues.oneLine,
+      ingredients: recipeValues.ingredients,
+      steps: recipeValues.steps,
+      memo: recipeValues.memo,
+    })
+    .eq("id", id)
+    .select()
+    .single();
+  
+  if (result.error) {
+    throw result.error;
+  }
+
+  return toRecipe(result.data);
+}
+
+// =============★5.Delete機能の関数：deleteRecipe：指定idのレシピを削除 ================
+// 削除は消した後に返すものはない
+export async function deleteRecipe(id) {
+  const result = await supabase
+    .from("recipes")
+    .delete()
+    .eq("id", id)
+
+  if (result.error) {
+    throw result.error;
+  }
+}
