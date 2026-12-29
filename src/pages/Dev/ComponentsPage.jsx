@@ -112,6 +112,16 @@ export function ComponentsPage() {
           }
         />
 
+        {/* シンプルなページタイトル */}
+        <PageHeading
+          title={
+            <PageTitle
+              variant="simple"
+            >
+              シンプルなページタイトル
+            </PageTitle>}
+        />
+
 
         {/* 今後見出しや本文を追加 */}
       </section>

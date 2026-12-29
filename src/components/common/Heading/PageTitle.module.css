@@ -1,3 +1,13 @@
+/* -------------------- シンプルなタイトル -------------------- */
+.simpleTitle {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  color: var(--color-text-base);
+}
+
+
+/* -------------------- うちのレシピ用タイトル -------------------- */
 .title {
   display: flex;
   align-items: baseline;
