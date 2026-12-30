@@ -22,7 +22,7 @@ alter table public.family_groups enable row level security;
 revoke select, insert, update, delete
   on table public.family_groups from anon, authenticated;
 
--- ============= 2.レシピテーブルを作成 =====================
+-- ====================== 2.レシピテーブルを作成 =========================
 create table public.recipes (
   -- 2-1.id列をuuid型にしてprimarykeyにする。値は自動で作る。
   id uuid primary key default gen_random_uuid(),
@@ -44,7 +44,7 @@ create table public.recipes (
   updated_at timestamptz not null default now()
 );
 
--- =============== 3.レシピテーブルのセキュリティ設定 ====================
+-- =================== 3.レシピテーブルのセキュリティ設定 ========================
 -- 3-1.RLSの有効化
 alter table public.recipes enable row level security;
 
@@ -62,7 +62,7 @@ create policy "dev_only_all"
   -- 新しくテーブルに入れる確認もOK
   with check (true);
 
--- ============ 4.将来のためにgroup_idで検索しやすくしておく ============
+-- =============== 4.将来のためにgroup_idで検索しやすくしておく ============
 create index recipes_group_id_idx
   on public.recipes(group_id);
 
@@ -104,7 +104,7 @@ begin
 end;
 $$;
 
--- ------------------ここからがトリガーに関する定義 -------------------
+-- ------------------ここからがトリガー関数の定義 -------------------
 -- 2回目以降で実行した時にすでにこのtriggerがあれば古いtriggerは消す指示
 drop trigger if exists recipes_limit_trigger on public.recipes;
 
@@ -115,3 +115,59 @@ before insert on public.recipes
 for each row
 
 execute function public.check_recipes_limit();
+
+
+-- =====================
+-- ここからStorage
+-- =====================
+
+-- ============ 0.レシピ画像用のバケット（公開・5MBまで・画像形式だけ）=============
+-- 実際は2026-12-30にダッシュボードのStorage画面（GUI）のNew bucketから作成した。作り直し用に、同じ設定をSQLでも残す。
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'recipe-images',
+  'recipe-images',
+  true,
+  5242880,
+  array['image/jpeg', 'image/png', 'image/webp']
+)
+on conflict (id) do nothing;
+
+-- ================== 1.supabaseは初期状態では許可ルールがない状態のため、最初に許可ルールを作る。========================
+-- 1-1.select用
+create policy "dev_only_recipe_images_select"
+-- ストレージのすべてのオブジェクトを対象に
+on storage.objects
+-- 見る・取得するに対して
+for select
+-- あるものを操作する場合
+using (bucket_id = 'recipe-images');
+
+-- 1-2.insert用
+create policy "dev_only_recipe_images_insert"
+on storage.objects
+for insert
+-- 新しく入れる場合
+with check (bucket_id = 'recipe-images');
+
+-- 1-3.update用
+create policy "dev_only_recipe_images_update"
+on storage.objects
+for update
+-- あるものを操作する場合
+using (bucket_id = 'recipe-images')
+-- 新しく入れる
+with check (bucket_id = 'recipe-images');
+
+-- 1-4.delete用
+create policy "dev_only_recipe_images_delete"
+on storage.objects
+for delete
+-- あるものを操作する場合
+using (bucket_id = 'recipe-images');
+
+-- =========================== 2.レシピテーブルに画像のURLの列を足す =============================
+-- recipesテーブルを変更
+alter table recipes
+-- 存在しなかったら、テキスト型のimage_urlという列を足す
+add column if not exit image_url text;
