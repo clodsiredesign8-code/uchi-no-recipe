@@ -13,6 +13,8 @@ import { StepsSection } from "../Steps/StepsSection";
 // 保存ボタン用
 import { ActionButton } from "../../../../components/common/Button";
 
+import defaultThumbnail from "../../../../assets/images/default-thumbnail.png";
+
 import styles from "./RecipeForm.module.css";
 
 // =================================== ここからコンポーネント関数 =========================
@@ -50,12 +52,59 @@ export function RecipeForm({
   // 保存中かどうか
   const [ isSaving, setIsSaving ] = useState(false);
 
-  // ------------------　準備2:材料セクションのアクションボタンの操作を定義 ---------------------
-  // 2-1.材料追加ボタン
+  // 画像関連
+  // DBにアップロード処理をする、選択中のファイル
+  const [ selectedImageFile, setSelectedImageFile ] = useState(null);
+  // 作成画面中でプレビューに表示するためのURL
+  const [ previewUrl, setPreviewUrl ] = useState("");
+  // 処理中のエラー
+  const [ imageError, setImageError ] = useState("");
+
+  // ------------------　準備2:画像セクションの操作を定義 ---------------------
+  // 画像が挿入された時の処理（プレビューに写す）
+  function handleChangeImageFile(event) {
+    // 処理1.選択した1枚目のファイルのFileデータをimageFileに入れる
+    const imageFile = event.target.files[0]
+
+    // 処理2.正常処理以外の処理を定義
+    // 2-1.挿入されたものが何もなかったらなにも返さない
+    if(!imageFile) {
+      return;
+    }
+
+    // 2-2.形式やサイズが違ったらエラーを返す
+    if (! ["image/jpeg", "image/png", "image/webp"].includes(imageFile.type)) {
+      setImageError("画像はjpeg・png・webp形式のファイルを選んでください。");
+      return;
+    }
+
+    if (imageFile.size > 5 * 1024 * 1024) {
+      setImageError("画像は5MBまでのファイルを選んでください。");
+      return;
+    }
+
+    // 処理3.どのエラーも起きなかったら、エラーメッセージを消し、
+    // setSelectedImageFileで状態変数のselectedImageFile(選択中の画像）にimageFile（いま選択したもの）を入れる
+      // →selectedImageFileは保存ボタン押下時にuploadRecipeImage関数に渡して、Storageへのアップロード処理で使う。
+    setImageError("")
+    setSelectedImageFile(imageFile);
+
+    // 処理4.もし、previewURLに何か入っていたら、先にブラウザの機能でそのURLをrevoke(無効)にする
+    if (previewUrl) {
+      URL.revokeObjectURL(previewUrl);
+    }
+    
+    // ★処理5.最後にブラウザにimageFileの一時的なURLを発行してもらい、
+    // それをPreviewUrlにセットする（一時的にメモリに保管された選択中の画像のURL。リロードすると消える）
+    setPreviewUrl(URL.createObjectURL(imageFile));
+  }
+  
+  // ------------------　準備3:材料セクションのアクションボタンの操作を定義 ---------------------
+  // 3-1.材料追加ボタン
   function handleAddIngredient() {
     setIngredients((currentIngredients) => [...currentIngredients,{ name: "", amount: ""}]);
   }
-  // 2-2. 材料削除ボタン
+  // 3-2. 材料削除ボタン
   function handleRemoveIngredient(index) {
     setIngredients((currentIngredients) =>
     // ★filter：要素を1つずつ見て、条件に合うものだけを残した新しい配列を作る
@@ -63,7 +112,7 @@ export function RecipeForm({
       currentIngredients.filter((_, currentIndex) => currentIndex !== index));
   }
 
-  // 2-3.材料名変更操作
+  // 3-3.材料名変更操作
   function handleChangeIngredientName(index, value) {
     setIngredients((currentIngredients) =>
       // 現在の配列をもとにmapで新たな配列を作る
@@ -74,21 +123,21 @@ export function RecipeForm({
         currentIndex === index ? {...ingredient, name: value } : ingredient));
   }
 
-  // 2-4.分量変更操作
+  // 3-4.分量変更操作
   function handleChangeAmount(index, value) {
     setIngredients((currentIngredients) =>
       currentIngredients.map((ingredient, currentIndex) => 
         currentIndex === index ? {...ingredient, amount: value} : ingredient));
   }
 
-  // ------------------ 準備3:作り方セクションの操作を定義 ---------------------
-  // 3-1.作り方追加ボタン
+  // ------------------------- 準備4:作り方セクションの操作を定義 --------------------------
+  // 4-1.作り方追加ボタン
   function handleAddStep() {
     // スプレッド構文で配列に追加
     setSteps((currentSteps) => [...currentSteps, ""]);
   }
 
-  // 3-2.作り方削除ボタン
+  // 4-2.作り方削除ボタン
   function handleRemoveStep(index) {
     setSteps((currentSteps) =>
       // 該当のindexでないもので新たな配列を作成
@@ -96,14 +145,14 @@ export function RecipeForm({
     );
   }
 
-  // 3-3.作り方変更操作
+  // 4-3.作り方変更操作
   function handleChangeStepText(index, value) {
     setSteps((currentSteps) =>
       // 変更された該当のindexだった場合、stepは文字列のためそのstep自体がvalueになる
       currentSteps.map((step, currentIndex) => currentIndex === index ? value : step));
   }
-  
-  // ---------------------　準備4:handleSubmit(保存ボタンを押したときの処理) ---------------------
+
+  // ---------------------　準備5:handleSubmit(保存ボタンを押したときの処理) ---------------------
   // formタグのonSubmitに設定した関数には送信イベントがeventとして渡される
   async function handleSubmit(event) {
     // 4-1.ブラウザ標準の「ページを再読み込みして送信する」を中止
@@ -144,6 +193,8 @@ export function RecipeForm({
        ingredients: cleanedIngredients,
        steps: cleanedSteps,
        memo,
+      //  選択中の画像をimageFileという名前にして渡す
+       imageFile: selectedImageFile
       }); 
     } finally {
       // 4-8.finally により上記の処理が失敗しても成功しても最後に必ず実行される
@@ -156,6 +207,32 @@ export function RecipeForm({
     // noValidateはブラウザ標準の入力チェックを中止
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
       {/* それぞれvalueは状態変数にして、中身が書き換わったら最新のものをvalueにする */}
+
+      {/* レシピ画像 */}
+      <div className={styles.imageField}>
+        {/* プレビュー画像 */}
+        <img
+          className={styles.imagePreview}
+          src={previewUrl || defaultThumbnail}
+          alt="レシピ画像のプレビュー"
+        />
+
+        {/* 画像挿入ボタン */}
+        <label className={styles.imageEditButton} htmlFor="recipe-image">
+          レシピ画像を追加
+        </label>
+
+        {/* 画像挿入インプット要素 */}
+        <input
+          id="recipe-image"
+          className={styles.imageInput}
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          onChange={handleChangeImageFile}
+        />
+
+        {imageError && <p role="alert">{imageError}</p>}
+      </div>
       
       {/* 料理名 */}
       <TextInput 

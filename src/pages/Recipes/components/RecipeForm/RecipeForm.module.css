@@ -6,13 +6,46 @@
   max-width: 700px;
 }
 
-/* -------------------- 材料と作り方のセクション用 -------------------- */
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
+/* -------------------- 画像セクション -------------------- */
+.imageField {
+  position: relative;
+  width: 100%;
 }
 
-.section h2 {
-  margin: 0;
+.imagePreview {
+  display: block;
+  width: min(100%, 320px);
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+
+  margin: 0 auto;
 }
+
+.imageEditButton {
+  display: block;
+  width: fit-content;
+  margin:  var(--spacing-sm) auto;
+
+  /* セカンダリーボタンと同じになるようにコピペ（ActionButtonは使えない） */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  height: 48px;
+  padding: 0 16px;
+
+  border: 1px solid var(--color-action-primary);
+  border-radius: 8px;
+  background-color: var(--color-background-white);
+  color: var(--color-action-primary);
+  
+  cursor: pointer;
+  box-shadow: 0 4px 4px 0 rgb( 86 37 4 / 25% );
+}
+
+.imageInput {
+  display: none;
+}
+
+
