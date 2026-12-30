@@ -1,5 +1,6 @@
-// supabase-jsをインストールしたので、supabaseAPIを通してSupabaseDBやstorageと通信できる
-// ここでは画像関連の通信する関数を定義
+// supabase-jsをインストールしたので、supabaseAPIを通してSupabasestorageと通信できる
+// ここでは画像データを送って、storageに登録されたURLの文字列が戻り値として返ってくる関数
+// その後、CreateRecipeの引数の1つとなり、DBに登録される
 
 import { supabase } from "./supabaseClient";
 
@@ -12,7 +13,7 @@ const EXTENSION_BY_TYPE = {
   "image/webp" : "webp",
 };
 
-// ========== 画像をstorageに上げて、公開URLを返す関数を定義 =========================
+// ================== 画像をstorageに上げて、公開URLを返す関数を定義 =========================
 export async function uploadRecipeImage(imageFile) {
   // 指示1.ブラウザが規定したFileの情報をもとにパスを生成
   const extension = EXTENSION_BY_TYPE[imageFile.type] ?? "jpg";
