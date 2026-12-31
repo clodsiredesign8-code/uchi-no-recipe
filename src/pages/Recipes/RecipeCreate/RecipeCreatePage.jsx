@@ -44,7 +44,7 @@ export function RecipeCreatePage() {
         ingredients: recipeValues.ingredients,
         steps: recipeValues.steps,
         memo: recipeValues.memo,
-        storageImageUrl,
+        imageUrl: storageImageUrl,
       });
 
       // 3-4.保存したレシピidのページへ遷移

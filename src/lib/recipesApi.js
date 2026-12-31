@@ -29,7 +29,7 @@ export async function createRecipe({
   ingredients,
   steps,
   memo,
-  storageImageUrl,
+  imageUrl,
 }) {
   // ------------------- 1.指示書を具体的に分解して記述 -------------------
   // 指示1.データベースへ入れる形に整える
@@ -39,8 +39,8 @@ export async function createRecipe({
     ingredients: ingredients,
     steps: steps,
     memo: memo || null,
-    // image_url列の値にはstorageImageUrlを入れる
-    image_url : storageImageUrl || null
+    // image_url列の値にはimageUrl（CreatePageでstorageImageUrlを代入したもの）を入れる
+    image_url : imageUrl || null
   };
   // 指示2.supabaseのレシピテーブルをrecipeTableと定義
   const recipesTable = supabase.from("recipes");
