@@ -10,8 +10,8 @@ function toRecipe(row) {
     id: row.id,
     groupId: row.group_id,
     title: row.title,
-    // DBのimage_urlのテキスト（=storageImageUrl）をthumbnailに入れる
-    thumbnail: row.image_url ?? "",
+    // DBのimage_urlのテキスト（=storageImageUrl）をimageUrlに入れる
+    imageUrl: row.image_url ?? "",
     // one_lineがnullなら??の後に書かれている内容にする
     oneLine: row.one_line ?? "",
     ingredients: row.ingredients ?? [],

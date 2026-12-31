@@ -15,7 +15,7 @@ export function RecipeCard({ recipe }) {
       <div className={styles.imageArea}>
         <img 
           className={styles.recipeImage} 
-          src={recipe.thumbnail || defaultThumbnail} 
+          src={recipe.imageUrl || defaultThumbnail} 
           alt={recipe.title} 
         />
         {/* リアクションボタン */}
