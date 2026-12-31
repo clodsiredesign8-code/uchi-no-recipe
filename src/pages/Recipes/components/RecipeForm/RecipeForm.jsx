@@ -56,9 +56,11 @@ export function RecipeForm({
   // DBにアップロード処理をする、選択中のファイル
   const [ selectedImageFile, setSelectedImageFile ] = useState(null);
   // 作成画面中でプレビューに表示するためのURL
-  const [ previewUrl, setPreviewUrl ] = useState(initialValues.imageUrl ?? "");
+  const [ previewUrl, setPreviewUrl ] = useState(initialValues?.imageUrl ?? "");
   // 処理中のエラー
   const [ imageError, setImageError ] = useState("");
+  // 画像を外したかどうか
+  const [ isImageRemoved , setIsImageRemoved ] = useState(false);
 
   // ------------------　準備2:画像セクションの操作を定義 ---------------------
   // 2-1.画像が挿入された時の処理（プレビューに写す）
@@ -88,6 +90,8 @@ export function RecipeForm({
       // →selectedImageFileは保存ボタン押下時にuploadRecipeImage関数に渡して、Storageへのアップロード処理で使う。
     setImageError("")
     setSelectedImageFile(imageFile);
+    // 画像を外した状態もfalseにする
+    setIsImageRemoved(false);
 
     // 処理4.もし、previewURLに何か入っていたら、先にブラウザの機能でそのURLをrevoke(無効)にする
     if (previewUrl) {
@@ -101,7 +105,16 @@ export function RecipeForm({
 
   // 2-2.画像を外すボタンの処理
   function handleRemoveImage() {
+    // プレビューと選択中の画像があれば、プレビューのURLを無効化する
+    if (previewUrl && selectedImageFile) {
+      URL.revokeObjectURL(previewUrl);
+    }
 
+    // 画像が外れにするにする
+    setSelectedImageFile(null);
+    setPreviewUrl("");
+    setImageError("");
+    setIsImageRemoved(true);
   }
   
   // ------------------　準備3:材料セクションのアクションボタンの操作を定義 ---------------------
@@ -199,7 +212,9 @@ export function RecipeForm({
        steps: cleanedSteps,
        memo,
       //  選択中の画像をimageFileという名前にして渡す
-       imageFile: selectedImageFile
+       imageFile: selectedImageFile,
+      //  画像が外された状態かどうかの情報
+      isImageRemoved,
       }); 
     } finally {
       // 4-8.finally により上記の処理が失敗しても成功しても最後に必ず実行される
