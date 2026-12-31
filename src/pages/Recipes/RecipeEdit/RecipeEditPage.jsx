@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router";
 import { Trash2, X } from "lucide-react";
 
 import { getRecipeById, updateRecipe, deleteRecipe } from "../../../lib/recipesApi";
+import { uploadRecipeImage } from "../../../lib/recipeImagesApi";
 
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
 import { PageHeading, PageTitle } from "../../../components/common/Heading";
@@ -66,7 +67,23 @@ export function RecipeEditPage() {
 
     // 4-2.updateRecipeを実行し結果を待つ
     try {
-      await updateRecipe(recipeId, recipeValues);
+      
+      // 4-2-1.【画像】先にstorageへの更新処理を行う
+      // ★初期値として現在のimageUrlを入れる
+      let storageImageUrl = recipe.imageUrl
+
+      // 【画像】入力欄のimageFileをstorageにアップロードする
+      // （★storageに送るまでの間はrecipeValuesにimageFile要素がある）
+      if (recipeValues.imageFile) {
+        storageImageUrl = await uploadRecipeImage(recipeValues.imageFile);
+      }
+
+      // 4-2-2.updateRecipeに渡すときにrecipeValuesの中のimageUrlだけstorageから帰ってきたURLに差し替える
+      await updateRecipe(recipeId, {
+        ...recipeValues, imageUrl: storageImageUrl,
+      });
+
+
       navigate(`/recipes/${recipeId}`);
     } catch (error) {
       console.error("更新に失敗しました", error);
