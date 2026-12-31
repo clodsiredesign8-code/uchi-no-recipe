@@ -22,10 +22,16 @@
   margin: 0 auto;
 }
 
+.imageActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+}
+
 .imageEditButton {
-  display: block;
   width: fit-content;
-  margin:  var(--spacing-sm) auto;
+  margin:  var(--spacing-sm) 0;
 
   /* セカンダリーボタンと同じになるようにコピペ（ActionButtonは使えない） */
   display: flex;

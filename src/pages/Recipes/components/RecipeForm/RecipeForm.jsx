@@ -61,7 +61,7 @@ export function RecipeForm({
   const [ imageError, setImageError ] = useState("");
 
   // ------------------　準備2:画像セクションの操作を定義 ---------------------
-  // 画像が挿入された時の処理（プレビューに写す）
+  // 2-1.画像が挿入された時の処理（プレビューに写す）
   function handleChangeImageFile(event) {
     // 処理1.選択した1枚目のファイルのFileデータをimageFileに入れる
     const imageFile = event.target.files[0]
@@ -97,6 +97,11 @@ export function RecipeForm({
     // ★処理5.最後にブラウザにimageFileの一時的なURLを発行してもらい、
     // それをPreviewUrlにセットする（一時的にメモリに保管された選択中の画像のURL。リロードすると消える）
     setPreviewUrl(URL.createObjectURL(imageFile));
+  }
+
+  // 2-2.画像を外すボタンの処理
+  function handleRemoveImage() {
+
   }
   
   // ------------------　準備3:材料セクションのアクションボタンの操作を定義 ---------------------
@@ -218,9 +223,23 @@ export function RecipeForm({
         />
 
         {/* 画像挿入ボタン */}
-        <label className={styles.imageEditButton} htmlFor="recipe-image">
-          レシピ画像を追加
-        </label>
+        <div className={styles.imageActions}>
+          <label className={styles.imageEditButton} htmlFor="recipe-image">
+            レシピ画像を追加
+          </label>
+
+          {/* 画像を外すボタン */}
+          { previewUrl && (
+            <ActionButton 
+              type="button"
+              variant="text"
+              width="content"
+              onClick={handleRemoveImage}
+            >
+              画像を外す
+            </ActionButton>
+          )}
+        </div>
 
         {/* 画像挿入インプット要素 */}
         <input
