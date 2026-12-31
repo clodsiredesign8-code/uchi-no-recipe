@@ -80,6 +80,7 @@ export function RecipeEditPage() {
 
       // 4-2-2.updateRecipeに渡すときにrecipeValuesの中のimageUrlだけstorageから帰ってきたURLに差し替える
       await updateRecipe(recipeId, {
+        // スプレッド構文でimageUrlの値のみ更新
         ...recipeValues, imageUrl: storageImageUrl,
       });
 
