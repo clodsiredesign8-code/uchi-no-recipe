@@ -72,13 +72,18 @@ export function RecipeEditPage() {
       // ★初期値として現在のimageUrlを入れる
       let storageImageUrl = recipe.imageUrl
 
+      // 4-2-2.isImageRemovedなら、空にする
+      if (recipeValues.isImageRemoved) {
+        storageImageUrl = "";
+      }
+
       // 【画像】入力欄のimageFileをstorageにアップロードする
       // （★storageに送るまでの間はrecipeValuesにimageFile要素がある）
       if (recipeValues.imageFile) {
         storageImageUrl = await uploadRecipeImage(recipeValues.imageFile);
       }
 
-      // 4-2-2.updateRecipeに渡すときにrecipeValuesの中のimageUrlだけstorageから帰ってきたURLに差し替える
+      // 4-2-3.updateRecipeに渡すときにrecipeValuesの中のimageUrlだけstorageから帰ってきたURLに差し替える
       await updateRecipe(recipeId, {
         // スプレッド構文でimageUrlの値のみ更新
         ...recipeValues, imageUrl: storageImageUrl,
