@@ -117,6 +117,7 @@ export async function updateRecipe(id, recipeValues) {
       ingredients: recipeValues.ingredients,
       steps: recipeValues.steps,
       memo: recipeValues.memo,
+      image_url: recipeValues.imageUrl || null
     })
     .eq("id", id)
     .select()
