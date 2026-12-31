@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 
 import { createRecipe } from "../../../lib/recipesApi";
+import { uploadRecipeImage } from "../../../lib/recipeImagesApi";
 
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
 import { PageHeading, PageTitle } from "../../../components/common/Heading";
@@ -25,13 +26,25 @@ export function RecipeCreatePage() {
 
     // 3-2.通信処理を呼び出して行う。try:失敗するかもしれない処理を記述。
     try {
+      // 【画像】先に画像のStorageへの保存処理を行う（戻り値として保存された画像のURLが返ってくる）
+      // 戻り値が入る用の箱（storageで発行されたURLが入る）
+      let storageImageUrl = "";
+
+      // 【画像】レシピフォームから渡されてレシピ情報の中にimageFileというものがあれば
+      // UploadRecipeImage関数を実行し、ストレージで発行された画像のURLを戻り値として受け取り変数へ代入
+      if (recipeValues.imageFile) {
+        storageImageUrl = await uploadRecipeImage(recipeValues.imageFile);
+      }
+
+
       // 3-3.引数を使ってcreateRecipeを実行し、その結果をsavedRecipeに入れる
       const savedRecipe = await createRecipe({
         title: recipeValues.title,
         oneLine: recipeValues.oneLine,
         ingredients: recipeValues.ingredients,
         steps: recipeValues.steps,
-        memo: recipeValues.memo
+        memo: recipeValues.memo,
+        storageImageUrl,
       });
 
       // 3-4.保存したレシピidのページへ遷移
