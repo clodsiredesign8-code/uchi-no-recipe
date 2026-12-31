@@ -240,7 +240,7 @@ export function RecipeForm({
         {/* 画像挿入ボタン */}
         <div className={styles.imageActions}>
           <label className={styles.imageEditButton} htmlFor="recipe-image">
-            レシピ画像を追加
+            {previewUrl ? "レシピ画像を変更" : "レシピ画像を追加"}
           </label>
 
           {/* 画像を外すボタン */}
