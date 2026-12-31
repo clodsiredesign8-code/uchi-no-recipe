@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router";
 import { Trash2, X } from "lucide-react";
 
 import { getRecipeById, updateRecipe, deleteRecipe } from "../../../lib/recipesApi";
-import { uploadRecipeImage } from "../../../lib/recipeImagesApi";
+import { uploadRecipeImage, deleteRecipeImage } from "../../../lib/recipeImagesApi";
 
 import { AppLayout } from "../../../components/layout/AppLayout/AppLayout";
 import { PageHeading, PageTitle } from "../../../components/common/Heading";
@@ -89,8 +89,17 @@ export function RecipeEditPage() {
         ...recipeValues, imageUrl: storageImageUrl,
       });
 
-
+      // 4-2-4.updateRecipe後に古い画像があれば消す
+      // imageUrlがあるが、今回発行されたstorageImageurlとは違うものがある場合
+      if (recipe.imageUrl && recipe.imageUrl !== storageImageUrl) {
+        await deleteRecipeImage(recipe.imageUrl);
+      }
+      
+      // 4-2-5.最後に詳細画面へ遷移する
       navigate(`/recipes/${recipeId}`);
+
+
+
     } catch (error) {
       console.error("更新に失敗しました", error);
       setSaveError("更新できませんでした。もう一度お試しください。");
@@ -106,9 +115,18 @@ export function RecipeEditPage() {
     try {
       // 5-2.レシピIdをもとに削除処理を行い、その後レシピ一覧に遷移する
       await deleteRecipe(recipeId);
+
+      // 5-3.storageから画像も消す
+      // ?.は読み込まれてない場合にエラーにならないようにするための予防
+      if (recipe?.imageUrl) {
+        await deleteRecipeImage(recipe.imageUrl)
+      }
+
+      // 5-5.最後に一覧へ遷移
       navigate("/recipes");
+    
     } catch (error) {
-      // 5-3.エラーをキャッチしたらエラーを表示して削除中を解除
+      // エラーをキャッチしたらエラーを表示して削除中を解除
       console.error("削除に失敗しました", error);
       setDeleteError("削除できませんでした。もう一度お試しください。");
       setIsDeleting(false);
