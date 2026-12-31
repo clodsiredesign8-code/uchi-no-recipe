@@ -56,7 +56,7 @@ export function RecipeForm({
   // DBにアップロード処理をする、選択中のファイル
   const [ selectedImageFile, setSelectedImageFile ] = useState(null);
   // 作成画面中でプレビューに表示するためのURL
-  const [ previewUrl, setPreviewUrl ] = useState("");
+  const [ previewUrl, setPreviewUrl ] = useState(initialValues.imageUrl ?? "");
   // 処理中のエラー
   const [ imageError, setImageError ] = useState("");
 
