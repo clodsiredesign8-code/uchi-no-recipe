@@ -106,7 +106,7 @@ export function RecipeDetailPage() {
               {/* （未実装のため）サムネイルがあれば表示 */}
               <img 
                 className={styles.recipeImage} 
-                src={recipe.thumbnail || defaultThumbnail} 
+                src={recipe.imageUrl || defaultThumbnail} 
                 alt={recipe.title} 
               />
                          

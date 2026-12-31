@@ -10,8 +10,8 @@ function toRecipe(row) {
     id: row.id,
     groupId: row.group_id,
     title: row.title,
-    // DBのimage_urlのテキスト（=storageImageUrl）をthumbnailに入れる
-    thumbnail: row.image_url ?? "",
+    // DBのimage_urlのテキスト（=storageImageUrl）をimageUrlに入れる
+    imageUrl: row.image_url ?? "",
     // one_lineがnullなら??の後に書かれている内容にする
     oneLine: row.one_line ?? "",
     ingredients: row.ingredients ?? [],
@@ -29,7 +29,7 @@ export async function createRecipe({
   ingredients,
   steps,
   memo,
-  storageImageUrl,
+  imageUrl,
 }) {
   // ------------------- 1.指示書を具体的に分解して記述 -------------------
   // 指示1.データベースへ入れる形に整える
@@ -39,8 +39,8 @@ export async function createRecipe({
     ingredients: ingredients,
     steps: steps,
     memo: memo || null,
-    // image_url列の値にはstorageImageUrlを入れる
-    image_url : storageImageUrl || null
+    // image_url列の値にはimageUrl（CreatePageでstorageImageUrlを代入したもの）を入れる
+    image_url : imageUrl || null
   };
   // 指示2.supabaseのレシピテーブルをrecipeTableと定義
   const recipesTable = supabase.from("recipes");
@@ -117,6 +117,7 @@ export async function updateRecipe(id, recipeValues) {
       ingredients: recipeValues.ingredients,
       steps: recipeValues.steps,
       memo: recipeValues.memo,
+      image_url: recipeValues.imageUrl || null
     })
     .eq("id", id)
     .select()
